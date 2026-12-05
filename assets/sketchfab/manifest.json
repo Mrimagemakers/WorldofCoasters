@@ -1,94 +1,3262 @@
 {
-  "models": [
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "world": "hub", "height": 1.78, "wander": 12.6, "ang": 0.6, "speed": 1.15, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "world": "hub", "height": 1.66, "wander": 16.6, "ang": 2.2, "dir": -1, "speed": 1.05, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "world": "hub", "height": 1.64, "wander": 14.8, "ang": 3.9, "speed": 1.0, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "world": "hub", "height": 1.42, "wander": 15.6, "ang": 3.83, "speed": 1.0, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "world": "hub", "x": -9.0, "z": 17.6, "yaw": 4.55, "height": 1.67, "fixPose": true},
-    {"file": "assets/characters/character-12.glb", "kind": "npc", "world": "hub", "x": -4.6, "z": 22.6, "yaw": 2.94, "height": 1.8, "fixPose": true},
-    {"file": "assets/characters/character-00.glb", "kind": "npc", "world": "hub", "x": 8.0, "z": 18.6, "yaw": -2.73, "height": 1.8, "fixPose": true},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.86, "build": 1.02, "fixPose": true, "outfit": {"top": [0.9, 0.25, 0.75], "bottom": [0.6, 0.15, 0.45], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.55, 0.18], "skin": 0.48}, "world": "hub", "wander": 13.6, "ang": 5.97, "dir": 1, "speed": 1.21},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.79, "build": 1.05, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.12], "hair": [0.07, 0.55, 0.18], "skin": 0.48}, "world": "hub", "wander": 11.5, "ang": 0.51, "dir": -1, "speed": 1.19},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.72, "build": 1.01, "fixPose": true, "outfit": {"top": [0.05, 0.35, 0.4], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28], "topSrc": [0.08, 0.06]}, "world": "hub", "wander": 13.8, "ang": 6.27, "dir": -1, "speed": 1.18},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.69, "build": 0.98, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0, 0, 0.7], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.12, 0.62], "shirt": [0, 0, 0.92], "skin": 0.84}, "world": "hub", "wander": 14.5, "ang": 5.5, "dir": -1, "speed": 0.91},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.65, "build": 1.06, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.6, 0.45, 0.35], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.6, 0.08], "skin": 0.9}, "world": "hub", "wander": 14.8, "ang": 4.71, "dir": -1, "speed": 1.04},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.64, "build": 0.95, "fixPose": true, "outfit": {"top": [0.55, 0.2, 0.7], "bottom": [0.6, 0.3, 0.22], "shoes": [0, 0, 0.6], "hair": [0.03, 0.55, 0.35]}, "world": "hub", "wander": 17.8, "ang": 3.29, "dir": 1, "speed": 1.15},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.43, "build": 0.98, "fixPose": true, "outfit": {"top": [0.9, 0.25, 0.75], "bottom": [0, 0, 0.7], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.6, 0.08], "skin": 0.47}, "world": "hub", "wander": 16.1, "ang": 6.03, "dir": -1, "speed": 1.1},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.66, "build": 1.0, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0.55, 0.55], "hair": [0.06, 0.5, 0.28], "topSrc": [0.08, 0.06], "skin": 0.47}, "world": "hub", "wander": 16.9, "ang": 0.06, "dir": 1, "speed": 1.13},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.67, "build": 1.07, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.6, 0.15, 0.45], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28], "shirt": [0.13, 0.3, 0.85], "skin": 0.84}, "world": "hub", "wander": 14.5, "ang": 4.81, "dir": -1, "speed": 1.18},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.8, "build": 0.94, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.07, 0.6, 0.08], "skin": 0.62}, "world": "hub", "wander": 14.4, "ang": 6.06, "dir": -1, "speed": 1.19},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.64, "build": 0.93, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.6, 0.3, 0.22], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.55, 0.18]}, "world": "hub", "x": 20.47, "z": 4.71, "yaw": 2.94},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.6, "build": 0.94, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.12], "hair": [0.07, 0.6, 0.08], "topSrc": [0.08, 0.06], "skin": 0.6}, "world": "hub", "x": 20.69, "z": 3.63, "yaw": -0.2},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.67, "build": 1.07, "fixPose": true, "outfit": {"top": [0.05, 0.35, 0.4], "bottom": [0, 0, 0.14], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "shirt": [0, 0, 0.92], "skin": 0.84}, "world": "hub", "x": 8.08, "z": 19.39, "yaw": 1.99},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.49, "build": 1.06, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0, 0, 0.7], "shoes": [0, 0, 0.6], "hair": [0.07, 0.6, 0.08], "skin": 0.6}, "world": "hub", "x": 9.08, "z": 18.94, "yaw": -1.15},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.62, "build": 0.99, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.1, 0.35, 0.42], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.6, 0.08], "topSrc": [0.08, 0.06], "skin": 0.8}, "world": "hub", "x": -17.15, "z": 12.13, "yaw": 0.64},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.37, "build": 0.94, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.07, 0.6, 0.08], "skin": 0.6}, "world": "hub", "x": -16.49, "z": 13.01, "yaw": -2.5},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.68, "build": 1.0, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.6, 0.15, 0.45], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.55, 0.18]}, "world": "hub", "x": -18.59, "z": -9.79, "yaw": -0.46},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.62, "build": 1.01, "fixPose": true, "outfit": {"top": [0, 0, 0.2], "bottom": [0.08, 0.2, 0.62], "shoes": [0.58, 0.5, 0.5], "hair": [0.03, 0.55, 0.35], "shirt": [0.13, 0.3, 0.85], "skin": 0.84}, "world": "hub", "x": -19.08, "z": -8.8, "yaw": 2.68},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.78, "build": 0.96, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.45, 0.35], "shoes": [0.58, 0.5, 0.5], "hair": [0.03, 0.55, 0.35], "skin": 0.82}, "world": "hub", "x": -7.91, "z": -19.46, "yaw": -1.16},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.32, "build": 1.04, "fixPose": true, "outfit": {"top": [0.6, 0.35, 0.32], "bottom": [0.1, 0.35, 0.42], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.55, 0.18]}, "world": "hub", "x": -8.92, "z": -19.02, "yaw": 1.98},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.63, "build": 0.99, "fixPose": true, "outfit": {"top": [0.55, 0.2, 0.7], "bottom": [0.6, 0.3, 0.22], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.47}, "world": "hub", "x": 16.63, "z": -12.83, "yaw": -2.46},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.61, "build": 0.96, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0, 0, 0.7], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.47}, "world": "hub", "x": 15.94, "z": -13.68, "yaw": 0.68},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "world": "stations", "abs": true, "x": 3.4, "z": -3.2, "yaw": 0.38, "height": 1.64, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "world": "stations", "abs": true, "x": 4.1, "z": -3.6, "yaw": 0.24, "height": 1.42, "fixPose": true, "essential": true},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "world": "stations", "abs": true, "x": 7.2, "z": -5.5, "yaw": -0.22, "height": 1.78, "fixPose": true},
-    {"file": "assets/characters/character-12.glb", "kind": "npc", "world": ["wall", "rome", "taj", "space", "ocean", "petra", "rio", "machu", "maya"], "abs": true, "x": 8.0, "z": -1.0, "yaw": -0.69, "height": 1.8, "fixPose": true},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.69, "build": 1.06, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.3, 0.22], "shoes": [0.58, 0.5, 0.5], "hair": [0.08, 0.5, 0.42]}, "world": "wall", "abs": true, "x": 6.17, "z": -8.56, "yaw": 0.22},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.63, "build": 0.95, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0.3, 0.25, 0.3], "shoes": [0.1, 0.45, 0.42], "hair": [0.03, 0.55, 0.35], "topSrc": [0.08, 0.06], "skin": 0.8}, "world": "wall", "abs": true, "x": 7.81, "z": -11.36, "yaw": 0.31},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.74, "build": 0.94, "fixPose": true, "outfit": {"top": [0.05, 0.35, 0.4], "bottom": [0, 0, 0.14], "shoes": [0, 0, 0.6], "hair": [0.06, 0.5, 0.28], "skin": 0.62}, "world": "wall", "abs": true, "x": 7.17, "z": -18.82, "yaw": -0.13},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.73, "build": 0.99, "fixPose": true, "outfit": {"top": [0.75, 0.35, 0.5], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0, 0.95], "hair": [0.07, 0.6, 0.08], "skin": 0.62}, "world": "space", "abs": true, "x": 6.27, "z": -8.95, "yaw": -0.32},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.67, "build": 1.02, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.1, 0.35, 0.42], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.47}, "world": "space", "abs": true, "x": 2.71, "z": -17.28, "yaw": 0.25},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.83, "build": 1.07, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28], "skin": 0.48}, "world": "space", "abs": true, "x": 7.23, "z": -18.35, "yaw": 0.29},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.84, "build": 1.07, "fixPose": true, "outfit": {"top": [0.9, 0.25, 0.75], "bottom": [0, 0, 0.7], "shoes": [0, 0.55, 0.55], "hair": [0.06, 0.5, 0.28], "skin": 0.62}, "world": "space", "abs": true, "x": 4.47, "z": -21.14, "yaw": 0.27},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.5, "build": 0.95, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0, 0.12], "hair": [0.1, 0.5, 0.68]}, "world": "ocean", "abs": true, "x": 3.27, "z": -7.74, "yaw": -0.18},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.79, "build": 0.99, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0, 0.12], "hair": [0.07, 0.6, 0.08], "skin": 0.48}, "world": "ocean", "abs": true, "x": 6.28, "z": -8.86, "yaw": -0.45},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.86, "build": 1.05, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0.55, 0.55], "hair": [0.08, 0.5, 0.42], "skin": 0.82}, "world": "ocean", "abs": true, "x": 7.73, "z": -11.47, "yaw": -0.1},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.47, "build": 1.05, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28], "skin": 0.6}, "world": "ocean", "abs": true, "x": 2.55, "z": -17.76, "yaw": -0.32},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.83, "build": 1.06, "fixPose": true, "outfit": {"top": [0.05, 0.35, 0.4], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.12], "hair": [0.06, 0.5, 0.28], "skin": 0.48}, "world": "ocean", "abs": true, "x": 7.29, "z": -18.52, "yaw": 0.4},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.65, "build": 1.05, "fixPose": true, "outfit": {"top": [0, 0, 0.2], "bottom": [0.3, 0.25, 0.3], "shoes": [0, 0, 0.12], "hair": [0.07, 0.6, 0.08], "shirt": [0.13, 0.3, 0.85], "skin": 0.62}, "world": "ocean", "abs": true, "x": 4.82, "z": -21.1, "yaw": -0.0},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.7, "build": 1.04, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0, 0, 0.14], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28]}, "world": "petra", "abs": true, "x": 3.24, "z": -7.14, "yaw": 0.57},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.65, "build": 1.06, "fixPose": true, "outfit": {"top": [0, 0, 0.2], "bottom": [0.6, 0.45, 0.35], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.6}, "world": "petra", "abs": true, "x": 6.53, "z": -9.12, "yaw": 0.32},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.3, "build": 0.95, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.3, 0.25, 0.3], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.6, 0.08], "skin": 0.47}, "world": "petra", "abs": true, "x": 7.79, "z": -11.37, "yaw": 0.32},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.81, "build": 0.98, "fixPose": true, "outfit": {"top": [0.33, 0.4, 0.45], "bottom": [0.6, 0.45, 0.35], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "skin": 0.48}, "world": "petra", "abs": true, "x": 3.77, "z": -12.77, "yaw": -0.08},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.7, "build": 1.01, "fixPose": true, "outfit": {"top": [0.6, 0.35, 0.32], "bottom": [0.08, 0.2, 0.62], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.6, 0.08]}, "world": "petra", "abs": true, "x": 4.91, "z": -15.28, "yaw": 0.31},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.47, "build": 0.94, "fixPose": true, "outfit": {"top": [0.33, 0.4, 0.45], "bottom": [0, 0, 0.14], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "skin": 0.6}, "world": "petra", "abs": true, "x": 2.9, "z": -17.34, "yaw": 0.41},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.78, "build": 1.07, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0.55, 0.55], "hair": [0.08, 0.5, 0.42]}, "world": "rio", "abs": true, "x": 7.53, "z": -11.41, "yaw": -0.0},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.66, "build": 0.98, "fixPose": true, "outfit": {"top": [0.33, 0.4, 0.45], "bottom": [0, 0, 0.14], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18], "shirt": [0.13, 0.3, 0.85], "skin": 0.62}, "world": "rio", "abs": true, "x": 3.35, "z": -12.28, "yaw": -0.28},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.65, "build": 0.96, "fixPose": true, "outfit": {"top": [0.33, 0.4, 0.45], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0.55, 0.55], "hair": [0.06, 0.5, 0.28], "shirt": [0.58, 0.3, 0.75], "skin": 0.84}, "world": "rio", "abs": true, "x": 5.24, "z": -15.32, "yaw": 0.39},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.46, "build": 0.98, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0, 0, 0.14], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "skin": 0.47}, "world": "rio", "abs": true, "x": 7.09, "z": -18.8, "yaw": -0.3},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.6, "build": 1.04, "fixPose": true, "outfit": {"top": [0.75, 0.35, 0.5], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.95], "hair": [0.06, 0.5, 0.28], "shirt": [0.58, 0.3, 0.75], "skin": 0.62}, "world": "machu", "abs": true, "x": 7.48, "z": -11.53, "yaw": -0.25},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.65, "build": 0.99, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0, 0, 0.7], "shoes": [0, 0, 0.6], "hair": [0.07, 0.6, 0.08], "topSrc": [0.08, 0.06], "skin": 0.6}, "world": "machu", "abs": true, "x": 3.68, "z": -12.23, "yaw": 0.39},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.7, "build": 1.05, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0, 0.95], "hair": [0.03, 0.55, 0.35], "shirt": [0, 0, 0.92], "skin": 0.84}, "world": "machu", "abs": true, "x": 2.58, "z": -17.44, "yaw": 0.25},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.66, "build": 1.02, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0.1, 0.35, 0.42], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.6, 0.08], "shirt": [0, 0, 0.92], "skin": 0.84}, "world": "machu", "abs": true, "x": 6.9, "z": -18.28, "yaw": 0.22},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.37, "build": 1.01, "fixPose": true, "outfit": {"top": [0.58, 0.55, 0.5], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.6, 0.08], "skin": 0.8}, "world": "maya", "abs": true, "x": 6.5, "z": -8.64, "yaw": -0.5},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.63, "build": 0.98, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.6, 0.15, 0.45], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.47}, "world": "maya", "abs": true, "x": 3.89, "z": -12.17, "yaw": 0.29},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.79, "build": 0.99, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.1, 0.35, 0.42], "shoes": [0.1, 0.45, 0.42], "hair": [0.07, 0.6, 0.08], "skin": 0.48}, "world": "maya", "abs": true, "x": 2.79, "z": -17.61, "yaw": 0.48},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.68, "build": 1.04, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.6, 0.3, 0.22], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "topSrc": [0.08, 0.06], "skin": 0.6}, "world": "maya", "abs": true, "x": 6.74, "z": -18.32, "yaw": 0.09},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.72, "build": 1.06, "fixPose": true, "outfit": {"top": [0.9, 0.25, 0.75], "bottom": [0.3, 0.25, 0.3], "shoes": [0.1, 0.45, 0.42], "hair": [0.08, 0.5, 0.42]}, "world": "maya", "abs": true, "x": 4.49, "z": -21.13, "yaw": -0.28},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.37, "build": 1.06, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0.55, 0.55], "hair": [0.03, 0.55, 0.35], "skin": 0.8}, "world": "rome", "abs": true, "x": 3.29, "z": -7.88, "yaw": 0.0},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.42, "build": 1.01, "fixPose": true, "outfit": {"top": [0.6, 0.35, 0.32], "bottom": [0, 0, 0.14], "shoes": [0, 0, 0.6], "hair": [0.06, 0.5, 0.28], "skin": 0.8}, "world": "rome", "abs": true, "x": 6.51, "z": -8.51, "yaw": -0.22},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.71, "build": 0.96, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.12], "hair": [0.07, 0.55, 0.18], "topSrc": [0.08, 0.06], "skin": 0.6}, "world": "rome", "abs": true, "x": 7.7, "z": -11.87, "yaw": 0.14},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.65, "build": 1.01, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.1, 0.35, 0.42], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "topSrc": [0.08, 0.06]}, "world": "rome", "abs": true, "x": 4.81, "z": -15.78, "yaw": 0.17},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.59, "build": 0.93, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0.3, 0.25, 0.3], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18]}, "world": "rome", "abs": true, "x": 6.79, "z": -18.64, "yaw": 0.14},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.7, "build": 0.96, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0.6, 0.15, 0.45], "shoes": [0, 0, 0.12], "hair": [0.06, 0.5, 0.28], "topSrc": [0.08, 0.06], "skin": 0.8}, "world": "rome", "abs": true, "x": 4.79, "z": -21.06, "yaw": -0.03},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.61, "build": 0.98, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.6, 0.15, 0.45], "shoes": [0, 0, 0.95], "hair": [0.07, 0.55, 0.18], "skin": 0.9}, "world": "taj", "abs": true, "x": 3.13, "z": -7.53, "yaw": 0.12},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.83, "build": 0.95, "fixPose": true, "outfit": {"top": [0.5, 0.45, 0.5], "bottom": [0, 0, 0.7], "shoes": [0, 0, 0.12], "hair": [0.08, 0.5, 0.42], "skin": 0.82}, "world": "taj", "abs": true, "x": 6.55, "z": -8.92, "yaw": 0.1},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.84, "build": 0.99, "fixPose": true, "outfit": {"top": [0, 0, 0.9], "bottom": [0.6, 0.15, 0.45], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18], "skin": 0.48}, "world": "taj", "abs": true, "x": 3.84, "z": -12.39, "yaw": -0.1},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.63, "build": 0.99, "fixPose": true, "outfit": {"top": [0.05, 0.35, 0.4], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.6, 0.08], "topSrc": [0.08, 0.06]}, "world": "taj", "abs": true, "x": 4.76, "z": -15.78, "yaw": -0.25},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.71, "build": 1.05, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.3, 0.22], "shoes": [0.1, 0.45, 0.42], "hair": [0.06, 0.5, 0.28], "shirt": [0.58, 0.3, 0.75], "skin": 0.84}, "world": "taj", "abs": true, "x": 2.83, "z": -17.26, "yaw": 0.46},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.67, "build": 1.01, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0, 0, 0.14], "shoes": [0, 0, 0.95], "hair": [0.07, 0.6, 0.08]}, "world": "taj", "abs": true, "x": 7.18, "z": -18.26, "yaw": 0.39},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.64, "build": 0.96, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.6, 0.3, 0.22], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.55, 0.18]}, "world": "park", "wander": 28.2, "cx": 40, "cz": -12, "ang": 5.38, "dir": -1, "speed": 1.04, "essential": true},
-    {"file": "assets/characters/character-08.glb", "kind": "npc", "height": 1.29, "build": 0.96, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0, 0.12], "hair": [0.07, 0.6, 0.08]}, "world": "park", "wander": 27.9, "cx": 40, "cz": -12, "ang": 4.35, "dir": 1, "speed": 1.08, "essential": true},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.58, "build": 0.95, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.08, 0.2, 0.62], "shoes": [0, 0, 0.12], "hair": [0.06, 0.5, 0.28], "skin": 0.47, "topSrc": [0.08, 0.06]}, "world": "park", "wander": 26.6, "cx": 40, "cz": -12, "ang": 4.89, "dir": -1, "speed": 1.03, "essential": true},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.81, "build": 0.95, "fixPose": true, "outfit": {"top": [0.75, 0.35, 0.5], "bottom": [0.6, 0.3, 0.22], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.6, 0.08]}, "world": "park", "wander": 24.7, "cx": 40, "cz": -12, "ang": 6.27, "dir": 1, "speed": 1.11, "essential": true},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.78, "build": 1.03, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.3, 0.22], "shoes": [0, 0, 0.12], "hair": [0.07, 0.6, 0.08], "skin": 0.47}, "world": "park", "wander": 28.1, "cx": 40, "cz": -12, "ang": 2.43, "dir": 1, "speed": 1.15, "essential": false},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.6, "build": 1.03, "fixPose": true, "outfit": {"top": [0.95, 0.4, 0.65], "bottom": [0, 0, 0.14], "shoes": [0, 0, 0.95], "hair": [0.1, 0.5, 0.68]}, "world": "park", "wander": 23.4, "cx": 40, "cz": -12, "ang": 3.95, "dir": -1, "speed": 1.0, "essential": false},
-    {"file": "assets/characters/character-01.glb", "kind": "npc", "height": 1.82, "build": 0.96, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0, 0.12], "hair": [0.07, 0.55, 0.18], "skin": 0.47}, "world": "park", "wander": 23.4, "cx": 40, "cz": -12, "ang": 5.01, "dir": 1, "speed": 1.1, "essential": false},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.59, "build": 0.96, "fixPose": true, "outfit": {"top": [0.0, 0.55, 0.55], "bottom": [0.6, 0.3, 0.22], "shoes": [0, 0, 0.12], "hair": [0.1, 0.5, 0.68]}, "world": "park", "wander": 28.9, "cx": 40, "cz": -12, "ang": 0.0, "dir": -1, "speed": 1.2, "essential": false},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.66, "build": 0.97, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.6, 0.45, 0.35], "shoes": [0, 0, 0.95], "hair": [0.07, 0.6, 0.08]}, "world": "park", "wander": 24.5, "cx": 40, "cz": -12, "ang": 4.85, "dir": -1, "speed": 1.15, "essential": false},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.66, "build": 1.01, "fixPose": true, "outfit": {"top": [0.75, 0.35, 0.5], "bottom": [0.08, 0.2, 0.62], "shoes": [0.58, 0.5, 0.5], "hair": [0.07, 0.55, 0.18], "skin": 0.62, "shirt": [0, 0, 0.92]}, "world": "park", "x": 41.6, "z": 19.5, "yaw": 0.0},
-    {"file": "assets/characters/character-09.glb", "kind": "npc", "height": 1.68, "build": 0.96, "fixPose": true, "outfit": {"top": [0.33, 0.4, 0.45], "bottom": [0.6, 0.3, 0.22], "shoes": [0, 0.55, 0.55], "hair": [0.07, 0.55, 0.18]}, "world": "park", "x": 67.8, "z": -38.2, "yaw": -2.71},
-    {"file": "assets/characters/character-03.glb", "kind": "npc", "height": 1.59, "build": 0.95, "fixPose": true, "outfit": {"top": [0.13, 0.6, 0.8], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0, 0.95], "hair": [0.1, 0.5, 0.68], "topSrc": [0.08, 0.06]}, "world": "park", "x": 84.2, "z": -3.2, "yaw": 3.14},
-    {"file": "assets/characters/character-06.glb", "kind": "npc", "height": 1.66, "build": 1.01, "fixPose": true, "outfit": {"top": [0.08, 0.6, 0.7], "bottom": [0.1, 0.35, 0.42], "shoes": [0, 0.55, 0.55], "hair": [0.1, 0.5, 0.68], "skin": 0.62, "shirt": [0, 0, 0.92]}, "world": "park", "x": 19.4, "z": 11.4, "yaw": -0.1}
-  ]
+ "models": [
+  {
+   "file": "assets/meshy/meshy-operator.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 56.7,
+   "z": -40.97,
+   "yaw": -0.523,
+   "height": 1.8,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-ticket.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 42.4,
+   "z": 17.8,
+   "yaw": -3.061,
+   "height": 1.78,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-operator.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 81.76,
+   "z": -6.58,
+   "yaw": -1.7,
+   "height": 1.8,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-host.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 64.9,
+   "z": 10.47,
+   "yaw": -2.305,
+   "height": 1.65,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-greeter.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 20.56,
+   "z": 11.79,
+   "yaw": 2.457,
+   "height": 1.75,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-mechanic.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 20.17,
+   "z": -38.23,
+   "yaw": 0.647,
+   "height": 1.7,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-vendor.glb",
+   "kind": "npc",
+   "world": "park",
+   "x": 30,
+   "z": 4,
+   "yaw": 2.583,
+   "height": 1.68,
+   "idle": "Idle",
+   "essential": true,
+   "abs": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 24.5,
+   "cx": 40,
+   "cz": -12,
+   "ang": 0.4,
+   "dir": 1,
+   "speed": 1.05,
+   "height": 1.82,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 25.5,
+   "cx": 40,
+   "cz": -12,
+   "ang": 1.9,
+   "dir": -1,
+   "speed": 1.12,
+   "height": 1.68,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 24.8,
+   "cx": 40,
+   "cz": -12,
+   "ang": 3.1,
+   "dir": 1,
+   "speed": 1.15,
+   "height": 1.25,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 26.0,
+   "cx": 40,
+   "cz": -12,
+   "ang": 4.6,
+   "dir": -1,
+   "speed": 0.85,
+   "height": 1.6,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 23.6,
+   "cx": 40,
+   "cz": -12,
+   "ang": 5.6,
+   "dir": 1,
+   "speed": 1.1,
+   "height": 1.68,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "park",
+   "wander": 26.4,
+   "cx": 40,
+   "cz": -12,
+   "ang": 2.6,
+   "dir": -1,
+   "speed": 1.0,
+   "height": 1.82,
+   "idle": "Idle",
+   "walk": "Walk",
+   "essential": true,
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-greeter.glb",
+   "kind": "npc",
+   "world": "hub",
+   "x": -3,
+   "z": 14,
+   "yaw": 0.54,
+   "height": 1.75,
+   "idle": "Idle",
+   "essential": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "hub",
+   "wander": 15,
+   "ang": 1.2,
+   "dir": 1,
+   "speed": 0.95,
+   "height": 1.6,
+   "idle": "Idle",
+   "walk": "Walk",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "hub",
+   "wander": 15,
+   "ang": 3.7,
+   "dir": -1,
+   "speed": 0.95,
+   "height": 1.25,
+   "idle": "Idle",
+   "walk": "Walk",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-operator.glb",
+   "kind": "npc",
+   "world": "stations",
+   "dx": 2.4,
+   "dz": 5.5,
+   "yaw": 0,
+   "height": 1.8,
+   "idle": "Idle",
+   "essential": true,
+   "credit": "Park staff made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "world": "hub",
+   "height": 1.78,
+   "wander": 12.6,
+   "ang": 0.6,
+   "speed": 1.15,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "world": "hub",
+   "height": 1.66,
+   "wander": 16.6,
+   "ang": 2.2,
+   "dir": -1,
+   "speed": 1.05,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "world": "hub",
+   "height": 1.64,
+   "wander": 14.8,
+   "ang": 3.9,
+   "speed": 1.0,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "world": "hub",
+   "height": 1.42,
+   "wander": 15.6,
+   "ang": 3.83,
+   "speed": 1.0,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "world": "hub",
+   "x": -9.0,
+   "z": 17.6,
+   "yaw": 4.55,
+   "height": 1.67,
+   "fixPose": true
+  },
+  {
+   "file": "assets/characters/character-12.glb",
+   "kind": "npc",
+   "world": "hub",
+   "x": -4.6,
+   "z": 22.6,
+   "yaw": 2.94,
+   "height": 1.8,
+   "fixPose": true
+  },
+  {
+   "file": "assets/characters/character-00.glb",
+   "kind": "npc",
+   "world": "hub",
+   "x": 8.0,
+   "z": 18.6,
+   "yaw": -2.73,
+   "height": 1.8,
+   "fixPose": true
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.86,
+   "build": 1.02,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.9,
+     0.25,
+     0.75
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.48
+   },
+   "world": "hub",
+   "wander": 13.6,
+   "ang": 5.97,
+   "dir": 1,
+   "speed": 1.21
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.79,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.48
+   },
+   "world": "hub",
+   "wander": 11.5,
+   "ang": 0.51,
+   "dir": -1,
+   "speed": 1.19
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.05,
+     0.35,
+     0.4
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ]
+   },
+   "world": "hub",
+   "wander": 13.8,
+   "ang": 6.27,
+   "dir": -1,
+   "speed": 1.18
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.69,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.12,
+     0.62
+    ],
+    "shirt": [
+     0,
+     0,
+     0.92
+    ],
+    "skin": 0.84
+   },
+   "world": "hub",
+   "wander": 14.5,
+   "ang": 5.5,
+   "dir": -1,
+   "speed": 0.91
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.9
+   },
+   "world": "hub",
+   "wander": 14.8,
+   "ang": 4.71,
+   "dir": -1,
+   "speed": 1.04
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.64,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.55,
+     0.2,
+     0.7
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0,
+     0,
+     0.6
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ]
+   },
+   "world": "hub",
+   "wander": 17.8,
+   "ang": 3.29,
+   "dir": 1,
+   "speed": 1.15
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.43,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.9,
+     0.25,
+     0.75
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.47
+   },
+   "world": "hub",
+   "wander": 16.1,
+   "ang": 6.03,
+   "dir": -1,
+   "speed": 1.1
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 1.0,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.47
+   },
+   "world": "hub",
+   "wander": 16.9,
+   "ang": 0.06,
+   "dir": 1,
+   "speed": 1.13
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.67,
+   "build": 1.07,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "shirt": [
+     0.13,
+     0.3,
+     0.85
+    ],
+    "skin": 0.84
+   },
+   "world": "hub",
+   "wander": 14.5,
+   "ang": 4.81,
+   "dir": -1,
+   "speed": 1.18
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.8,
+   "build": 0.94,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.62
+   },
+   "world": "hub",
+   "wander": 14.4,
+   "ang": 6.06,
+   "dir": -1,
+   "speed": 1.19
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.64,
+   "build": 0.93,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "hub",
+   "x": 20.47,
+   "z": 4.71,
+   "yaw": 2.94
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "build": 0.94,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.6
+   },
+   "world": "hub",
+   "x": 20.69,
+   "z": 3.63,
+   "yaw": -0.2
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.67,
+   "build": 1.07,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.05,
+     0.35,
+     0.4
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "shirt": [
+     0,
+     0,
+     0.92
+    ],
+    "skin": 0.84
+   },
+   "world": "hub",
+   "x": 8.08,
+   "z": 19.39,
+   "yaw": 1.99
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.49,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0,
+     0,
+     0.6
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.6
+   },
+   "world": "hub",
+   "x": 9.08,
+   "z": 18.94,
+   "yaw": -1.15
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.8
+   },
+   "world": "hub",
+   "x": -17.15,
+   "z": 12.13,
+   "yaw": 0.64
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.37,
+   "build": 0.94,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.6
+   },
+   "world": "hub",
+   "x": -16.49,
+   "z": 13.01,
+   "yaw": -2.5
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "build": 1.0,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "hub",
+   "x": -18.59,
+   "z": -9.79,
+   "yaw": -0.46
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.2
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ],
+    "shirt": [
+     0.13,
+     0.3,
+     0.85
+    ],
+    "skin": 0.84
+   },
+   "world": "hub",
+   "x": -19.08,
+   "z": -8.8,
+   "yaw": 2.68
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ],
+    "skin": 0.82
+   },
+   "world": "hub",
+   "x": -7.91,
+   "z": -19.46,
+   "yaw": -1.16
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.32,
+   "build": 1.04,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.6,
+     0.35,
+     0.32
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "hub",
+   "x": -8.92,
+   "z": -19.02,
+   "yaw": 1.98
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.63,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.55,
+     0.2,
+     0.7
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.47
+   },
+   "world": "hub",
+   "x": 16.63,
+   "z": -12.83,
+   "yaw": -2.46
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.61,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.47
+   },
+   "world": "hub",
+   "x": 15.94,
+   "z": -13.68,
+   "yaw": 0.68
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "world": "stations",
+   "abs": true,
+   "x": 3.4,
+   "z": -3.2,
+   "yaw": 0.38,
+   "height": 1.64,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "world": "stations",
+   "abs": true,
+   "x": 4.1,
+   "z": -3.6,
+   "yaw": 0.24,
+   "height": 1.42,
+   "fixPose": true,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "world": "stations",
+   "abs": true,
+   "x": 7.2,
+   "z": -5.5,
+   "yaw": -0.22,
+   "height": 1.78,
+   "fixPose": true
+  },
+  {
+   "file": "assets/characters/character-12.glb",
+   "kind": "npc",
+   "world": [
+    "wall",
+    "rome",
+    "taj",
+    "space",
+    "ocean",
+    "petra",
+    "rio",
+    "machu",
+    "maya"
+   ],
+   "abs": true,
+   "x": 8.0,
+   "z": -1.0,
+   "yaw": -0.69,
+   "height": 1.8,
+   "fixPose": true
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.69,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.08,
+     0.5,
+     0.42
+    ]
+   },
+   "world": "wall",
+   "abs": true,
+   "x": 6.17,
+   "z": -8.56,
+   "yaw": 0.22
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.63,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0.3,
+     0.25,
+     0.3
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.8
+   },
+   "world": "wall",
+   "abs": true,
+   "x": 7.81,
+   "z": -11.36,
+   "yaw": 0.31
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.74,
+   "build": 0.94,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.05,
+     0.35,
+     0.4
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0,
+     0.6
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.62
+   },
+   "world": "wall",
+   "abs": true,
+   "x": 7.17,
+   "z": -18.82,
+   "yaw": -0.13
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.73,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.75,
+     0.35,
+     0.5
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.62
+   },
+   "world": "space",
+   "abs": true,
+   "x": 6.27,
+   "z": -8.95,
+   "yaw": -0.32
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.67,
+   "build": 1.02,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.47
+   },
+   "world": "space",
+   "abs": true,
+   "x": 2.71,
+   "z": -17.28,
+   "yaw": 0.25
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.83,
+   "build": 1.07,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.48
+   },
+   "world": "space",
+   "abs": true,
+   "x": 7.23,
+   "z": -18.35,
+   "yaw": 0.29
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.84,
+   "build": 1.07,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.9,
+     0.25,
+     0.75
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.62
+   },
+   "world": "space",
+   "abs": true,
+   "x": 4.47,
+   "z": -21.14,
+   "yaw": 0.27
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.5,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.1,
+     0.5,
+     0.68
+    ]
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 3.27,
+   "z": -7.74,
+   "yaw": -0.18
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.79,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.48
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 6.28,
+   "z": -8.86,
+   "yaw": -0.45
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.86,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.08,
+     0.5,
+     0.42
+    ],
+    "skin": 0.82
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 7.73,
+   "z": -11.47,
+   "yaw": -0.1
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.47,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.6
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 2.55,
+   "z": -17.76,
+   "yaw": -0.32
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.83,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.05,
+     0.35,
+     0.4
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.48
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 7.29,
+   "z": -18.52,
+   "yaw": 0.4
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.2
+    ],
+    "bottom": [
+     0.3,
+     0.25,
+     0.3
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "shirt": [
+     0.13,
+     0.3,
+     0.85
+    ],
+    "skin": 0.62
+   },
+   "world": "ocean",
+   "abs": true,
+   "x": 4.82,
+   "z": -21.1,
+   "yaw": -0.0
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "build": 1.04,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ]
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 3.24,
+   "z": -7.14,
+   "yaw": 0.57
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.2
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.6
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 6.53,
+   "z": -9.12,
+   "yaw": 0.32
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.3,
+     0.25,
+     0.3
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.47
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 7.79,
+   "z": -11.37,
+   "yaw": 0.32
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.81,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.33,
+     0.4,
+     0.45
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.48
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 3.77,
+   "z": -12.77,
+   "yaw": -0.08
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.6,
+     0.35,
+     0.32
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ]
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 4.91,
+   "z": -15.28,
+   "yaw": 0.31
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.47,
+   "build": 0.94,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.33,
+     0.4,
+     0.45
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.6
+   },
+   "world": "petra",
+   "abs": true,
+   "x": 2.9,
+   "z": -17.34,
+   "yaw": 0.41
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "build": 1.07,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.08,
+     0.5,
+     0.42
+    ]
+   },
+   "world": "rio",
+   "abs": true,
+   "x": 7.53,
+   "z": -11.41,
+   "yaw": -0.0
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.33,
+     0.4,
+     0.45
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "shirt": [
+     0.13,
+     0.3,
+     0.85
+    ],
+    "skin": 0.62
+   },
+   "world": "rio",
+   "abs": true,
+   "x": 3.35,
+   "z": -12.28,
+   "yaw": -0.28
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.33,
+     0.4,
+     0.45
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "shirt": [
+     0.58,
+     0.3,
+     0.75
+    ],
+    "skin": 0.84
+   },
+   "world": "rio",
+   "abs": true,
+   "x": 5.24,
+   "z": -15.32,
+   "yaw": 0.39
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.46,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.47
+   },
+   "world": "rio",
+   "abs": true,
+   "x": 7.09,
+   "z": -18.8,
+   "yaw": -0.3
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "build": 1.04,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.75,
+     0.35,
+     0.5
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "shirt": [
+     0.58,
+     0.3,
+     0.75
+    ],
+    "skin": 0.62
+   },
+   "world": "machu",
+   "abs": true,
+   "x": 7.48,
+   "z": -11.53,
+   "yaw": -0.25
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0,
+     0,
+     0.6
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.6
+   },
+   "world": "machu",
+   "abs": true,
+   "x": 3.68,
+   "z": -12.23,
+   "yaw": 0.39
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ],
+    "shirt": [
+     0,
+     0,
+     0.92
+    ],
+    "skin": 0.84
+   },
+   "world": "machu",
+   "abs": true,
+   "x": 2.58,
+   "z": -17.44,
+   "yaw": 0.25
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 1.02,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "shirt": [
+     0,
+     0,
+     0.92
+    ],
+    "skin": 0.84
+   },
+   "world": "machu",
+   "abs": true,
+   "x": 6.9,
+   "z": -18.28,
+   "yaw": 0.22
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.37,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.58,
+     0.55,
+     0.5
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.8
+   },
+   "world": "maya",
+   "abs": true,
+   "x": 6.5,
+   "z": -8.64,
+   "yaw": -0.5
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.63,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.47
+   },
+   "world": "maya",
+   "abs": true,
+   "x": 3.89,
+   "z": -12.17,
+   "yaw": 0.29
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.79,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.48
+   },
+   "world": "maya",
+   "abs": true,
+   "x": 2.79,
+   "z": -17.61,
+   "yaw": 0.48
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "build": 1.04,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.6
+   },
+   "world": "maya",
+   "abs": true,
+   "x": 6.74,
+   "z": -18.32,
+   "yaw": 0.09
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.9,
+     0.25,
+     0.75
+    ],
+    "bottom": [
+     0.3,
+     0.25,
+     0.3
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.08,
+     0.5,
+     0.42
+    ]
+   },
+   "world": "maya",
+   "abs": true,
+   "x": 4.49,
+   "z": -21.13,
+   "yaw": -0.28
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.37,
+   "build": 1.06,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.03,
+     0.55,
+     0.35
+    ],
+    "skin": 0.8
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 3.29,
+   "z": -7.88,
+   "yaw": 0.0
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.42,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.6,
+     0.35,
+     0.32
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0,
+     0.6
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.8
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 6.51,
+   "z": -8.51,
+   "yaw": -0.22
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.71,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.6
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 7.7,
+   "z": -11.87,
+   "yaw": 0.14
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.65,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ]
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 4.81,
+   "z": -15.78,
+   "yaw": 0.17
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.59,
+   "build": 0.93,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0.3,
+     0.25,
+     0.3
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 6.79,
+   "z": -18.64,
+   "yaw": 0.14
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ],
+    "skin": 0.8
+   },
+   "world": "rome",
+   "abs": true,
+   "x": 4.79,
+   "z": -21.06,
+   "yaw": -0.03
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.61,
+   "build": 0.98,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.9
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 3.13,
+   "z": -7.53,
+   "yaw": 0.12
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.83,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.5,
+     0.45,
+     0.5
+    ],
+    "bottom": [
+     0,
+     0,
+     0.7
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.08,
+     0.5,
+     0.42
+    ],
+    "skin": 0.82
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 6.55,
+   "z": -8.92,
+   "yaw": 0.1
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.84,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0,
+     0,
+     0.9
+    ],
+    "bottom": [
+     0.6,
+     0.15,
+     0.45
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.48
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 3.84,
+   "z": -12.39,
+   "yaw": -0.1
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.63,
+   "build": 0.99,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.05,
+     0.35,
+     0.4
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ]
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 4.76,
+   "z": -15.78,
+   "yaw": -0.25
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.71,
+   "build": 1.05,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.1,
+     0.45,
+     0.42
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "shirt": [
+     0.58,
+     0.3,
+     0.75
+    ],
+    "skin": 0.84
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 2.83,
+   "z": -17.26,
+   "yaw": 0.46
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.67,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ]
+   },
+   "world": "taj",
+   "abs": true,
+   "x": 7.18,
+   "z": -18.26,
+   "yaw": 0.39
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.64,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "park",
+   "wander": 28.2,
+   "cx": 40,
+   "cz": -12,
+   "ang": 5.38,
+   "dir": -1,
+   "speed": 1.04,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-08.glb",
+   "kind": "npc",
+   "height": 1.29,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ]
+   },
+   "world": "park",
+   "wander": 27.9,
+   "cx": 40,
+   "cz": -12,
+   "ang": 4.35,
+   "dir": 1,
+   "speed": 1.08,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.58,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.06,
+     0.5,
+     0.28
+    ],
+    "skin": 0.47,
+    "topSrc": [
+     0.08,
+     0.06
+    ]
+   },
+   "world": "park",
+   "wander": 26.6,
+   "cx": 40,
+   "cz": -12,
+   "ang": 4.89,
+   "dir": -1,
+   "speed": 1.03,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.81,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.75,
+     0.35,
+     0.5
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ]
+   },
+   "world": "park",
+   "wander": 24.7,
+   "cx": 40,
+   "cz": -12,
+   "ang": 6.27,
+   "dir": 1,
+   "speed": 1.11,
+   "essential": true
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "build": 1.03,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ],
+    "skin": 0.47
+   },
+   "world": "park",
+   "wander": 28.1,
+   "cx": 40,
+   "cz": -12,
+   "ang": 2.43,
+   "dir": 1,
+   "speed": 1.15,
+   "essential": false
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "build": 1.03,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.95,
+     0.4,
+     0.65
+    ],
+    "bottom": [
+     0,
+     0,
+     0.14
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.1,
+     0.5,
+     0.68
+    ]
+   },
+   "world": "park",
+   "wander": 23.4,
+   "cx": 40,
+   "cz": -12,
+   "ang": 3.95,
+   "dir": -1,
+   "speed": 1.0,
+   "essential": false
+  },
+  {
+   "file": "assets/characters/character-01.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.47
+   },
+   "world": "park",
+   "wander": 23.4,
+   "cx": 40,
+   "cz": -12,
+   "ang": 5.01,
+   "dir": 1,
+   "speed": 1.1,
+   "essential": false
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.59,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.0,
+     0.55,
+     0.55
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0,
+     0,
+     0.12
+    ],
+    "hair": [
+     0.1,
+     0.5,
+     0.68
+    ]
+   },
+   "world": "park",
+   "wander": 28.9,
+   "cx": 40,
+   "cz": -12,
+   "ang": 0.0,
+   "dir": -1,
+   "speed": 1.2,
+   "essential": false
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 0.97,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.6,
+     0.45,
+     0.35
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.07,
+     0.6,
+     0.08
+    ]
+   },
+   "world": "park",
+   "wander": 24.5,
+   "cx": 40,
+   "cz": -12,
+   "ang": 4.85,
+   "dir": -1,
+   "speed": 1.15,
+   "essential": false
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.75,
+     0.35,
+     0.5
+    ],
+    "bottom": [
+     0.08,
+     0.2,
+     0.62
+    ],
+    "shoes": [
+     0.58,
+     0.5,
+     0.5
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ],
+    "skin": 0.62,
+    "shirt": [
+     0,
+     0,
+     0.92
+    ]
+   },
+   "world": "park",
+   "x": 41.6,
+   "z": 19.5,
+   "yaw": 0.0
+  },
+  {
+   "file": "assets/characters/character-09.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "build": 0.96,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.33,
+     0.4,
+     0.45
+    ],
+    "bottom": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.07,
+     0.55,
+     0.18
+    ]
+   },
+   "world": "park",
+   "x": 67.8,
+   "z": -38.2,
+   "yaw": -2.71
+  },
+  {
+   "file": "assets/characters/character-03.glb",
+   "kind": "npc",
+   "height": 1.59,
+   "build": 0.95,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.13,
+     0.6,
+     0.8
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0,
+     0.95
+    ],
+    "hair": [
+     0.1,
+     0.5,
+     0.68
+    ],
+    "topSrc": [
+     0.08,
+     0.06
+    ]
+   },
+   "world": "park",
+   "x": 84.2,
+   "z": -3.2,
+   "yaw": 3.14
+  },
+  {
+   "file": "assets/characters/character-06.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "build": 1.01,
+   "fixPose": true,
+   "outfit": {
+    "top": [
+     0.08,
+     0.6,
+     0.7
+    ],
+    "bottom": [
+     0.1,
+     0.35,
+     0.42
+    ],
+    "shoes": [
+     0,
+     0.55,
+     0.55
+    ],
+    "hair": [
+     0.1,
+     0.5,
+     0.68
+    ],
+    "skin": 0.62,
+    "shirt": [
+     0,
+     0,
+     0.92
+    ]
+   },
+   "world": "park",
+   "x": 19.4,
+   "z": 11.4,
+   "yaw": -0.1
+  }
+ ]
 }

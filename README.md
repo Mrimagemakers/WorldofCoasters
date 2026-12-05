@@ -22,6 +22,16 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.12 changes (Meshy park staff and guests, Envato skies)
+
+**New characters made with Meshy AI** (`assets/meshy/`, about 1.2 MB each, rigged with their own idle and walk animations):
+- Park staff: ride operator, ticket attendant, safety host, guest-services greeter, maintenance technician and food vendor.
+- Guests: dad, young woman, kid and grandma.
+- In Funland Park a staff member stands at each flat ride (Sky Wheel, Grand Carousel, Freefall 52, Wave Swinger, Spinning Teacups, Jolly Roger), a vendor works the midway and Meshy guests stroll the loop. Grand Central gets a greeter plus strolling guests, and every coaster station has a ride operator on the platform.
+- They're listed in `assets/sketchfab/manifest.json` like any other drop-in model, so they can be moved or repeated there.
+
+**360° sky domes from Envato Elements:** the sky shader now takes full 360° equirectangular sky panoramas (`SKY_DOME` in `index.html`). Funland Park uses `assets/skies/park-day.jpg` in the daytime and `park-sunset.jpg` for night rides (8192 px wide, with `-m` 4096 px versions for phones and Quest). Without the files the park falls back to its painted sky.
+
 ## v0.11 changes (sharper picture + smart glasses)
 
 **Sharper, cleaner picture**
