@@ -22,6 +22,18 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.13 changes (Envato park props, all-Meshy guests)
+
+**New Funland Park attractions from Envato Elements** (`assets/envato/`, converted to GLB, simplified and with WebP textures):
+- Big-top circus tent and kiddie Ferris wheel on the east lawn (the kiddie wheel turns, and its cabins stay level), plus the pirate dragon swing ship south of the Wave Swinger.
+- Carnival ticket kiosk, food cart, red popcorn machine (next to the food vendor) and sweets & ice-cream cart around the plaza.
+- New manifest option for props: `"spin": {"wheel": "<node>", "carts": "<regex>", "speed": 0.3}` turns a wheel node about its centre and keeps the named cabins upright.
+
+**Only well-built characters now:**
+- The Porch War characters (`assets/characters/`) are gone, and so is the low-poly procedural crowd. Every guest and staff member is a Meshy character.
+- 8 more Meshy guests were made (teen boy, mom, grandpa, girl, young man, woman, tourist, teen girl), making 18 characters in all. They took over every spot the old characters used and also stand on each station platform.
+- Friends' avatars in Ride with Friends still use the simple body. Add `?crowd` to the address to bring the old crowd back for testing.
+
 ## v0.12 changes (Meshy park staff and guests, Envato skies)
 
 **New characters made with Meshy AI** (`assets/meshy/`, about 1.2 MB each, rigged with their own idle and walk animations):

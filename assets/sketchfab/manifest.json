@@ -1,6 +1,102 @@
 {
  "models": [
   {
+   "file": "assets/envato/circus-tent.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 128,
+   "z": -22,
+   "yaw": -1.458,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Striped Big Top Circus Tent (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1
+  },
+  {
+   "file": "assets/envato/kiddie-wheel.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 112,
+   "z": 24,
+   "yaw": -2.034,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Colorful Ferris Wheel for Young Children (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1,
+   "spin": {
+    "wheel": "Wheel",
+    "carts": "^(Cart|Metals_carts)",
+    "speed": 0.32
+   }
+  },
+  {
+   "file": "assets/envato/dragon-ship.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 76,
+   "z": 46,
+   "yaw": -2.586,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Pirate Dragon Swing Ride (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1
+  },
+  {
+   "file": "assets/envato/ticket-booth.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 24,
+   "z": -22,
+   "yaw": 1.012,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Carnival Tickets Kiosk (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1
+  },
+  {
+   "file": "assets/envato/food-cart.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 31,
+   "z": -31,
+   "yaw": 0.442,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Mobile Food Cart Street Vendor Station (Envato Elements, licensed to PenGame Publishing)",
+   "height": 2.5
+  },
+  {
+   "file": "assets/envato/popcorn-machine.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 27.4,
+   "z": 6.6,
+   "yaw": 2.546,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Red Popcorn Machine (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1
+  },
+  {
+   "file": "assets/envato/sweets-cart.glb",
+   "kind": "prop",
+   "world": "park",
+   "x": 50,
+   "z": 5,
+   "yaw": -2.61,
+   "abs": true,
+   "clamp": false,
+   "essential": true,
+   "credit": "Mobile Sweets Cart with Candy and Ice Cream (Envato Elements, licensed to PenGame Publishing)",
+   "scale": 1
+  },
+  {
    "file": "assets/meshy/meshy-operator.glb",
    "kind": "npc",
    "world": "park",
@@ -238,915 +334,392 @@
    "credit": "Park staff made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
    "world": "hub",
-   "height": 1.78,
    "wander": 12.6,
    "ang": 0.6,
    "speed": 1.15,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
    "world": "hub",
-   "height": 1.66,
    "wander": 16.6,
    "ang": 2.2,
    "dir": -1,
    "speed": 1.05,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
    "world": "hub",
-   "height": 1.64,
    "wander": 14.8,
    "ang": 3.9,
    "speed": 1.0,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
    "world": "hub",
-   "height": 1.42,
    "wander": 15.6,
    "ang": 3.83,
    "speed": 1.0,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
    "world": "hub",
    "x": -9.0,
    "z": 17.6,
    "yaw": 4.55,
-   "height": 1.67,
-   "fixPose": true
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-12.glb",
-   "kind": "npc",
    "world": "hub",
    "x": -4.6,
    "z": 22.6,
    "yaw": 2.94,
-   "height": 1.8,
-   "fixPose": true
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-00.glb",
-   "kind": "npc",
    "world": "hub",
    "x": 8.0,
    "z": 18.6,
    "yaw": -2.73,
-   "height": 1.8,
-   "fixPose": true
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.86,
-   "build": 1.02,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.9,
-     0.25,
-     0.75
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.48
-   },
    "world": "hub",
    "wander": 13.6,
    "ang": 5.97,
    "dir": 1,
-   "speed": 1.21
+   "speed": 1.21,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.79,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.48
-   },
    "world": "hub",
    "wander": 11.5,
    "ang": 0.51,
    "dir": -1,
-   "speed": 1.19
+   "speed": 1.19,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.72,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.05,
-     0.35,
-     0.4
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ]
-   },
    "world": "hub",
    "wander": 13.8,
    "ang": 6.27,
    "dir": -1,
-   "speed": 1.18
+   "speed": 1.18,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.69,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.12,
-     0.62
-    ],
-    "shirt": [
-     0,
-     0,
-     0.92
-    ],
-    "skin": 0.84
-   },
    "world": "hub",
    "wander": 14.5,
    "ang": 5.5,
    "dir": -1,
-   "speed": 0.91
+   "speed": 0.91,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.65,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.9
-   },
    "world": "hub",
    "wander": 14.8,
    "ang": 4.71,
    "dir": -1,
-   "speed": 1.04
+   "speed": 1.04,
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.64,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.55,
-     0.2,
-     0.7
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0,
-     0,
-     0.6
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ]
-   },
    "world": "hub",
    "wander": 17.8,
    "ang": 3.29,
    "dir": 1,
-   "speed": 1.15
+   "speed": 1.15,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.43,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.9,
-     0.25,
-     0.75
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.47
-   },
    "world": "hub",
    "wander": 16.1,
    "ang": 6.03,
    "dir": -1,
-   "speed": 1.1
+   "speed": 1.1,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 1.0,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.47
-   },
    "world": "hub",
    "wander": 16.9,
    "ang": 0.06,
    "dir": 1,
-   "speed": 1.13
+   "speed": 1.13,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.67,
-   "build": 1.07,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "shirt": [
-     0.13,
-     0.3,
-     0.85
-    ],
-    "skin": 0.84
-   },
    "world": "hub",
    "wander": 14.5,
    "ang": 4.81,
    "dir": -1,
-   "speed": 1.18
+   "speed": 1.18,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.8,
-   "build": 0.94,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.62
-   },
    "world": "hub",
    "wander": 14.4,
    "ang": 6.06,
    "dir": -1,
-   "speed": 1.19
+   "speed": 1.19,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.64,
-   "build": 0.93,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
    "world": "hub",
    "x": 20.47,
    "z": 4.71,
-   "yaw": 2.94
+   "yaw": 2.94,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.6,
-   "build": 0.94,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.6
-   },
    "world": "hub",
    "x": 20.69,
    "z": 3.63,
-   "yaw": -0.2
+   "yaw": -0.2,
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.67,
-   "build": 1.07,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.05,
-     0.35,
-     0.4
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "shirt": [
-     0,
-     0,
-     0.92
-    ],
-    "skin": 0.84
-   },
    "world": "hub",
    "x": 8.08,
    "z": 19.39,
-   "yaw": 1.99
+   "yaw": 1.99,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.49,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0,
-     0,
-     0.6
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.6
-   },
    "world": "hub",
    "x": 9.08,
    "z": 18.94,
-   "yaw": -1.15
+   "yaw": -1.15,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.62,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.8
-   },
    "world": "hub",
    "x": -17.15,
    "z": 12.13,
-   "yaw": 0.64
+   "yaw": 0.64,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.37,
-   "build": 0.94,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.6
-   },
    "world": "hub",
    "x": -16.49,
    "z": 13.01,
-   "yaw": -2.5
+   "yaw": -2.5,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.68,
-   "build": 1.0,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
    "world": "hub",
    "x": -18.59,
    "z": -9.79,
-   "yaw": -0.46
-  },
-  {
-   "file": "assets/characters/character-06.glb",
+   "yaw": -0.46,
+   "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.2
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ],
-    "shirt": [
-     0.13,
-     0.3,
-     0.85
-    ],
-    "skin": 0.84
-   },
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
    "world": "hub",
    "x": -19.08,
    "z": -8.8,
-   "yaw": 2.68
+   "yaw": 2.68,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.78,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ],
-    "skin": 0.82
-   },
    "world": "hub",
    "x": -7.91,
    "z": -19.46,
-   "yaw": -1.16
+   "yaw": -1.16,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.32,
-   "build": 1.04,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.6,
-     0.35,
-     0.32
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
    "world": "hub",
    "x": -8.92,
    "z": -19.02,
-   "yaw": 1.98
+   "yaw": 1.98,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.63,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.55,
-     0.2,
-     0.7
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.47
-   },
    "world": "hub",
    "x": 16.63,
    "z": -12.83,
-   "yaw": -2.46
+   "yaw": -2.46,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.61,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.47
-   },
    "world": "hub",
    "x": 15.94,
    "z": -13.68,
-   "yaw": 0.68
+   "yaw": 0.68,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
    "world": "stations",
-   "abs": true,
    "x": 3.4,
    "z": -3.2,
    "yaw": 0.38,
-   "height": 1.64,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "abs": true,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
    "world": "stations",
-   "abs": true,
    "x": 4.1,
    "z": -3.6,
    "yaw": 0.24,
-   "height": 1.42,
-   "fixPose": true,
-   "essential": true
+   "essential": true,
+   "abs": true,
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
    "world": "stations",
-   "abs": true,
    "x": 7.2,
    "z": -5.5,
    "yaw": -0.22,
-   "height": 1.78,
-   "fixPose": true
+   "abs": true,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-12.glb",
-   "kind": "npc",
    "world": [
     "wall",
     "rome",
@@ -1158,1646 +731,545 @@
     "machu",
     "maya"
    ],
-   "abs": true,
    "x": 8.0,
    "z": -1.0,
    "yaw": -0.69,
-   "height": 1.8,
-   "fixPose": true
+   "abs": true,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.69,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.08,
-     0.5,
-     0.42
-    ]
-   },
    "world": "wall",
-   "abs": true,
    "x": 6.17,
    "z": -8.56,
-   "yaw": 0.22
-  },
-  {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.63,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.8
-   },
-   "world": "wall",
+   "yaw": 0.22,
    "abs": true,
-   "x": 7.81,
-   "z": -11.36,
-   "yaw": 0.31
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.74,
-   "build": 0.94,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.05,
-     0.35,
-     0.4
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0,
-     0.6
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.62
-   },
-   "world": "wall",
-   "abs": true,
-   "x": 7.17,
-   "z": -18.82,
-   "yaw": -0.13
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.73,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.75,
-     0.35,
-     0.5
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.62
-   },
-   "world": "space",
-   "abs": true,
-   "x": 6.27,
-   "z": -8.95,
-   "yaw": -0.32
-  },
-  {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.67,
-   "build": 1.02,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.47
-   },
-   "world": "space",
-   "abs": true,
-   "x": 2.71,
-   "z": -17.28,
-   "yaw": 0.25
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.83,
-   "build": 1.07,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.48
-   },
-   "world": "space",
-   "abs": true,
-   "x": 7.23,
-   "z": -18.35,
-   "yaw": 0.29
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.84,
-   "build": 1.07,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.9,
-     0.25,
-     0.75
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.62
-   },
-   "world": "space",
-   "abs": true,
-   "x": 4.47,
-   "z": -21.14,
-   "yaw": 0.27
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.5,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.1,
-     0.5,
-     0.68
-    ]
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 3.27,
-   "z": -7.74,
-   "yaw": -0.18
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.79,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.48
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 6.28,
-   "z": -8.86,
-   "yaw": -0.45
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.86,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.08,
-     0.5,
-     0.42
-    ],
-    "skin": 0.82
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 7.73,
-   "z": -11.47,
-   "yaw": -0.1
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.47,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.6
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 2.55,
-   "z": -17.76,
-   "yaw": -0.32
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.83,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.05,
-     0.35,
-     0.4
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.48
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 7.29,
-   "z": -18.52,
-   "yaw": 0.4
-  },
-  {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.65,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.2
-    ],
-    "bottom": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "shirt": [
-     0.13,
-     0.3,
-     0.85
-    ],
-    "skin": 0.62
-   },
-   "world": "ocean",
-   "abs": true,
-   "x": 4.82,
-   "z": -21.1,
-   "yaw": -0.0
-  },
-  {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.7,
-   "build": 1.04,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ]
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 3.24,
-   "z": -7.14,
-   "yaw": 0.57
-  },
-  {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.65,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.2
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.6
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 6.53,
-   "z": -9.12,
-   "yaw": 0.32
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.3,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.47
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 7.79,
-   "z": -11.37,
-   "yaw": 0.32
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.81,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.33,
-     0.4,
-     0.45
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.48
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 3.77,
-   "z": -12.77,
-   "yaw": -0.08
-  },
-  {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.7,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.6,
-     0.35,
-     0.32
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ]
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 4.91,
-   "z": -15.28,
-   "yaw": 0.31
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.47,
-   "build": 0.94,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.33,
-     0.4,
-     0.45
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.6
-   },
-   "world": "petra",
-   "abs": true,
-   "x": 2.9,
-   "z": -17.34,
-   "yaw": 0.41
-  },
-  {
-   "file": "assets/characters/character-01.glb",
+   "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "build": 1.07,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.08,
-     0.5,
-     0.42
-    ]
-   },
-   "world": "rio",
-   "abs": true,
-   "x": 7.53,
-   "z": -11.41,
-   "yaw": -0.0
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.33,
-     0.4,
-     0.45
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "shirt": [
-     0.13,
-     0.3,
-     0.85
-    ],
-    "skin": 0.62
-   },
-   "world": "rio",
+   "world": "wall",
+   "x": 7.81,
+   "z": -11.36,
+   "yaw": 0.31,
    "abs": true,
-   "x": 3.35,
-   "z": -12.28,
-   "yaw": -0.28
-  },
-  {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.65,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.33,
-     0.4,
-     0.45
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "shirt": [
-     0.58,
-     0.3,
-     0.75
-    ],
-    "skin": 0.84
-   },
-   "world": "rio",
-   "abs": true,
-   "x": 5.24,
-   "z": -15.32,
-   "yaw": 0.39
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.46,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.47
-   },
-   "world": "rio",
-   "abs": true,
-   "x": 7.09,
-   "z": -18.8,
-   "yaw": -0.3
-  },
-  {
-   "file": "assets/characters/character-06.glb",
+   "file": "assets/meshy/meshy-grandma.glb",
    "kind": "npc",
    "height": 1.6,
-   "build": 1.04,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.75,
-     0.35,
-     0.5
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "shirt": [
-     0.58,
-     0.3,
-     0.75
-    ],
-    "skin": 0.62
-   },
-   "world": "machu",
-   "abs": true,
-   "x": 7.48,
-   "z": -11.53,
-   "yaw": -0.25
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
+   "world": "wall",
+   "x": 7.17,
+   "z": -18.82,
+   "yaw": -0.13,
+   "abs": true,
+   "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
-   "height": 1.65,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0,
-     0,
-     0.6
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.6
-   },
-   "world": "machu",
-   "abs": true,
-   "x": 3.68,
-   "z": -12.23,
-   "yaw": 0.39
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
+   "world": "space",
+   "x": 6.27,
+   "z": -8.95,
+   "yaw": -0.32,
+   "abs": true,
+   "file": "assets/meshy/meshy-dad.glb",
    "kind": "npc",
-   "height": 1.7,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ],
-    "shirt": [
-     0,
-     0,
-     0.92
-    ],
-    "skin": 0.84
-   },
-   "world": "machu",
-   "abs": true,
-   "x": 2.58,
-   "z": -17.44,
-   "yaw": 0.25
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 1.02,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "shirt": [
-     0,
-     0,
-     0.92
-    ],
-    "skin": 0.84
-   },
-   "world": "machu",
+   "world": "space",
+   "x": 2.71,
+   "z": -17.28,
+   "yaw": 0.25,
    "abs": true,
-   "x": 6.9,
-   "z": -18.28,
-   "yaw": 0.22
-  },
-  {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.37,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.58,
-     0.55,
-     0.5
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.8
-   },
-   "world": "maya",
-   "abs": true,
-   "x": 6.5,
-   "z": -8.64,
-   "yaw": -0.5
-  },
-  {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.63,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.47
-   },
-   "world": "maya",
-   "abs": true,
-   "x": 3.89,
-   "z": -12.17,
-   "yaw": 0.29
-  },
-  {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.79,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.48
-   },
-   "world": "maya",
-   "abs": true,
-   "x": 2.79,
-   "z": -17.61,
-   "yaw": 0.48
-  },
-  {
-   "file": "assets/characters/character-03.glb",
+   "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "build": 1.04,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.6
-   },
-   "world": "maya",
-   "abs": true,
-   "x": 6.74,
-   "z": -18.32,
-   "yaw": 0.09
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
+   "world": "space",
+   "x": 7.23,
+   "z": -18.35,
+   "yaw": 0.29,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandpa.glb",
    "kind": "npc",
    "height": 1.72,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.9,
-     0.25,
-     0.75
-    ],
-    "bottom": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.08,
-     0.5,
-     0.42
-    ]
-   },
-   "world": "maya",
-   "abs": true,
-   "x": 4.49,
-   "z": -21.13,
-   "yaw": -0.28
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
+   "world": "space",
+   "x": 4.47,
+   "z": -21.14,
+   "yaw": 0.27,
+   "abs": true,
+   "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
-   "height": 1.37,
-   "build": 1.06,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.03,
-     0.55,
-     0.35
-    ],
-    "skin": 0.8
-   },
-   "world": "rome",
-   "abs": true,
-   "x": 3.29,
-   "z": -7.88,
-   "yaw": 0.0
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-08.glb",
+   "world": "ocean",
+   "x": 3.27,
+   "z": -7.74,
+   "yaw": -0.18,
+   "abs": true,
+   "file": "assets/meshy/meshy-teenboy.glb",
    "kind": "npc",
-   "height": 1.42,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.6,
-     0.35,
-     0.32
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0,
-     0.6
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.8
-   },
-   "world": "rome",
-   "abs": true,
-   "x": 6.51,
-   "z": -8.51,
-   "yaw": -0.22
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
+   "world": "ocean",
+   "x": 6.28,
+   "z": -8.86,
+   "yaw": -0.45,
+   "abs": true,
+   "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
-   "height": 1.71,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.6
-   },
-   "world": "rome",
-   "abs": true,
-   "x": 7.7,
-   "z": -11.87,
-   "yaw": 0.14
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
+   "world": "ocean",
+   "x": 7.73,
+   "z": -11.47,
+   "yaw": -0.1,
+   "abs": true,
+   "file": "assets/meshy/meshy-tourist.glb",
    "kind": "npc",
-   "height": 1.65,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ]
-   },
-   "world": "rome",
-   "abs": true,
-   "x": 4.81,
-   "z": -15.78,
-   "yaw": 0.17
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.59,
-   "build": 0.93,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
-   "world": "rome",
+   "world": "ocean",
+   "x": 2.55,
+   "z": -17.76,
+   "yaw": -0.32,
    "abs": true,
-   "x": 6.79,
-   "z": -18.64,
-   "yaw": 0.14
-  },
-  {
-   "file": "assets/characters/character-03.glb",
+   "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ],
-    "skin": 0.8
-   },
-   "world": "rome",
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "ocean",
+   "x": 7.29,
+   "z": -18.52,
+   "yaw": 0.4,
    "abs": true,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "ocean",
+   "x": 4.82,
+   "z": -21.1,
+   "yaw": -0.0,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 3.24,
+   "z": -7.14,
+   "yaw": 0.57,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 6.53,
+   "z": -9.12,
+   "yaw": 0.32,
+   "abs": true,
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 7.79,
+   "z": -11.37,
+   "yaw": 0.32,
+   "abs": true,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 3.77,
+   "z": -12.77,
+   "yaw": -0.08,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 4.91,
+   "z": -15.28,
+   "yaw": 0.31,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "petra",
+   "x": 2.9,
+   "z": -17.34,
+   "yaw": 0.41,
+   "abs": true,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rio",
+   "x": 7.53,
+   "z": -11.41,
+   "yaw": -0.0,
+   "abs": true,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rio",
+   "x": 3.35,
+   "z": -12.28,
+   "yaw": -0.28,
+   "abs": true,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rio",
+   "x": 5.24,
+   "z": -15.32,
+   "yaw": 0.39,
+   "abs": true,
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rio",
+   "x": 7.09,
+   "z": -18.8,
+   "yaw": -0.3,
+   "abs": true,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "machu",
+   "x": 7.48,
+   "z": -11.53,
+   "yaw": -0.25,
+   "abs": true,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "machu",
+   "x": 3.68,
+   "z": -12.23,
+   "yaw": 0.39,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "machu",
+   "x": 2.58,
+   "z": -17.44,
+   "yaw": 0.25,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "machu",
+   "x": 6.9,
+   "z": -18.28,
+   "yaw": 0.22,
+   "abs": true,
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "maya",
+   "x": 6.5,
+   "z": -8.64,
+   "yaw": -0.5,
+   "abs": true,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "maya",
+   "x": 3.89,
+   "z": -12.17,
+   "yaw": 0.29,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "maya",
+   "x": 2.79,
+   "z": -17.61,
+   "yaw": 0.48,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "maya",
+   "x": 6.74,
+   "z": -18.32,
+   "yaw": 0.09,
+   "abs": true,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "maya",
+   "x": 4.49,
+   "z": -21.13,
+   "yaw": -0.28,
+   "abs": true,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
+   "x": 3.29,
+   "z": -7.88,
+   "yaw": 0.0,
+   "abs": true,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
+   "x": 6.51,
+   "z": -8.51,
+   "yaw": -0.22,
+   "abs": true,
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
+   "x": 7.7,
+   "z": -11.87,
+   "yaw": 0.14,
+   "abs": true,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
+   "x": 4.81,
+   "z": -15.78,
+   "yaw": 0.17,
+   "abs": true,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
+   "x": 6.79,
+   "z": -18.64,
+   "yaw": 0.14,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "world": "rome",
    "x": 4.79,
    "z": -21.06,
-   "yaw": -0.03
+   "yaw": -0.03,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.61,
-   "build": 0.98,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.9
-   },
    "world": "taj",
-   "abs": true,
    "x": 3.13,
    "z": -7.53,
-   "yaw": 0.12
+   "yaw": 0.12,
+   "abs": true,
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.83,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.5,
-     0.45,
-     0.5
-    ],
-    "bottom": [
-     0,
-     0,
-     0.7
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.08,
-     0.5,
-     0.42
-    ],
-    "skin": 0.82
-   },
    "world": "taj",
-   "abs": true,
    "x": 6.55,
    "z": -8.92,
-   "yaw": 0.1
+   "yaw": 0.1,
+   "abs": true,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.84,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0,
-     0,
-     0.9
-    ],
-    "bottom": [
-     0.6,
-     0.15,
-     0.45
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.48
-   },
    "world": "taj",
-   "abs": true,
    "x": 3.84,
    "z": -12.39,
-   "yaw": -0.1
+   "yaw": -0.1,
+   "abs": true,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.63,
-   "build": 0.99,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.05,
-     0.35,
-     0.4
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ]
-   },
    "world": "taj",
-   "abs": true,
    "x": 4.76,
    "z": -15.78,
-   "yaw": -0.25
+   "yaw": -0.25,
+   "abs": true,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.71,
-   "build": 1.05,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.1,
-     0.45,
-     0.42
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "shirt": [
-     0.58,
-     0.3,
-     0.75
-    ],
-    "skin": 0.84
-   },
    "world": "taj",
-   "abs": true,
    "x": 2.83,
    "z": -17.26,
-   "yaw": 0.46
+   "yaw": 0.46,
+   "abs": true,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.67,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ]
-   },
    "world": "taj",
-   "abs": true,
    "x": 7.18,
    "z": -18.26,
-   "yaw": 0.39
+   "yaw": 0.39,
+   "abs": true,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.64,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
    "world": "park",
    "wander": 28.2,
    "cx": 40,
@@ -2805,36 +1277,15 @@
    "ang": 5.38,
    "dir": -1,
    "speed": 1.04,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-08.glb",
-   "kind": "npc",
-   "height": 1.29,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ]
-   },
    "world": "park",
    "wander": 27.9,
    "cx": 40,
@@ -2842,41 +1293,15 @@
    "ang": 4.35,
    "dir": 1,
    "speed": 1.08,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.58,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.06,
-     0.5,
-     0.28
-    ],
-    "skin": 0.47,
-    "topSrc": [
-     0.08,
-     0.06
-    ]
-   },
    "world": "park",
    "wander": 26.6,
    "cx": 40,
@@ -2884,36 +1309,15 @@
    "ang": 4.89,
    "dir": -1,
    "speed": 1.03,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.81,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.75,
-     0.35,
-     0.5
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ]
-   },
    "world": "park",
    "wander": 24.7,
    "cx": 40,
@@ -2921,37 +1325,15 @@
    "ang": 6.27,
    "dir": 1,
    "speed": 1.11,
-   "essential": true
+   "essential": true,
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.78,
-   "build": 1.03,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ],
-    "skin": 0.47
-   },
    "world": "park",
    "wander": 28.1,
    "cx": 40,
@@ -2959,36 +1341,15 @@
    "ang": 2.43,
    "dir": 1,
    "speed": 1.15,
-   "essential": false
+   "essential": false,
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.6,
-   "build": 1.03,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.95,
-     0.4,
-     0.65
-    ],
-    "bottom": [
-     0,
-     0,
-     0.14
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.1,
-     0.5,
-     0.68
-    ]
-   },
    "world": "park",
    "wander": 23.4,
    "cx": 40,
@@ -2996,37 +1357,15 @@
    "ang": 3.95,
    "dir": -1,
    "speed": 1.0,
-   "essential": false
+   "essential": false,
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-01.glb",
-   "kind": "npc",
-   "height": 1.82,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.47
-   },
    "world": "park",
    "wander": 23.4,
    "cx": 40,
@@ -3034,36 +1373,15 @@
    "ang": 5.01,
    "dir": 1,
    "speed": 1.1,
-   "essential": false
+   "essential": false,
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.59,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.0,
-     0.55,
-     0.55
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0,
-     0,
-     0.12
-    ],
-    "hair": [
-     0.1,
-     0.5,
-     0.68
-    ]
-   },
    "world": "park",
    "wander": 28.9,
    "cx": 40,
@@ -3071,36 +1389,15 @@
    "ang": 0.0,
    "dir": -1,
    "speed": 1.2,
-   "essential": false
+   "essential": false,
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 0.97,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.6,
-     0.45,
-     0.35
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.07,
-     0.6,
-     0.08
-    ]
-   },
    "world": "park",
    "wander": 24.5,
    "cx": 40,
@@ -3108,155 +1405,607 @@
    "ang": 4.85,
    "dir": -1,
    "speed": 1.15,
-   "essential": false
+   "essential": false,
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters",
+   "walk": "Walk"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.75,
-     0.35,
-     0.5
-    ],
-    "bottom": [
-     0.08,
-     0.2,
-     0.62
-    ],
-    "shoes": [
-     0.58,
-     0.5,
-     0.5
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ],
-    "skin": 0.62,
-    "shirt": [
-     0,
-     0,
-     0.92
-    ]
-   },
    "world": "park",
    "x": 41.6,
    "z": 19.5,
-   "yaw": 0.0
+   "yaw": 0.0,
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-09.glb",
-   "kind": "npc",
-   "height": 1.68,
-   "build": 0.96,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.33,
-     0.4,
-     0.45
-    ],
-    "bottom": [
-     0.6,
-     0.3,
-     0.22
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.07,
-     0.55,
-     0.18
-    ]
-   },
    "world": "park",
    "x": 67.8,
    "z": -38.2,
-   "yaw": -2.71
+   "yaw": -2.71,
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-03.glb",
-   "kind": "npc",
-   "height": 1.59,
-   "build": 0.95,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.13,
-     0.6,
-     0.8
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0,
-     0.95
-    ],
-    "hair": [
-     0.1,
-     0.5,
-     0.68
-    ],
-    "topSrc": [
-     0.08,
-     0.06
-    ]
-   },
    "world": "park",
    "x": 84.2,
    "z": -3.2,
-   "yaw": 3.14
+   "yaw": 3.14,
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
-   "file": "assets/characters/character-06.glb",
-   "kind": "npc",
-   "height": 1.66,
-   "build": 1.01,
-   "fixPose": true,
-   "outfit": {
-    "top": [
-     0.08,
-     0.6,
-     0.7
-    ],
-    "bottom": [
-     0.1,
-     0.35,
-     0.42
-    ],
-    "shoes": [
-     0,
-     0.55,
-     0.55
-    ],
-    "hair": [
-     0.1,
-     0.5,
-     0.68
-    ],
-    "skin": 0.62,
-    "shirt": [
-     0,
-     0,
-     0.92
-    ]
-   },
    "world": "park",
    "x": 19.4,
    "z": 11.4,
-   "yaw": -0.1
+   "yaw": -0.1,
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "wall",
+   "dx": 2.51,
+   "dz": -1.85,
+   "yaw": 0.36,
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "world": "wall",
+   "dx": 1.96,
+   "dz": 1.94,
+   "yaw": -0.32,
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "wall",
+   "dx": 1.93,
+   "dz": 5.31,
+   "yaw": -1.11,
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "world": "wall",
+   "dx": 2.75,
+   "dz": 8.27,
+   "yaw": -0.98,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "world": "wall",
+   "dx": 2.73,
+   "dz": 12.43,
+   "yaw": -0.9,
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "world": "petra",
+   "dx": 2.29,
+   "dz": -1.37,
+   "yaw": 1.07,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "world": "petra",
+   "dx": 3.07,
+   "dz": 1.8,
+   "yaw": 1.14,
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "petra",
+   "dx": 1.9,
+   "dz": 5.66,
+   "yaw": -0.5,
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "world": "petra",
+   "dx": 2.12,
+   "dz": 8.32,
+   "yaw": -0.46,
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "petra",
+   "dx": 3.6,
+   "dz": 11.78,
+   "yaw": 0.2,
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "world": "rio",
+   "dx": 3.21,
+   "dz": -1.63,
+   "yaw": 0.11,
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "world": "rio",
+   "dx": 1.94,
+   "dz": 1.46,
+   "yaw": -0.71,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "rio",
+   "dx": 3.3,
+   "dz": 5.23,
+   "yaw": -0.45,
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "world": "rio",
+   "dx": 3.09,
+   "dz": 8.65,
+   "yaw": -0.48,
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "rio",
+   "dx": 3.55,
+   "dz": 12.3,
+   "yaw": -0.61,
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "world": "machu",
+   "dx": 3.06,
+   "dz": -1.47,
+   "yaw": 0.9,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "world": "machu",
+   "dx": 3.4,
+   "dz": 1.69,
+   "yaw": 1.15,
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "world": "machu",
+   "dx": 2.06,
+   "dz": 5.22,
+   "yaw": 0.62,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "world": "machu",
+   "dx": 2.13,
+   "dz": 8.69,
+   "yaw": -1.11,
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "machu",
+   "dx": 3.27,
+   "dz": 12.36,
+   "yaw": 0.18,
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "world": "maya",
+   "dx": 3.73,
+   "dz": -1.69,
+   "yaw": 0.47,
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "maya",
+   "dx": 3.11,
+   "dz": 1.98,
+   "yaw": -0.11,
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "world": "maya",
+   "dx": 3.65,
+   "dz": 5.74,
+   "yaw": -0.06,
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "world": "maya",
+   "dx": 3.26,
+   "dz": 8.26,
+   "yaw": 0.48,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "maya",
+   "dx": 3.22,
+   "dz": 12.59,
+   "yaw": 0.77,
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "world": "rome",
+   "dx": 2.43,
+   "dz": -1.61,
+   "yaw": 0.4,
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "rome",
+   "dx": 1.85,
+   "dz": 1.86,
+   "yaw": -0.8,
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "world": "rome",
+   "dx": 2.06,
+   "dz": 4.86,
+   "yaw": 0.64,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "world": "rome",
+   "dx": 2.08,
+   "dz": 8.45,
+   "yaw": -0.26,
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "world": "rome",
+   "dx": 3.72,
+   "dz": 11.68,
+   "yaw": -0.12,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "world": "taj",
+   "dx": 3.01,
+   "dz": -1.12,
+   "yaw": 0.77,
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "taj",
+   "dx": 3.7,
+   "dz": 1.68,
+   "yaw": -0.2,
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "world": "taj",
+   "dx": 2.59,
+   "dz": 5.68,
+   "yaw": 1.1,
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "taj",
+   "dx": 2.13,
+   "dz": 8.38,
+   "yaw": -0.64,
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "world": "taj",
+   "dx": 2.31,
+   "dz": 12.08,
+   "yaw": 0.21,
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "world": "space",
+   "dx": 2.38,
+   "dz": -2.0,
+   "yaw": -0.19,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "space",
+   "dx": 2.61,
+   "dz": 1.97,
+   "yaw": 1.09,
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "world": "space",
+   "dx": 3.32,
+   "dz": 5.32,
+   "yaw": 0.28,
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngwoman.glb",
+   "kind": "npc",
+   "world": "space",
+   "dx": 3.29,
+   "dz": 8.25,
+   "yaw": 0.96,
+   "height": 1.68,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandpa.glb",
+   "kind": "npc",
+   "world": "space",
+   "dx": 3.52,
+   "dz": 12.47,
+   "yaw": 0.71,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teengirl.glb",
+   "kind": "npc",
+   "world": "ocean",
+   "dx": 2.66,
+   "dz": -1.6,
+   "yaw": -0.95,
+   "height": 1.62,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-teenboy.glb",
+   "kind": "npc",
+   "world": "ocean",
+   "dx": 3.2,
+   "dz": 1.46,
+   "yaw": -1.04,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-woman.glb",
+   "kind": "npc",
+   "world": "ocean",
+   "dx": 2.26,
+   "dz": 4.96,
+   "yaw": -0.38,
+   "height": 1.7,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-kid.glb",
+   "kind": "npc",
+   "world": "ocean",
+   "dx": 1.92,
+   "dz": 8.2,
+   "yaw": -0.84,
+   "height": 1.25,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-girl.glb",
+   "kind": "npc",
+   "world": "ocean",
+   "dx": 2.02,
+   "dz": 11.96,
+   "yaw": -1.14,
+   "height": 1.3,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-dad.glb",
+   "kind": "npc",
+   "world": "park",
+   "dx": 3.72,
+   "dz": -1.39,
+   "yaw": -0.84,
+   "height": 1.82,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-mom.glb",
+   "kind": "npc",
+   "world": "park",
+   "dx": 2.35,
+   "dz": 1.75,
+   "yaw": -0.33,
+   "height": 1.66,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-tourist.glb",
+   "kind": "npc",
+   "world": "park",
+   "dx": 2.07,
+   "dz": 5.65,
+   "yaw": 1.18,
+   "height": 1.72,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-grandma.glb",
+   "kind": "npc",
+   "world": "park",
+   "dx": 2.83,
+   "dz": 8.68,
+   "yaw": -0.99,
+   "height": 1.6,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
+  },
+  {
+   "file": "assets/meshy/meshy-youngman.glb",
+   "kind": "npc",
+   "world": "park",
+   "dx": 2.02,
+   "dz": 11.94,
+   "yaw": -0.56,
+   "height": 1.78,
+   "idle": "Idle",
+   "credit": "Park guests made with Meshy AI for World of Coasters"
   }
  ]
 }
