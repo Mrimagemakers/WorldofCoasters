@@ -1,0 +1,67 @@
+# World of Coasters: SideQuest listing
+
+## Required fields
+- **App Name:** World of Coasters
+- **Package Name:** com.pengamepublishing.worldofcoasters
+- **Version code / name:** 1 / 0.19.0
+- **Summary:** Ride roller coasters through the wonders of the world, then build your own coasters and theme park.
+
+## Description (SideQuest supports basic markdown)
+
+**Ride the wonders of the world.** World of Coasters takes you on roller coasters through the Great Wall of China, Petra, Rio, Machu Picchu, Chichén Itzá, the Colosseum, the Taj Mahal, outer space and the lost city of Atlantis.
+
+**The Ultimate World Tour.** One 2 km coaster blasts through nine giant glowing portals. The sky changes with every world you enter.
+
+**Funland Park.** Walk a busy amusement park full of guests. Ride the Ferris wheel, the carousel, the drop tower, the swings and the teacups, and drive the bumper cars yourself.
+
+**Build your own.** Lay out a coaster with the Coaster Builder, including lifts, launches, loops and tunnels, then ride it. Decorate your own park with the Park Builder.
+
+**Features**
+- 11 worlds, from ancient wonders to deep space
+- Coaster Builder and Park Builder
+- Hidden relics to collect in every world
+- Day and night rides
+- Seated play and comfort options
+- Ride with friends (multiplayer)
+
+Made by PenGame Publishing, LLC (Atlanta, GA).
+
+## Search tags
+roller coaster, coaster, theme park, amusement park, simulation, casual, family, travel, world wonders, space, builder, sandbox, multiplayer
+
+## Compatibility and options
+- **Devices:** Meta Quest 3, Quest 3S, Quest 2, Quest Pro
+- **Comfort:** Intense (fast drops, loops and launches). Seated mode available.
+- **Seated only:** No (seated or standing)
+- **License:** Free (or set a price)
+
+## Assets in this folder
+| File | Use | Size |
+|---|---|---|
+| sq-banner.png | Listing banner (key content in the middle 500×300) | 2048×370 |
+| sq-icon.png | Listing icon | 580×470 |
+| sq-feature.png | Optional free homepage feature request | 2048×500 |
+| screenshot-*.png | Screenshots | 1920×1080 |
+| WorldOfCoasters-0.19.0-quest.apk | The Quest app (signed) | 4 MB |
+
+Trailer: upload the trailer to YouTube (unlisted is fine) and paste the link into the listing.
+
+## Download URL
+SideQuest needs a direct link to the APK (not Google Drive). Use a GitHub Release asset on the WorldofCoasters repo, or Dropbox with `dl=1` at the end of the link.
+
+## Hiding the browser bar (Digital Asset Links)
+To make the installed app open full-screen with no browser address bar, this file must be served at `https://mrimagemakers.github.io/.well-known/assetlinks.json`. That needs a GitHub repo named `mrimagemakers.github.io`, holding `.well-known/assetlinks.json` with this content:
+
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.pengamepublishing.worldofcoasters",
+    "sha256_cert_fingerprints": ["C7:36:07:7F:52:78:A7:D2:C8:9F:FB:93:EB:D9:B5:72:18:EE:78:3D:CC:FF:6C:75:B5:72:B4:AD:F5:D7:2D:C0"]
+  }
+}]
+```
+
+## Signing key
+The app is signed with the PenGame Publishing release key (fingerprint above). Every future update must be signed with the same key, so keep the keystore file and its passwords somewhere safe and private. They must never go into the public repo.
