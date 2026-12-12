@@ -22,6 +22,32 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.15 changes (new menu, Park Builder, better Coaster Builder)
+
+**New start menu**
+- A live 3D scene replaces the old poster: a floating coaster circuit with a vertical loop, chasing lights and a running train, with drifting islands for the worlds.
+- Accurate copy about the 10 worlds and today's features.
+- Three ways in: **Enter Grand Central**, **Build a Coaster** and **Build Your Park** (the last two go straight to the builders in Funland Park).
+- Tappable cards for every world jump straight to that world.
+- Animated entrance and a shimmering title. Works on phones, where the scene sits behind the buttons.
+
+**Park Builder (Funland Park → 🎡 Park Builder, or Build Your Park on the menu)**
+- Place 16 kinds of things on the park lawns:
+  - Rides: big top, kiddie wheel (it turns), dragon ship
+  - Stands: ticket booth, food cart, popcorn cart, sweets cart
+  - People: a waving greeter, chatting guests
+  - Scenery: shade trees, pines, flower beds, benches, lamp posts, balloon stands, fountains
+- A green or red ring shows where things fit; nothing can be placed on tracks, rides or other items.
+- Rotate (R), remove and clear all.
+- Up to 80 items, saved on the device, with a share link (`?park=`).
+
+**Coaster Builder upgrades**
+- 5 new pieces: U-turn left/right, S-bend left/right and a Mega lift (42 m).
+- 🎲 Surprise me builds a random layout and keeps the most exciting one that stays under 4.6 G and never stalls.
+- Six track colour themes (Funland, Inferno, Jungle, Midnight, Glacier, Candy). Your theme is used on the real ride and saved in share links (old links still work).
+- A piece list under the stats: tap ✕ to remove any piece, not just the last one.
+- A little train runs the design in the preview so you can see it move.
+
 ## v0.14 changes (natural-looking guests, clear tracks)
 
 - Every Meshy character has new animations: a calm standing idle, "stand and chat", plus a friendly wave for the greeter, ticket attendant and safety host. The old look-around idle (which made people look lost) is gone.
