@@ -65,6 +65,7 @@ body.pad :focus{outline:3px solid #e9b54a!important;outline-offset:2px;box-shado
 .bseq{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:thin}.bseq .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:3px 4px 3px 9px;white-space:nowrap}.bseq .chip button{padding:0 6px;min-height:20px;font-size:11px;border-radius:10px}.bseq i{opacity:.6;font-size:12px}
 .bthemes{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0}.bthemes span{font-size:11px;opacity:.75;margin-right:2px}.bthemes button{font-size:11px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px}.bthemes i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.5)}
 #pItems{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}#pItems button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 2px}#pItems button span{font-size:20px}.phint{font-size:12px;color:#8fd8ff;margin:4px 0}
+#cards .card .thumb{height:96px;border-radius:10px;background:#101640 center/cover no-repeat;margin:0 0 8px}
 #cover{position:fixed;inset:0;z-index:30;overflow-y:auto;background:transparent;padding:16px}
 #coverIn{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:1240px;margin:0 auto}
 #cover .rise{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
@@ -80,11 +81,11 @@ body.pad :focus{outline:3px solid #e9b54a!important;outline-offset:2px;box-shado
 #intro .feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}#intro .feats span{font-size:11.5px;color:#d7e2ff;background:rgba(10,16,48,.62);border:1px solid rgba(143,216,255,.25);border-radius:20px;padding:5px 10px;backdrop-filter:blur(4px)}
 #worldStrip .wsHead{font:800 12px Inter,system-ui;letter-spacing:.28em;color:#8fd8ff;margin:0 0 8px 2px}#worldStrip .wsHead small{letter-spacing:.04em;font-weight:600;color:#9aa6cc;margin-left:8px}
 #wsCards{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.ws{flex:0 0 168px;scroll-snap-align:start;border-radius:16px;padding:12px;min-height:118px;position:relative;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.18);overflow:hidden;transition:transform .2s,box-shadow .2s;text-align:left;font:inherit}
-.ws:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b));opacity:.82}.ws:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(5,8,22,.7))}
+.ws{flex:0 0 220px;scroll-snap-align:start;border-radius:16px;padding:12px;min-height:165px;display:flex;flex-direction:column;justify-content:flex-end;background:#101640 var(--img) center/cover no-repeat;position:relative;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.18);overflow:hidden;transition:transform .2s,box-shadow .2s;text-align:left;font:inherit}
+.ws:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b));opacity:.0;transition:opacity .2s}.ws:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,22,0) 35%,rgba(5,8,22,.92));}.ws .ic{position:absolute!important;top:10px;left:10px;font-size:20px!important;background:rgba(5,8,22,.55);border-radius:10px;padding:4px 6px;backdrop-filter:blur(4px)}.ws:hover .ic{transform:scale(1.1)}.ws{transition:transform .2s,box-shadow .2s,background-size .4s;background-size:110%}.ws:hover{background-size:122%}
 .ws>*{position:relative;z-index:1}.ws .ic{font-size:28px;line-height:1}.ws .nm{font:800 13.5px Inter,system-ui;margin-top:8px;line-height:1.2}.ws .rg{font-size:11px;opacity:.85;margin-top:2px}.ws .st{font-size:10.5px;margin-top:6px;color:#fff6d6;opacity:.9}
 .ws:hover,.ws:focus-visible{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.45)}.ws.locked{filter:saturate(.35);cursor:default}
-@media(max-width:700px){#intro .cta button{flex:1 1 100%}#intro .cta.small button{flex:1 1 40%}.ws{flex-basis:146px}}
+@media(max-width:700px){#intro .cta button{flex:1 1 100%}#intro .cta.small button{flex:1 1 40%}.ws{flex-basis:180px;min-height:136px}}
 body:has(#cover:not(.hidden)) #hud{visibility:hidden}
 #intro .cta button{margin:0;min-height:48px}#intro .cta.small button{min-height:38px}
 @media(max-height:560px){#intro{padding:8px}#intro h1{font-size:34px;margin-bottom:6px}#intro p{display:none}#intro .pre,#intro .tag{margin-bottom:6px;font-size:10px}#start{padding:11px 20px;margin-top:2px}}
@@ -2292,7 +2293,7 @@ addEventListener('pointerup',()=>{duckHeld=false;});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.add('hidden'));
 $('#results').addEventListener('click',e=>{const b=e.target.closest('[data-res]');if(!b)return;$('#results').classList.add('hidden');const r=b.dataset.res;if(r==='go')dispatch();else if(r==='exit')transition(()=>toStation());else transition(enterHub);});
 
-function openDirectory(){const cards=$('#cards');cards.innerHTML=WORLDS.map(w=>`<div class="card ${w.ready?'ready':'locked'}" tabindex="0" data-w="${w.id}"><div class="num">${String(w.n).padStart(2,'0')}</div><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.ready?`▶ Ride now · Relics ${relicCount(w.id)}/3${save.best[w.id]?' · Best '+save.best[w.id].toLocaleString():''}`:'🔒 Coming soon'}</div></div>`).join('');
+function openDirectory(){const cards=$('#cards');cards.innerHTML=WORLDS.map(w=>`<div class="card ${w.ready?'ready':'locked'}" tabindex="0" data-w="${w.id}"><div class="thumb" style="background-image:url('assets/thumbs/${w.id}.webp')"></div><div class="num">${String(w.n).padStart(2,'0')}</div><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.ready?`▶ Ride now · Relics ${relicCount(w.id)}/3${save.best[w.id]?' · Best '+save.best[w.id].toLocaleString():''}`:'🔒 Coming soon'}</div></div>`).join('');
  cards.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const w=byId(c.dataset.w);if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}$('#directory').classList.add('hidden');transition(()=>enterWorld(w.id));};
  $('#directory').classList.remove('hidden');}
 function openComfort(){
@@ -2809,7 +2810,7 @@ addEventListener('keydown',e=>{if(!CARD.on)return;if(['Enter','NumpadEnter','Med
 renderWorldStrip();
 function renderWorldStrip(){const el=$('#wsCards');if(!el)return;const hex=c=>'#'+c.toString(16).padStart(6,'0');
  const order=WORLDS.filter(w=>w.id!=='tour').concat(WORLDS.filter(w=>w.id==='tour'));
- el.innerHTML=order.map(w=>`<button type="button" class="ws ${w.ready?'':'locked'}" data-w="${w.id}" style="--a:${hex(w.c1)};--b:${hex(w.c2)}" title="${w.blurb.replace(/"/g,'&quot;')}"><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.id==='park'?'Rides · Coaster & Park Builder':w.ready?`Relics ${relicCount(w.id)}/3`:'Coming soon'}</div></button>`).join('');
+ el.innerHTML=order.map(w=>`<button type="button" class="ws ${w.ready?'':'locked'}" data-w="${w.id}" style="--a:${hex(w.c1)};--b:${hex(w.c2)};--img:url('assets/thumbs/${w.id}.webp')" title="${w.blurb.replace(/"/g,'&quot;')}"><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.id==='park'?'Rides · Coaster & Park Builder':w.ready?`Relics ${relicCount(w.id)}/3`:'Coming soon'}</div></button>`).join('');
  el.onclick=e=>{const c=e.target.closest('.ws');if(!c)return;const w=byId(c.dataset.w);if(!w?.ready){toast(w.name.toUpperCase()+' · COMING SOON',2);return;}quickStart(()=>transition(()=>enterWorld(w.id)));};}
 async function quickStart(then){await start();setTimeout(then,350);}
 function startBuilder(tab){quickStart(()=>{transition(()=>enterWorld('park'));const t0=performance.now();const wait=()=>{if(mode==='station'&&W?.id==='park'){setTimeout(()=>openBuilder(tab),400);return;}if(performance.now()-t0<20000)setTimeout(wait,200);};setTimeout(wait,400);});}
@@ -2860,7 +2861,11 @@ function buildMenu(){const sc=new THREE.Scene();MENU.scene=sc;const cam=new THRE
   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,4.4,6),S(0xffffff));leg.position.set(0,2,0);g.add(leg);MENU.wheel=w;});
  mk(-10,32,-62,0x2a3a6a,g=>{const pl=new THREE.Mesh(new THREE.SphereGeometry(2.2,20,14),S(0x8fd8ff));pl.position.y=3;g.add(pl);const rg=new THREE.Mesh(new THREE.TorusGeometry(3.4,.18,6,40),S(0x7b5cff));rg.position.y=3;rg.rotation.x=1.2;g.add(rg);});
  mk(18,-20,-8,0x2a8aa0,g=>{for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.5,2+Math.random()*2,6),S(0xff8a6a));c.position.set(Math.cos(i)*2.6,1.2,Math.sin(i)*2.6);g.add(c);}const d=new THREE.Mesh(new THREE.SphereGeometry(1.6,14,10,0,TAU,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x4fe0e8,transparent:true,opacity:.7,emissive:0x1a8aa0,emissiveIntensity:.6}));d.position.y=.3;g.add(d);});
- MENU.isl=isl;}
+ MENU.isl=isl;
+ // swap the placeholder islands for the Meshy-made dioramas as they arrive
+ ['wall','rome','taj','park','space','ocean'].forEach((id,i)=>{new GLTFLoader().load('assets/menu/isl-'+id+'.glb',gl=>{const g=isl[i];if(!g||!MENU.scene)return;const m=gl.scene;const bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new V3()),c=bb.getCenter(new V3());const k=17/Math.max(sz.x,sz.z);m.position.set(-c.x*k,-c.y*k,-c.z*k);m.scale.setScalar(k);
+  m.traverse(o=>{if(o.isMesh&&o.material){o.material.roughness=Math.max(.5,o.material.roughness??.8);o.material.metalness=0;if(o.material.map)o.material.map.anisotropy=MAX_ANI;if(o.material.map){o.material.emissiveMap=o.material.map;o.material.emissive=new THREE.Color(0xffffff);o.material.emissiveIntensity=.32;}}});
+  [...g.children].forEach(ch=>{g.remove(ch);disposeTree(ch);});g.scale.setScalar(1);g.add(m);if(id==='park')MENU.wheel=null;},undefined,()=>{});});}
 function menuRender(dt){if(!MENU.scene)buildMenu();const M=MENU;M.t+=dt;const cam=M.cam;
  // train: speed follows height so it slows on top and races through the dips
  const hmax=24,v=Math.sqrt(Math.max(30,M.v*M.v+2*9.81*(hmax-M.train[0].position.y)))*.55;M.s=(M.s+v*dt/M.curve.getLength())%1;

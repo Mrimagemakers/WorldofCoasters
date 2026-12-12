@@ -22,6 +22,11 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.16 changes (Meshy art on the menu)
+
+- New illustrated thumbnails for every world, made with Meshy text-to-image (`assets/thumbs/*.webp`, 640×480). They show on the menu's world cards and in the in-game Portal Directory.
+- The floating islands behind the menu are now 3D dioramas made with Meshy (`assets/menu/isl-*.glb`, about 1 MB each): Great Wall, Colosseum, Taj Mahal, Funland Park, a space station and Atlantis.
+
 ## v0.15 changes (new menu, Park Builder, better Coaster Builder)
 
 **New start menu**
