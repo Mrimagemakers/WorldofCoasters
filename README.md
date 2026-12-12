@@ -22,6 +22,11 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.18 changes (more people, better Funland textures, new World Tour islands)
+- **More people.** Funland now has guests gathered at every flat ride (about 28 more). The crowd limit is higher: up to 30 guests in Funland on standard quality and 60 on Ultra. The World Tour station now has 14 travellers and 3 crew members. Everyone is still kept clear of the tracks.
+- **Funland textures.** The plain sand midway is now colorful terracotta, cream and charcoal paver bricks, and the paths match. The lawns are greener with mowing stripes and small patches of flowers.
+- **World Tour floating islands.** All nine zones now use Meshy dioramas. There are new Meshy islands for Petra (the Treasury) and Chichén Itzá (El Castillo). Machu Picchu and Rio sit on new Meshy rock bases, with stone terraces and Huayna Picchu or a beach, bay and cable car added on top. The rock-like puffs between portals are now soft drifting clouds.
+
 ## v0.17 changes (Ultimate World Tour, drivable bumper cars, new menu train)
 - **The Ultimate World Tour is open.** World 10 is a 2 km coaster from a golden floating station through nine giant portals, one per world: Great Wall, Petra, Rio, Machu Picchu, Chichén Itzá, the Colosseum, the Taj Mahal, Outer Space and Atlantis. The sky and fog change to each world's colors as you pass its portal, and a landmark floats beside every zone: the Meshy island dioramas for five worlds, plus new built-in Petra, Rio, Machu Picchu and Chichén Itzá set pieces. There are two launches, a 76 m top hat, camelback airtime hills, and three relics to find.
 - **Bumper cars you can drive.** The Funland arena has nine cars built from the two new bumper car models (retro galaxy and striped). Ride it and steer with WASD, the arrow keys or the left stick. Cars bounce off the walls and each other, with bump sounds and controller rumble.
