@@ -47,7 +47,7 @@ roller coaster, coaster, theme park, amusement park, simulation, casual, family,
 Trailer: upload the trailer to YouTube (unlisted is fine) and paste the link into the listing.
 
 ## Download URL
-SideQuest needs a direct link to the APK (not Google Drive). Use a GitHub Release asset on the WorldofCoasters repo, or Dropbox with `dl=1` at the end of the link.
+**APK link:** https://mrimagemakers.github.io/WorldofCoasters/downloads/WorldOfCoasters-0.19.0-quest.apk (a new version gets a new file name in the same folder).
 
 ## Hiding the browser bar (Digital Asset Links)
 To make the installed app open full-screen with no browser address bar, this file must be served at `https://mrimagemakers.github.io/.well-known/assetlinks.json`. That needs a GitHub repo named `mrimagemakers.github.io`, holding `.well-known/assetlinks.json` with this content:
