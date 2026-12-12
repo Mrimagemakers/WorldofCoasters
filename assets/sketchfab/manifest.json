@@ -104,7 +104,7 @@
    "z": -40.97,
    "yaw": -0.523,
    "height": 1.8,
-   "idle": "Idle",
+   "idle": "Chat",
    "essential": true,
    "abs": true,
    "credit": "Park staff made with Meshy AI for World of Coasters"
@@ -143,7 +143,7 @@
    "z": 10.47,
    "yaw": -2.305,
    "height": 1.65,
-   "idle": "Idle",
+   "idle": "Chat",
    "essential": true,
    "abs": true,
    "credit": "Park staff made with Meshy AI for World of Coasters"
@@ -156,7 +156,7 @@
    "z": 11.79,
    "yaw": 2.457,
    "height": 1.75,
-   "idle": "Idle",
+   "idle": "Wave",
    "essential": true,
    "abs": true,
    "credit": "Park staff made with Meshy AI for World of Coasters"
@@ -291,7 +291,7 @@
    "z": 14,
    "yaw": 0.54,
    "height": 1.75,
-   "idle": "Idle",
+   "idle": "Wave",
    "essential": true,
    "credit": "Park staff made with Meshy AI for World of Coasters"
   },
@@ -329,7 +329,7 @@
    "dz": 5.5,
    "yaw": 0,
    "height": 1.8,
-   "idle": "Idle",
+   "idle": "Chat",
    "essential": true,
    "credit": "Park staff made with Meshy AI for World of Coasters"
   },
@@ -405,7 +405,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -557,7 +557,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -579,7 +579,7 @@
    "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -601,7 +601,7 @@
    "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -623,7 +623,7 @@
    "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -645,7 +645,7 @@
    "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -667,7 +667,7 @@
    "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -691,7 +691,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -716,7 +716,7 @@
    "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -750,7 +750,7 @@
    "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -774,7 +774,7 @@
    "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -798,7 +798,7 @@
    "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -822,7 +822,7 @@
    "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -846,7 +846,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -870,7 +870,7 @@
    "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -894,7 +894,7 @@
    "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -918,7 +918,7 @@
    "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -942,7 +942,7 @@
    "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -966,7 +966,7 @@
    "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -990,7 +990,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1014,7 +1014,7 @@
    "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1038,7 +1038,7 @@
    "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1062,7 +1062,7 @@
    "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1086,7 +1086,7 @@
    "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1110,7 +1110,7 @@
    "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1134,7 +1134,7 @@
    "file": "assets/meshy/meshy-mom.glb",
    "kind": "npc",
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1158,7 +1158,7 @@
    "file": "assets/meshy/meshy-woman.glb",
    "kind": "npc",
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1182,7 +1182,7 @@
    "file": "assets/meshy/meshy-youngman.glb",
    "kind": "npc",
    "height": 1.78,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1206,7 +1206,7 @@
    "file": "assets/meshy/meshy-teengirl.glb",
    "kind": "npc",
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1230,7 +1230,7 @@
    "file": "assets/meshy/meshy-youngwoman.glb",
    "kind": "npc",
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1254,7 +1254,7 @@
    "file": "assets/meshy/meshy-girl.glb",
    "kind": "npc",
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1421,7 +1421,7 @@
    "file": "assets/meshy/meshy-grandpa.glb",
    "kind": "npc",
    "height": 1.72,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1443,7 +1443,7 @@
    "file": "assets/meshy/meshy-teenboy.glb",
    "kind": "npc",
    "height": 1.72,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1465,7 +1465,7 @@
    "dz": -1.85,
    "yaw": 0.36,
    "height": 1.6,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1487,7 +1487,7 @@
    "dz": 5.31,
    "yaw": -1.11,
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1509,7 +1509,7 @@
    "dz": 12.43,
    "yaw": -0.9,
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1531,7 +1531,7 @@
    "dz": 1.8,
    "yaw": 1.14,
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1553,7 +1553,7 @@
    "dz": 8.32,
    "yaw": -0.46,
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1575,7 +1575,7 @@
    "dz": -1.63,
    "yaw": 0.11,
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1597,7 +1597,7 @@
    "dz": 5.23,
    "yaw": -0.45,
    "height": 1.6,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1619,7 +1619,7 @@
    "dz": 12.3,
    "yaw": -0.61,
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1641,7 +1641,7 @@
    "dz": 1.69,
    "yaw": 1.15,
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1663,7 +1663,7 @@
    "dz": 8.69,
    "yaw": -1.11,
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1685,7 +1685,7 @@
    "dz": -1.69,
    "yaw": 0.47,
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1707,7 +1707,7 @@
    "dz": 5.74,
    "yaw": -0.06,
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1729,7 +1729,7 @@
    "dz": 12.59,
    "yaw": 0.77,
    "height": 1.6,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1751,7 +1751,7 @@
    "dz": 1.86,
    "yaw": -0.8,
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1773,7 +1773,7 @@
    "dz": 8.45,
    "yaw": -0.26,
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1795,7 +1795,7 @@
    "dz": -1.12,
    "yaw": 0.77,
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1817,7 +1817,7 @@
    "dz": 5.68,
    "yaw": 1.1,
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1839,7 +1839,7 @@
    "dz": 12.08,
    "yaw": 0.21,
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1861,7 +1861,7 @@
    "dz": 1.97,
    "yaw": 1.09,
    "height": 1.6,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1883,7 +1883,7 @@
    "dz": 8.25,
    "yaw": 0.96,
    "height": 1.68,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1905,7 +1905,7 @@
    "dz": -1.6,
    "yaw": -0.95,
    "height": 1.62,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1927,7 +1927,7 @@
    "dz": 4.96,
    "yaw": -0.38,
    "height": 1.7,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1949,7 +1949,7 @@
    "dz": 11.96,
    "yaw": -1.14,
    "height": 1.3,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1971,7 +1971,7 @@
    "dz": 1.75,
    "yaw": -0.33,
    "height": 1.66,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {
@@ -1993,7 +1993,7 @@
    "dz": 8.68,
    "yaw": -0.99,
    "height": 1.6,
-   "idle": "Idle",
+   "idle": "Chat",
    "credit": "Park guests made with Meshy AI for World of Coasters"
   },
   {

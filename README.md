@@ -22,6 +22,12 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.14 changes (natural-looking guests, clear tracks)
+
+- Every Meshy character has new animations: a calm standing idle, "stand and chat", plus a friendly wave for the greeter, ticket attendant and safety host. The old look-around idle (which made people look lost) is gone.
+- Characters are checked against the coaster track when they spawn. Anyone who would stand within about 4 m of a ground-level rail, or whose walking loop crosses the track, is left out, and standing characters no longer overlap each other.
+- All character and prop models now start downloading together when a world opens, so the park fills in much faster.
+
 ## v0.13 changes (Envato park props, all-Meshy guests)
 
 **New Funland Park attractions from Envato Elements** (`assets/envato/`, converted to GLB, simplified and with WebP textures):
