@@ -22,6 +22,10 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.19 changes (new people from Envato)
+- **Six new characters:** a boy tourist with a backpack, a man in sunglasses, an elderly professor, a truck driver in a cap, a man in a blue sweater, and a woman in a casual urban outfit. They're TurboSquid models from Envato, with a skeleton and Idle, Chat, Talk and Wave animations added for this game (`assets/envato/people/`).
+- **Less repetition:** guests in every world now rotate through 18 different people (12 Meshy and 6 Envato). Each world shows any one person at most once, or three times in Funland, where the crowd is biggest.
+
 ## v0.18 changes (more people, better Funland textures, new World Tour islands)
 - **More people.** Funland now has guests gathered at every flat ride (about 28 more). The crowd limit is higher: up to 30 guests in Funland on standard quality and 60 on Ultra. The World Tour station now has 14 travellers and 3 crew members. Everyone is still kept clear of the tracks.
 - **Funland textures.** The plain sand midway is now colorful terracotta, cream and charcoal paver bricks, and the paths match. The lawns are greener with mowing stripes and small patches of flowers.
