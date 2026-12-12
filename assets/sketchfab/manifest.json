@@ -306,7 +306,8 @@
    "height": 1.42,
    "idle": "Idle",
    "walk": "Walk",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "file": "assets/meshy/meshy-youngman.glb",
@@ -591,7 +592,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "hub",
@@ -717,7 +719,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Chat",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": [
@@ -739,7 +742,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "wall",
@@ -751,7 +755,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Chat",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "wall",
@@ -787,7 +792,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "space",
@@ -835,7 +841,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "ocean",
@@ -907,7 +914,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "petra",
@@ -979,7 +987,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "rio",
@@ -1027,7 +1036,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "machu",
@@ -1075,7 +1085,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "maya",
@@ -1135,7 +1146,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Chat",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "rome",
@@ -1207,7 +1219,8 @@
    "kind": "npc",
    "height": 1.42,
    "idle": "Chat",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "world": "taj",
@@ -1347,7 +1360,8 @@
    "height": 1.42,
    "idle": "Idle",
    "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
-   "walk": "Walk"
+   "walk": "Walk",
+   "walkRate": 1.25
   },
   {
    "world": "park",
@@ -2065,7 +2079,8 @@
    "yaw": 0.28,
    "height": 1.42,
    "idle": "Talk",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "file": "assets/meshy/meshy-youngman.glb",
@@ -2281,7 +2296,8 @@
    "yaw": -0.12,
    "height": 1.42,
    "idle": "Chat",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "file": "assets/meshy/meshy-youngman.glb",
@@ -2353,7 +2369,8 @@
    "yaw": -1.54,
    "height": 1.42,
    "idle": "Idle",
-   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters"
+   "credit": "Envato characters (TurboSquid via Envato), rigged and animated for World of Coasters",
+   "walkRate": 1.25
   },
   {
    "file": "assets/meshy/meshy-youngman.glb",
