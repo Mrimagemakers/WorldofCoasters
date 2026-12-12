@@ -22,6 +22,11 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.17 changes (Ultimate World Tour, drivable bumper cars, new menu train)
+- **The Ultimate World Tour is open.** World 10 is a 2 km coaster from a golden floating station through nine giant portals, one per world: Great Wall, Petra, Rio, Machu Picchu, Chichén Itzá, the Colosseum, the Taj Mahal, Outer Space and Atlantis. The sky and fog change to each world's colors as you pass its portal, and a landmark floats beside every zone: the Meshy island dioramas for five worlds, plus new built-in Petra, Rio, Machu Picchu and Chichén Itzá set pieces. There are two launches, a 76 m top hat, camelback airtime hills, and three relics to find.
+- **Bumper cars you can drive.** The Funland arena has nine cars built from the two new bumper car models (retro galaxy and striped). Ride it and steer with WASD, the arrow keys or the left stick. Cars bounce off the walls and each other, with bump sounds and controller rumble.
+- **New menu coaster train.** The 3D coaster on the title screen now runs a Meshy-made blue and gold train with seats, lap bars and chrome wheels, plus a headlight on the front car. The cars now sit upright on the rails all the way through the loop; before, they were squashed and tilted.
+
 ## v0.16 changes (Meshy art on the menu)
 
 - New illustrated thumbnails for every world, made with Meshy text-to-image (`assets/thumbs/*.webp`, 640×480). They show on the menu's world cards and in the in-game Portal Directory.
