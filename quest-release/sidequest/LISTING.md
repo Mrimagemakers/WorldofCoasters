@@ -24,7 +24,14 @@
 - Seated play and comfort options
 - Ride with friends (multiplayer)
 
-Made by PenGame Publishing, LLC (Atlanta, GA).
+Made by PenGame Publishing, LLC (Atlanta, GA). Support: worldofcoasters7@gmail.com
+
+**Health & safety:** this game simulates fast roller coaster motion and has flashing lights. Play seated, take regular breaks, and stop if you feel unwell. Not recommended for people with photosensitive epilepsy.
+
+## Support and privacy
+- **Support email:** worldofcoasters7@gmail.com
+- **Privacy policy and safety page:** https://mrimagemakers.github.io/WorldofCoasters/privacy.html
+- **Website:** https://pengamepublishing.com
 
 ## Search tags
 roller coaster, coaster, theme park, amusement park, simulation, casual, family, travel, world wonders, space, builder, sandbox, multiplayer

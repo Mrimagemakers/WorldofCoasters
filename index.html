@@ -123,6 +123,18 @@ body.cardboard #hud,body.cardboard #controls,body.cardboard #help,body.cardboard
 body.glasses::after,body.glasses::before{display:none!important}
 body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#000;z-index:50;pointer-events:none}
 @media (orientation:portrait){body.cardboard::before{content:'↻  Turn your phone sideways and place it in your viewer';position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:#070b1f;color:#f8d98a;font:800 20px system-ui}}
+
+/* ---------- Health & Safety, How to Play, Contact & Support ---------- */
+.overlay.info{z-index:40}
+.info .sheet{max-width:720px;max-height:calc(100vh - 32px);overflow:auto;line-height:1.55;font-size:14px;color:#dfe6fb}
+.info h2{margin:0 0 4px}.info h3{margin:16px 0 6px;font:800 14px Inter,system-ui;color:var(--gold2);letter-spacing:.04em;text-transform:uppercase}
+.info ul{margin:0;padding-left:20px}.info li{margin:3px 0}.info a{color:#f8d98a}
+.info .warnbox{border:1px solid rgba(248,217,138,.55);background:rgba(248,217,138,.08);border-radius:12px;padding:10px 14px;margin:10px 0}
+.info .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.info .tabs button.on{background:var(--gold2);color:#141026}
+.info .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.info kbd{display:inline-block;padding:0 6px;border:1px solid rgba(255,255,255,.35);border-radius:5px;font:700 12px Inter,system-ui;background:rgba(255,255,255,.08)}
+.infolinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.infolinks button{font-size:12px;padding:6px 12px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 </head>
@@ -182,6 +194,50 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="gold" data-res="go">▶ Ride Again</button><button data-res="exit">⇠ Exit Train</button><button data-res="hub">⌂ Grand Central</button></div>
 </div></div>
 
+
+<div id="safety" class="overlay info hidden" role="dialog" aria-modal="true" aria-labelledby="safetyTitle"><div class="sheet panel">
+ <h2 id="safetyTitle">⚠ Health &amp; Safety</h2><div class="sub">Please read before you ride. You can open this again any time from the menu or the ⓘ button.</div>
+ <div class="warnbox"><b>Motion warning.</b> World of Coasters simulates fast roller coaster rides: drops, loops, launches and spins. Some people feel motion sickness, dizziness, eye strain or nausea in VR. If you feel unwell, <b>stop playing, take the headset off and rest</b> until you feel better. Don't drive or do anything demanding until the feeling has passed.</div>
+ <div class="warnbox"><b>Photosensitive seizure warning.</b> This game has flashing lights, bright portals and fast-moving patterns. A very small number of people may have a seizure when exposed to these. If you or a family member has a history of seizures or epilepsy, talk to a doctor before playing. Stop playing at once if you notice dizziness, altered vision, eye or face twitching, jerking or shaking, disorientation or loss of awareness.</div>
+ <h3>Just like a real coaster</h3>
+ <ul>
+  <li>Think twice before riding if you are pregnant or have a heart, back, neck or inner-ear condition, or if you are prone to motion sickness. If in doubt, choose <b>Scenic Mode</b>, a slower speed and the comfort settings (⚙).</li>
+  <li><b>Play seated</b> for the coaster rides. Clear the space around you and set up your headset's boundary. Watch out for people, pets, furniture, walls and ceiling fans.</li>
+  <li>Take a <b>break of at least 10–15 minutes every 30 minutes</b>, even if you feel fine.</li>
+  <li>Follow your headset maker's age guidance and safety instructions. Children should play with an adult watching, and for shorter sessions.</li>
+ </ul>
+ <h3>Playing online</h3>
+ <ul>
+  <li>"Ride with Friends" connects you only with people who have your party link. Share it only with people you know.</li>
+  <li>Never share personal information such as your address, school or phone number with other players.</li>
+  <li>Report anything inappropriate to <a href="mailto:worldofcoasters7@gmail.com?subject=World%20of%20Coasters%20report">worldofcoasters7@gmail.com</a>.</li>
+ </ul>
+ <div class="row"><button data-info="howto">How to Play</button><button data-info="support">Contact &amp; Support</button><button class="gold" id="safetyOk">I understand: let's ride</button></div>
+</div></div>
+
+<div id="howto" class="overlay info hidden" role="dialog" aria-modal="true" aria-labelledby="howtoTitle"><div class="sheet panel">
+ <h2 id="howtoTitle">How to Play</h2><div class="sub">Pick how you're playing.</div>
+ <div class="tabs" id="howtoTabs"><button data-ht="start" class="on">Getting started</button><button data-ht="quest">Meta Quest</button><button data-ht="pad">Controller</button><button data-ht="keys">Keyboard &amp; mouse</button><button data-ht="phone">Phone &amp; Cardboard</button><button data-ht="build">Builders</button></div>
+ <div id="howtoBody"></div>
+ <div class="row"><button data-info="safety">Health &amp; Safety</button><button data-info="support">Contact &amp; Support</button><button class="gold" data-close="howto">Got it</button></div>
+</div></div>
+
+<div id="support" class="overlay info hidden" role="dialog" aria-modal="true" aria-labelledby="supportTitle"><div class="sheet panel">
+ <h2 id="supportTitle">Contact &amp; Support</h2><div class="sub">Questions, bugs, ideas or something to report? We'd love to hear from you.</div>
+ <h3>Email us</h3>
+ <p><a href="mailto:worldofcoasters7@gmail.com?subject=World%20of%20Coasters%20support" style="font-size:18px;font-weight:800">worldofcoasters7@gmail.com</a><br/>We aim to reply within 2 business days.</p>
+ <div class="row" style="justify-content:flex-start"><button class="gold" id="reportBug">🐞 Report a problem</button><button id="copyMail">Copy email address</button></div>
+ <h3>PenGame Publishing, LLC</h3>
+ <p>260 Peachtree Street NW, Suite 2229, Atlanta, GA 30303, USA<br/><a href="https://pengamepublishing.com" target="_blank" rel="noopener">pengamepublishing.com</a></p>
+ <h3>Your privacy</h3>
+ <ul>
+  <li>Your settings, parks and coasters are saved <b>only on this device</b>. Clearing the browser or app data removes them.</li>
+  <li>"Ride with Friends" connects players directly using a temporary party code. We don't keep chat or voice recordings.</li>
+  <li>We don't sell your data. Email us to ask about any information we hold.</li>
+ </ul>
+ <p><a href="privacy.html" target="_blank" rel="noopener">Full privacy policy, safety and support page</a></p>
+ <div class="row"><button data-info="safety">Health &amp; Safety</button><button data-info="howto">How to Play</button><button class="gold" data-close="support">Close</button></div>
+</div></div>
 <div id="cover"><div id="coverIn">
  <div id="intro">
   <div class="pre rise" style="--d:.05s">PENGAME PUBLISHING PRESENTS</div>
@@ -196,6 +252,7 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  </div>
  <div id="worldStrip" class="rise" style="--d:.75s"><div class="wsHead">THE WORLDS <small>tap one to go straight there</small></div><div id="wsCards"></div></div>
  <div class="note rise" style="--d:.85s">Desktop, mobile, Meta Quest and smart glasses. For VR on Quest 3, press ENTER VR.</div>
+ <div class="infolinks rise" style="--d:.9s"><button type="button" data-info="safety">⚠ Health &amp; Safety</button><button type="button" data-info="howto">❔ How to Play</button><button type="button" data-info="support">✉ Contact &amp; Support</button></div>
 </div></div>
 
 <script type="module">
@@ -2362,12 +2419,12 @@ const isTouch=matchMedia('(pointer:coarse)').matches;
 
 function renderControls(){
  const B=(id,label,cls='')=>`<button data-act="${id}" class="${cls}">${label}</button>`;let h='';
- if(mode==='hub')h=B('dir','☰ Portal Directory','gold')+(IS_MOBILE||'ontouchstart' in window?B('cardboard','📱 Cardboard VR'):'')+B('glasses','🕶 Smart Glasses')+B('autotour',CARD.auto?'🎬 Tour: On':'🎬 Ride Tour',CARD.auto?'on':'')+B('party',Party.on?'👥 Party '+Party.code:'👥 Ride with Friends',Party.on?'on':'')+B('comfort','⚙ Comfort')+B('sound',settings.sound?'♫ Sound On':'♫ Sound Off');
+ if(mode==='hub')h=B('dir','☰ Portal Directory','gold')+(IS_MOBILE||'ontouchstart' in window?B('cardboard','📱 Cardboard VR'):'')+B('glasses','🕶 Smart Glasses')+B('autotour',CARD.auto?'🎬 Tour: On':'🎬 Ride Tour',CARD.auto?'on':'')+B('party',Party.on?'👥 Party '+Party.code:'👥 Ride with Friends',Party.on?'on':'')+B('info','ⓘ Help &amp; Safety')+B('comfort','⚙ Comfort')+B('sound',settings.sound?'♫ Sound On':'♫ Sound Off');
  else if(mode==='flat')h=B('flatexit','⇠ Leave Ride','gold')+B('comfort','⚙ Comfort')+B('sound',settings.sound?'♫':'♫̸');
  else if(mode==='build')h='';
- else if(mode==='station')h=(W?.nearFlat?B('flat','🎡 Ride '+W.nearFlat.name,'gold'):'')+(W?.id==='park'?B('build','🛠 Coaster Builder',W.nearFlat?'':'gold')+B('parkbuild','🎡 Park Builder'):'')+B('board','▶ Board the Train',W?.nearFlat||W?.id==='park'?'':'gold')+B('arcade',arcade?'◎ Arcade Mode':'◌ Scenic Mode',arcade?'on':'')+B('seat','Seat: '+SEATS[seat].n)+(nightUnlocked(W.id)?B('night',settings.night?'☾ Night Ride On':'☾ Night Ride',settings.night?'on':''):'')+B('hub','⌂ Grand Central')+B('party',Party.on?'👥 '+Party.members.size:'👥 Friends',Party.on?'on':'')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');
+ else if(mode==='station')h=(W?.nearFlat?B('flat','🎡 Ride '+W.nearFlat.name,'gold'):'')+(W?.id==='park'?B('build','🛠 Coaster Builder',W.nearFlat?'':'gold')+B('parkbuild','🎡 Park Builder'):'')+B('board','▶ Board the Train',W?.nearFlat||W?.id==='park'?'':'gold')+B('arcade',arcade?'◎ Arcade Mode':'◌ Scenic Mode',arcade?'on':'')+B('seat','Seat: '+SEATS[seat].n)+(nightUnlocked(W.id)?B('night',settings.night?'☾ Night Ride On':'☾ Night Ride',settings.night?'on':''):'')+B('hub','⌂ Grand Central')+B('party',Party.on?'👥 '+Party.members.size:'👥 Friends',Party.on?'on':'')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');
  else if(mode==='ride'){h=ride.state==='docked'?((Party.on&&!Party.isHost)?B('wait','⏳ Waiting for leader'):B('go','▶ Dispatch','gold'))+B('exit','⇠ Exit Train'):B('pause',ride.state==='paused'?'▶ Resume':'Ⅱ Pause');
-  h+=B('seat','Seat: '+SEATS[seat].n);if(arcade)h+=B('fire','◎ Fire','fire')+B('duck','⇩ Hold to Duck');h+=B('hub','⌂ Exit')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');}
+  h+=B('seat','Seat: '+SEATS[seat].n);if(arcade)h+=B('fire','◎ Fire','fire')+B('duck','⇩ Hold to Duck');h+=B('hub','⌂ Exit')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');}
  $('#controls').innerHTML=h;
  let help={hub:'<b>WASD / arrows</b> walk · <b>drag</b> to look<br/>Walk into a glowing portal, or <b>click</b> one<br/><b>Quest:</b> left stick walk · right stick turn',
   station:'<b>WASD</b> walk the station · <b>drag</b> look<br/><b>B</b> board · <b>M</b> scenic/arcade · <b>V</b> seat · <b>H</b> Grand Central<br/><b>Quest:</b> A board · Y arcade · B exit',
@@ -2389,6 +2446,7 @@ function act(a){
  if(a==='dir')openDirectory();
  else if(a==='party')openParty();
  else if(a==='comfort')openComfort();
+ else if(a==='info')openInfo('howto');
  else if(a==='sound'){settings.sound=!settings.sound;Sound.setOn(settings.sound);persist();renderControls();}
  else if(a==='board')board();
  else if(a==='go'){if(mode==='ride'&&ride.state==='docked')dispatch();}
@@ -2416,6 +2474,24 @@ $('#results').addEventListener('click',e=>{const b=e.target.closest('[data-res]'
 function openDirectory(){const cards=$('#cards');cards.innerHTML=WORLDS.map(w=>`<div class="card ${w.ready?'ready':'locked'}" tabindex="0" data-w="${w.id}"><div class="thumb" style="background-image:url('assets/thumbs/${w.id}.webp')"></div><div class="num">${String(w.n).padStart(2,'0')}</div><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.ready?`▶ Ride now · Relics ${relicCount(w.id)}/3${save.best[w.id]?' · Best '+save.best[w.id].toLocaleString():''}`:'🔒 Coming soon'}</div></div>`).join('');
  cards.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const w=byId(c.dataset.w);if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}$('#directory').classList.add('hidden');transition(()=>enterWorld(w.id));};
  $('#directory').classList.remove('hidden');}
+
+/* ---------- Health & Safety / How to Play / Contact & Support ---------- */
+const SUPPORT_EMAIL='worldofcoasters7@gmail.com',SAFETY_KEY='woc.safety.v1';
+const HOWTO={
+ start:`<h3>Getting started</h3><ul><li>Press <b>▶ Enter Grand Central</b>. Grand Central is the hub, with a glowing portal for each world.</li><li>Walk into a portal, or click or point at it, to travel to that world's station.</li><li>At the station, press <b>Board the Train</b>, then <b>Dispatch</b>. Sit back and ride.</li><li><b>Scenic Mode</b> is a relaxed ride. <b>Arcade Mode</b> lets you hit targets, duck gates and collect relics for points.</li><li><b>⚙ Comfort</b> lets you change speed, add a comfort vignette, use snap turning and pick a calmer seat. Start gently if you're new to VR.</li><li>In <b>Funland Park</b>, walk up to a ride and press <b>Ride</b>. The bumper cars let you drive.</li></ul>`,
+ quest:`<h3>Meta Quest</h3><ul><li>Press <b>ENTER VR</b> (top right) to go into VR. Play <b>seated</b> for coaster rides.</li><li><b>Left stick</b>: walk · <b>Right stick</b>: turn</li><li><kbd>A</kbd> board / dispatch / pause · <kbd>B</kbd> exit · <kbd>X</kbd> change seat · <kbd>Y</kbd> scenic / arcade</li><li><b>Trigger</b>: select a portal or button, fire in Arcade Mode · <b>Duck for real</b> to dodge gates</li><li><b>Bumper cars</b>: steer with the left stick.</li><li>Press the <b>Meta button</b> any time to pause or leave.</li></ul>`,
+ pad:`<h3>Xbox / PlayStation controller</h3><ul><li><b>Left stick</b>: walk (click to sprint) · <b>Right stick</b>: look</li><li><b>A / ✕</b> board, dispatch or enter the portal you face · <b>B / ○</b> back to Grand Central / exit</li><li><b>X / □</b> change seat · <b>Y / △</b> scenic / arcade · <b>LB / L1</b> night ride</li><li><b>RT / R2</b> fire · hold <b>LT / L2</b> to duck (Arcade Mode)</li><li><b>Menu / Options</b>: pause or comfort settings · <b>View / Share</b>: world directory</li></ul>`,
+ keys:`<h3>Keyboard &amp; mouse</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys: walk · <b>drag</b> the mouse to look</li><li><kbd>B</kbd> board · <kbd>M</kbd> scenic / arcade · <kbd>V</kbd> change seat · <kbd>H</kbd> Grand Central / exit</li><li><kbd>P</kbd> pause · <kbd>Space</kbd> or <b>click</b> fire · hold <kbd>C</kbd> to duck (Arcade Mode)</li><li><b>Bumper cars</b>: drive with WASD or the arrow keys.</li></ul>`,
+ phone:`<h3>Phone &amp; Cardboard</h3><ul><li><b>Phone</b>: drag to look, use the on-screen stick to walk, tap buttons and portals.</li><li><b>Cardboard VR</b>: put the phone in a Cardboard or any 360° viewer and turn it sideways. Look at something to aim, tap the screen to select, hold to walk, look down for the menu.</li><li><b>Smart glasses</b>: choose Smart Glasses on the start screen for a side-by-side view.</li></ul>`,
+ build:`<h3>Coaster Builder &amp; Park Builder</h3><ul><li>In Funland Park, open <b>🛠 Coaster Builder</b> to lay track piece by piece: straights, turns, hills, lifts, launches, loops and tunnels. Test-ride it any time.</li><li><b>🎡 Park Builder</b> lets you place rides, stalls and decorations. A green ring means OK to place; red means too close to a track or another item.</li><li>Drag to orbit, scroll or <kbd>Q</kbd>/<kbd>E</kbd> to zoom, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan. Your creations are saved on this device.</li></ul>`};
+function showHowto(k){$('#howtoBody').innerHTML=HOWTO[k]||HOWTO.start;document.querySelectorAll('#howtoTabs button').forEach(b=>b.classList.toggle('on',b.dataset.ht===k));}
+function openInfo(id){['safety','howto','support'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));if(id==='howto'){let k='start';try{if(renderer?.xr?.isPresenting)k='quest';else if(Pad.idx>=0)k='pad';else if(isTouch)k='phone';else k='keys';}catch(e){}showHowto(k);}
+ const el=$('#'+id+' .sheet');if(el)el.scrollTop=0;const btn=$('#'+id+' .gold');if(btn)setTimeout(()=>btn.focus({preventScroll:true}),30);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-info]');if(t){e.preventDefault();openInfo(t.dataset.info);}const h=e.target.closest('[data-ht]');if(h)showHowto(h.dataset.ht);});
+$('#safetyOk').onclick=()=>{try{localStorage.setItem(SAFETY_KEY,String(Date.now()));}catch(e){}$('#safety').classList.add('hidden');};
+$('#reportBug').onclick=()=>{const body=`What happened?\n\n\nWhat were you doing just before?\n\n\n---\nWorld: ${(W&&W.id)||'menu'} · Mode: ${typeof mode!=='undefined'?mode:''}\nDevice: ${navigator.userAgent}\nScreen: ${innerWidth}×${innerHeight}`;location.href=`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('World of Coasters problem report')}&body=${encodeURIComponent(body)}`;};
+$('#copyMail').onclick=async()=>{try{await navigator.clipboard.writeText(SUPPORT_EMAIL);$('#copyMail').textContent='Copied ✓';}catch(e){$('#copyMail').textContent=SUPPORT_EMAIL;}};
+(function(){let seen=null;try{seen=localStorage.getItem(SAFETY_KEY);}catch(e){}if(!seen&&!/[?&]noadapt\b/.test(location.search)||/[?&]safety\b/.test(location.search))openInfo('safety');})();
 function openComfort(){
  const seg=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-k="${key}" data-v="${v}" class="${String(settings[key])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
  $('#comfortRows').innerHTML=
