@@ -3103,17 +3103,17 @@ const MR={active:false,preview:false,sess:null,root:new THREE.Group(),model:null
  kind:'table',seq:null,name:'',style:0,track:null,cars:[],trainS:0,user:1,yaw:0,pos:new V3(0,.78,-.75),fit:.8,anims:[],mixers:[],hist:[],
  saved:null,panelPos:new V3(),hint:'',prevBtn:{left:[],right:[]},ray:new THREE.Raycaster()};
 MR.root.visible=false;scene.add(MR.root);
-const MR_KINDS={table:{n:'Tabletop',fit:.8,hint:'Point at a table and pull the trigger to place'},build:{n:'Build',fit:.8,hint:'Tap pieces to grow your coaster on the table'},
+const MR_KINDS={table:{n:'Tabletop',fit:1.05,hint:'Point at a table and pull the trigger to place'},build:{n:'Build',fit:1.05,hint:'Tap pieces to grow your coaster on the table'},
  room:{n:'Room-scale',fit:3.4,hint:'Point at the floor and pull the trigger to place'},park:{n:'Mini Park',fit:1.6,hint:'Point at the floor and pull the trigger to place'}};
 const MR_PIECES=[['st','Straight'],['l90','Left'],['r90','Right'],['up','Climb'],['dn','Dive'],['lift','Lift hill'],['drop','Big drop'],['camel','Airtime'],['roll','Barrel roll'],['hxl','Helix'],['launch','Launch'],['bunny','Bunny hops']];
 // ---- in-headset control panel (canvas texture, picked with the controller ray or a hand pinch)
 const mrCan=document.createElement('canvas');mrCan.width=1024;mrCan.height=720;const mrCtx=mrCan.getContext('2d');const mrTex=new THREE.CanvasTexture(mrCan);mrTex.colorSpace=THREE.SRGBColorSpace;
-MR.panel=new THREE.Mesh(new THREE.PlaneGeometry(.56,.39),new THREE.MeshBasicMaterial({map:mrTex,transparent:true,depthTest:false,fog:false,toneMapped:false}));MR.panel.renderOrder=9000;MR.root.add(MR.panel);
+MR.panel=new THREE.Mesh(new THREE.PlaneGeometry(.72,.506),new THREE.MeshBasicMaterial({map:mrTex,transparent:true,depthTest:false,fog:false,toneMapped:false}));MR.panel.renderOrder=9000;MR.root.add(MR.panel);
 let mrBtns=[];
 function mrDrawPanel(){const x=mrCtx,W0=1024;x.clearRect(0,0,W0,720);rr(x,6,6,1012,708,34);x.fillStyle='rgba(8,12,34,.9)';x.fill();x.lineWidth=5;x.strokeStyle='#e9b54a';x.stroke();
  mrBtns=[];x.textAlign='center';x.textBaseline='middle';
  x.font=`900 40px ${SERIF}`;x.fillStyle='#f8d98a';x.fillText('MIXED REALITY',512,52);x.font=`600 24px ${SANS}`;x.fillStyle='#cfe0ff';x.fillText(MR.hint||MR_KINDS[MR.kind].hint,512,92);
- const btn=(id,label,bx,by,bw,bh,on,col)=>{rr(x,bx,by,bw,bh,16);x.fillStyle=on?'#f8d98a':col||'rgba(255,255,255,.1)';x.fill();x.lineWidth=2;x.strokeStyle=on?'#fff3c4':'rgba(255,255,255,.28)';x.stroke();
+ const btn=(id,label,bx,by,bw,bh,on,col)=>{const hv=MR.hover===id;rr(x,bx,by,bw,bh,16);x.fillStyle=on?'#f8d98a':hv?'rgba(143,216,255,.45)':col||'rgba(255,255,255,.1)';x.fill();x.lineWidth=hv?5:2;x.strokeStyle=on?'#fff3c4':hv?'#8fd8ff':'rgba(255,255,255,.28)';x.stroke();
   x.fillStyle=on?'#1a1230':'#ffffff';x.font=`800 ${bh>70?26:22}px ${SANS}`;x.fillText(label,bx+bw/2,by+bh/2+1);mrBtns.push({id,x:bx,y:by,w:bw,h:bh});};
  const kinds=['table','build','room','park'];kinds.forEach((k,i)=>btn('kind:'+k,MR_KINDS[k].n,24+i*246,120,234,76,MR.kind===k));
  const acts=[['move','Move'],['bigger','Bigger'],['smaller','Smaller'],['ride','Ride in VR'],['exit','Exit MR']];acts.forEach(([id,l],i)=>btn(id,l,24+i*196,210,184,64,false,id==='exit'?'rgba(255,90,90,.25)':id==='ride'?'rgba(80,200,140,.28)':null));
@@ -3121,7 +3121,7 @@ function mrDrawPanel(){const x=mrCtx,W0=1024;x.clearRect(0,0,W0,720);rr(x,6,6,10
   MR_PIECES.forEach(([k,l],i)=>btn('add:'+k,(PIECES[k].ic||'')+' '+l,24+(i%4)*246,326+Math.floor(i/4)*78,234,64,false));
   [['undo','↶ Undo'],['clear','✕ Clear'],['save','★ Save to Funland']].forEach(([id,l],i)=>btn(id,l,24+i*328,568,316,64,false,id==='save'?'rgba(248,217,138,.25)':null));}
  else{x.font=`600 23px ${SANS}`;x.fillStyle='#b8c6ea';const lines=MR.kind==='park'?['Funland Park in miniature: rides spin, guests stroll.','Walk around it, kneel down and peek inside.']:MR.kind==='room'?['Your coaster at room size. Stand inside the loops,','then press Ride in VR to ride it full size.']:['Your Funland coaster as a model on your table.','Change it in Build mode, or ride it with Ride in VR.'];
-  lines.forEach((l,i)=>x.fillText(l,512,340+i*36));x.font=`600 21px ${SANS}`;x.fillStyle='#8fd8ff';x.fillText('Right stick: turn & resize · Grip: move · Trigger or pinch: select',512,640);}
+  lines.forEach((l,i)=>x.fillText(l,512,340+i*36));x.font=`600 21px ${SANS}`;x.fillStyle='#8fd8ff';x.fillText('Right stick: turn & resize · Grip: move · Trigger or pinch: select',512,628);x.fillStyle='#f8d98a';x.fillText('Panel stays put · press X or Y (left controller) to bring it back',512,664);}
  mrTex.needsUpdate=true;}
 // ---- placement reticle
 MR.reticle=new THREE.Group();{const ring=new THREE.Mesh(new THREE.RingGeometry(.07,.09,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf8d98a,transparent:true,opacity:.9,depthTest:false}));ring.renderOrder=8000;MR.reticle.add(ring);
@@ -3132,14 +3132,19 @@ function mrTrackModel(seq,style,fit){const pts=designPts(seq,{});const tr=new Tr
  const ext=Math.max(x1-x0,z1-z0,12),k=fit/ext,g=new THREE.Group(),inner=new THREE.Group();g.add(inner);inner.scale.setScalar(k);inner.position.set(-(x0+x1)/2*k,-(y0-.6)*k,-(z0+z1)/2*k);
  const st={rail:MS(th.rail,{metalness:.55,roughness:.3}),spine:MS(th.spine,{metalness:.35,roughness:.45}),tie:MS(0xdfe4ee,{metalness:.5,roughness:.4}),support:MS(th.sup,{metalness:.3,roughness:.6}),footing:MS(0x9aa0b0,{roughness:.9}),groundAt:()=>y0-.6,every:14};
  // rails and spine sized in real-world millimetres so the model reads at table or room scale
- const mm=fit>2?.010:.0019,R0=mm/k,sp=[],lf=[],rt=[],pp=new V3(),uu=new V3(),rr2=new V3();for(let i=0;i<tr.N;i+=3){tr.getP(i,pp);tr.getU(i,uu);tr.getR(i,rr2);lf.push(pp.clone().addScaledVector(rr2,-.62));rt.push(pp.clone().addScaledVector(rr2,.62));sp.push(pp.clone().addScaledVector(uu,-.45));}
- const tube=(arr,r,m)=>inner.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arr,true,'catmullrom',.5),arr.length*2,r,6,true),m));
+ const mm=fit>2?.016:.0034,R0=mm/k,sp=[],lf=[],rt=[],pp=new V3(),uu=new V3(),rr2=new V3();for(let i=0;i<tr.N;i+=3){tr.getP(i,pp);tr.getU(i,uu);tr.getR(i,rr2);lf.push(pp.clone().addScaledVector(rr2,-.62));rt.push(pp.clone().addScaledVector(rr2,.62));sp.push(pp.clone().addScaledVector(uu,-.45));}
+ const tube=(arr,r,m)=>inner.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arr,true,'catmullrom',.5),arr.length*3,r,10,true),m));
  tube(lf,Math.max(.11,R0*.7),st.rail);tube(rt,Math.max(.11,R0*.7),st.rail);tube(sp,Math.max(.27,R0*1.3),st.spine);
  {const tieN=Math.floor(tr.N/8),ties=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,Math.max(.1,R0*.5),Math.max(.24,R0*.9)),st.tie,tieN);for(let q=0;q<tieN;q++){const i=q*8;tr.getP(i,pp);tr.getU(i,uu);pp.addScaledVector(uu,-.2);_qa.fromArray(tr.Q,i*4);_m4.compose(pp,_qa,new V3(1,1,1));ties.setMatrixAt(q,_m4);}inner.add(ties);}
  {const list=[];for(let i=0;i<tr.N;i+=18){tr.getU(i,uu);if(uu.y<.55)continue;tr.getP(i,pp).addScaledVector(uu,-.6);const h=pp.y-(y0-.6);if(h<1)continue;list.push([pp.x,y0-.6,pp.z,h]);}
   const geo=new THREE.CylinderGeometry(Math.max(.24,R0*.8),Math.max(.36,R0),1,8);geo.translate(0,.5,0);const sup=new THREE.InstancedMesh(geo,st.support,list.length);list.forEach((q,j)=>setInst(sup,j,q[0],q[1],q[2],0,0,0,1,q[3],1));inner.add(sup);}
- const cars=[];const carM=MS(th.spine,{metalness:.4,roughness:.35,emissive:th.spine,emissiveIntensity:.15}),seatM=MS(0x1c1f2e,{roughness:.8});
- for(let c=0;c<3;c++){const car=new THREE.Group();rbox(1.4,.7,2.4,.25,carM,car,0,.75,0);rbox(1.1,.5,.18,.06,seatM,car,0,1.05,.7);rbox(1.1,.5,.18,.06,seatM,car,0,1.05,-.25);car.scale.setScalar(Math.max(1,(fit>2?.12:.022)/(2.4*k)));inner.add(car);cars.push(car);}
+ const cars=[];const carM=MS(th.spine,{metalness:.55,roughness:.25,emissive:th.spine,emissiveIntensity:.12}),trimM=MS(0xf8d98a,{metalness:.9,roughness:.2,emissive:0x5a3a00}),seatM=MS(0x1c1f2e,{roughness:.8}),barM=MS(0xe8eef8,{metalness:.9,roughness:.15});
+ for(let c=0;c<4;c++){const car=new THREE.Group();rbox(1.45,.55,2.5,.22,carM,car,0,.62,0);rbox(1.5,.1,2.56,.05,trimM,car,0,.92,0);if(c===0)rbox(1.3,.5,.5,.2,carM,car,0,.9,-1.15);
+  for(const z of [-.45,.55]){rbox(1.1,.12,.55,.05,seatM,car,0,.98,z);rbox(1.1,.55,.14,.05,seatM,car,0,1.24,z+.28);add(car,new THREE.TorusGeometry(.42,.045,6,16,Math.PI),barM,0,1.02,z-.2).rotation.y=Math.PI/2;}
+  for(const sx of [-.5,.5])for(const z of [-.9,.9])add(car,new THREE.CylinderGeometry(.16,.16,.12,12).rotateZ(Math.PI/2),barM,sx*1.4,.3,z);
+  car.scale.setScalar(Math.max(1,(fit>2?.16:.034)/(2.5*k)));inner.add(car);cars.push(car);}
+ {tr.pos(10,pp);const plat=new THREE.Group();plat.position.set(pp.x+2.6,y0-.6,pp.z);inner.add(plat);const sm=Math.max(1,.02/(4*k));const roofM=MS(th.spine,{roughness:.5}),postM=MS(0xf4f4f4,{metalness:.3});
+  rbox(3.2*sm,pp.y-(y0-.6)+.2,24,.1,MS(0xdfd6c4,{roughness:.8}),plat,0,(pp.y-(y0-.6))/2,0);for(const z of [-10,0,10])add(plat,new THREE.CylinderGeometry(.12*sm,.12*sm,4.2*sm,8),postM,0,pp.y-(y0-.6)+2.1*sm,z);rbox(4.4*sm,.3*sm,26,.1,roofM,plat,-.6,pp.y-(y0-.6)+4.3*sm,0);}
  return {g,track:tr,cars,k,base:{w:(x1-x0)*k,d:(z1-z0)*k}};}
 function mrDiorama(){const g=new THREE.Group(),R=.8,spin=[];
  const base=add(g,new THREE.CylinderGeometry(R,R*1.03,.05,64),MS(0x6fbf5c,{roughness:.95}),0,.025,0);base.receiveShadow=true;
@@ -3167,20 +3172,24 @@ function mrDiorama(){const g=new THREE.Group(),R=.8,spin=[];
  spin.push((dt,t)=>{swt.rotation.y+=dt*1.6;const lean=.5+.15*Math.sin(t*.4);swt.children.forEach(c=>{if(c.userData.a!==undefined)c.rotation.set(0,0,0);if(c.userData.a!==undefined){c.rotation.z=0;c.rotation.x=0;const o=new V3(Math.cos(c.userData.a),0,Math.sin(c.userData.a));c.position.copy(o.multiplyScalar(.07+Math.sin(lean)*.05));c.rotation.set(0,-c.userData.a,lean,'YXZ');}});});
  // trees and stalls
  const tr=rng(9);for(let i=0;i<26;i++){const a=tr()*TAU,r=R*(.66+tr()*.3),x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>.25&&Math.abs(x)<.45)continue;add(g,new THREE.CylinderGeometry(.004,.005,.03,6),MS(0x6a4a2a),x,.065,z);add(g,new THREE.IcosahedronGeometry(.022+tr()*.012,0),MS(0x3f9a4a,{flatShading:true}),x,.1,z);}
- for(let i=0;i<6;i++){const a=.4+i*.42,x=Math.cos(a)*R*.42,z=-Math.sin(a)*R*.42*0+Math.sin(a)*R*.42;const s=add(g,new THREE.BoxGeometry(.04,.03,.03),MS([0xff6a8a,0x6ab8ff,0xffd34a][i%3]),x,.065,z);s.rotation.y=-a;add(g,new THREE.ConeGeometry(.032,.016,4),MS(0xffffff),x,.088,z).rotation.y=Math.PI/4-a;}
+ // detailed Envato rides and stands, fitted to diorama size
+ const prop=(f,size,x,z,ry=0,sp=0)=>importGLB(f).then(gl=>{if(!gl||!MR.model)return;const m=gl.scene.clone(true);m.traverse(o=>{if(o.isMesh){o.castShadow=true;if(o.material&&'metalness' in o.material)o.material.metalness=Math.min(o.material.metalness,.3);}});
+  const bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new V3()),k=size/Math.max(sz.x,sz.z,sz.y);m.scale.setScalar(k);const h=new THREE.Group();h.add(m);m.position.set(-(bb.min.x+sz.x/2)*k,-bb.min.y*k,-(bb.min.z+sz.z/2)*k);h.position.set(x,.052,z);h.rotation.y=ry;g.add(h);if(sp)spin.push(dt=>{h.rotation.y+=dt*sp;});});
+ prop('assets/envato/circus-tent.glb',.3,.5,.1,-.6);prop('assets/envato/dragon-ship.glb',.24,-.08,-.22,.3);prop('assets/envato/kiddie-wheel.glb',.16,.2,-.62,0);
+ prop('assets/envato/ticket-booth.glb',.075,-.12,.66,Math.PI);prop('assets/envato/food-cart.glb',.07,.36,-.06,-1.2);prop('assets/envato/popcorn-machine.glb',.045,-.3,-.02,1);prop('assets/envato/sweets-cart.glb',.065,.14,.06,.4);
  // the player's own coaster, in miniature at the front of the park
- const tm=mrTrackModel(MR.seq,MR.style,.62);tm.g.position.set(0,.05,.36);g.add(tm.g);
+ const tm=mrTrackModel(MR.seq,MR.style,.7);tm.g.position.set(0,.05,.36);g.add(tm.g);
  // tiny guests stroll the midway ring
  const people=['assets/meshy/meshy-mom.glb','assets/envato/people/env-boy.glb','assets/meshy/meshy-dad.glb','assets/envato/people/env-urbanwoman.glb','assets/meshy/meshy-kid.glb','assets/envato/people/env-casualman.glb','assets/meshy/meshy-grandma.glb','assets/envato/people/env-professor.glb','assets/meshy/meshy-teengirl.glb','assets/meshy/meshy-tourist.glb'];
- people.forEach((f,i)=>importGLB(f).then(gl=>{if(!gl||!MR.model)return;const m=SkeletonUtils.clone(gl.scene);const bb=new THREE.Box3().setFromObject(m),h=bb.max.y-bb.min.y||1;const k=.022/h;m.scale.setScalar(k);const holder=new THREE.Group();holder.add(m);g.add(holder);
+ people.forEach((f,i)=>importGLB(f).then(gl=>{if(!gl||!MR.model)return;const m=SkeletonUtils.clone(gl.scene);const bb=new THREE.Box3().setFromObject(m),h=bb.max.y-bb.min.y||1;const k=.03/h;m.scale.setScalar(k);const holder=new THREE.Group();holder.add(m);g.add(holder);
   const walk=i%3!==0,clip=gl.animations.find(a=>/walk/i.test(a.name))&&walk?gl.animations.find(a=>/walk/i.test(a.name)):gl.animations.find(a=>/idle/i.test(a.name))||gl.animations[0];if(clip){const mx=new THREE.AnimationMixer(m);mx.clipAction(clip).play();MR.mixers.push(mx);}
   const a0=i/people.length*TAU,rr0=R*.56;holder.userData={a:a0,r:rr0,walk};holder.position.set(Math.cos(a0)*rr0,.053,Math.sin(a0)*rr0);holder.rotation.y=-a0;
   spin.push(dt=>{if(!holder.userData.walk)return;holder.userData.a+=dt*.035*(i%2?1:-1);const a=holder.userData.a;holder.position.set(Math.cos(a)*rr0,.053,Math.sin(a)*rr0);holder.rotation.y=-a+(i%2?Math.PI:0);});}));
  return {g,spin,tm};}
 function mrBuild(){if(MR.model){disposeTree(MR.model.g);MR.model.g.parent?.remove(MR.model.g);}MR.mixers=[];
- const k=MR_KINDS[MR.kind];if(MR.kind==='park'){const d=mrDiorama();MR.model={g:d.g,spin:d.spin,track:d.tm.track,cars:d.tm.cars,k:d.tm.k};}
+ const k=MR_KINDS[MR.kind];if(MR.kind==='park'){const d=mrDiorama();d.g.scale.setScalar(1.35);MR.model={g:d.g,spin:d.spin,track:d.tm.track,cars:d.tm.cars,k:d.tm.k};}
  else{let tm;try{tm=mrTrackModel(MR.seq,MR.style,k.fit);}catch(e){console.warn(e);MR.hint='That piece would not fit. Try Undo.';mrDrawPanel();return;}MR.model={g:tm.g,spin:[],track:tm.track,cars:tm.cars,k:tm.k};
-  if(MR.kind!=='room'){const pad=add(tm.g,new THREE.CylinderGeometry(Math.max(tm.base.w,tm.base.d)*.6,Math.max(tm.base.w,tm.base.d)*.62,.008,64),MS(0xece6da,{roughness:.7,metalness:.05}),0,.004,0);pad.receiveShadow=true;
+  if(MR.kind!=='room'){const pad=add(tm.g,new THREE.CylinderGeometry(Math.max(tm.base.w,tm.base.d)*.6,Math.max(tm.base.w,tm.base.d)*.62,.008,64),texMat('wood',3,3,{color:0xf0dcc0,roughness:.75}),0,.004,0);pad.receiveShadow=true;
    add(tm.g,new THREE.TorusGeometry(Math.max(tm.base.w,tm.base.d)*.61,.003,6,80).rotateX(Math.PI/2),MS(0xe9b54a,{metalness:.8,roughness:.25,emissive:0x5a3a00}),0,.008,0);}}
  MR.trainS=0;MR.root.add(MR.model.g);mrApplyXf();mrDrawPanel();}
 function mrApplyXf(){if(!MR.model)return;MR.model.g.position.copy(MR.pos);MR.model.g.rotation.y=MR.yaw;MR.model.g.scale.setScalar(MR.user);MR.model.g.visible=MR.placed||MR.preview;}
@@ -3212,26 +3221,28 @@ async function mrStart(){if(MR.active)return;if(!navigator.xr){toast('MIXED REAL
 function mrSetup(){const pc=parkCoaster();MR.seq=pc.seq.slice();MR.name=pc.name;MR.style=pc.style||0;MR.hist=[];MR.kind=MR.kind||'table';MR.placed=false;MR.user=1;MR.yaw=0;MR.hint='';
  MR.saved={bg:scene.background,fog:scene.fog,wr:worldRoot.visible,vig:vig.visible,hud:hudMesh.visible,rp:rig.position.clone(),rq:rig.quaternion.clone(),cc:renderer.getClearColor(new THREE.Color()).getHex(),ca:renderer.getClearAlpha(),menu:MENU.scene?MENU.scene.visible:null};
  scene.background=null;scene.fog=null;worldRoot.visible=false;vig.visible=false;hudMesh.visible=false;rig.position.set(0,0,0);rig.quaternion.identity();renderer.setClearColor(0x000000,0);
- MR.active=true;MR.root.visible=true;mrBuild();$('#cover')?.classList.add('mrHide');}
+ MR.active=true;MR.root.visible=true;MR.panelPos.set(0,0,0);MR.hover=null;mrBuild();$('#cover')?.classList.add('mrHide');}
 function mrTeardown(){MR.active=false;MR.root.visible=false;if(MR.model){disposeTree(MR.model.g);MR.model.g.parent?.remove(MR.model.g);MR.model=null;}MR.mixers=[];MR.hitSrc=null;MR.sess=null;
  const v=MR.saved||{};scene.background=v.bg??scene.background;scene.fog=v.fog??scene.fog;worldRoot.visible=v.wr??true;vig.visible=v.vig??true;hudMesh.visible=false;if(v.rp)rig.position.copy(v.rp);if(v.rq)rig.quaternion.copy(v.rq);renderer.setClearColor(v.cc??0x000000,v.ca??1);
  renderer.xr.setReferenceSpaceType('local');$('#cover')?.classList.remove('mrHide');
  if(MR.rideAfter){MR.rideAfter=false;toast('YOUR COASTER IS WAITING IN FUNLAND · PRESS ENTER VR TO RIDE',4);quickStart(()=>{transition(()=>enterWorld('park'));const t0=performance.now();const wait=()=>{if(mode==='station'&&W?.id==='park'){board();return;}if(performance.now()-t0<20000)setTimeout(wait,300);};wait();});}}
 function mrEnd(){if(MR.preview){MR.preview=false;mrTeardown();return;}MR.sess?.end().catch(()=>mrTeardown());}
 function mrUpdate(dt,t,frame){
- // tag-along panel: floats in front of you, a little below eye level
+ // the panel is pinned in the room so it holds still while you aim; X / Y (left controller) brings it back in front of you
  camera.getWorldPosition(_mcam);camera.getWorldQuaternion(_mq);_md.set(0,0,-1).applyQuaternion(_mq);_md.y=0;if(_md.lengthSq()<1e-4)_md.set(0,0,-1);_md.normalize();
- const want=_mo.copy(_mcam).addScaledVector(_md,.62);want.y=_mcam.y-.2;const _r=_mu.set(-_md.z,0,_md.x);want.addScaledVector(_r,-.34);
- if(MR.panelPos.lengthSq()===0)MR.panelPos.copy(want);if(MR.panelPos.distanceTo(want)>.25)MR.panelPos.lerp(want,1-Math.exp(-dt*3));MR.panel.position.copy(MR.panelPos);MR.panel.lookAt(_mcam.x,MR.panel.position.y,_mcam.z);
+ if(MR.summon||MR.panelPos.lengthSq()===0){MR.summon=false;const want=_mo.copy(_mcam).addScaledVector(_md,.62);want.y=_mcam.y-.18;want.addScaledVector(_mu.set(-_md.z,0,_md.x),-.3);MR.panelPos.copy(want);MR.panel.position.copy(MR.panelPos);MR.panel.lookAt(_mcam.x,MR.panelPos.y,_mcam.z);}
+ // hover highlight under the right-hand ray
+ {const c=ctrlFor('right');let hov=null;if(c&&renderer.xr.isPresenting){c.getWorldPosition(_mo);c.getWorldQuaternion(_mq);_md.set(0,0,-1).applyQuaternion(_mq);const b=mrPick(_mo,_md);hov=b?.id||null;}if(hov!==MR.hover){MR.hover=hov;mrDrawPanel();}
+  camera.getWorldQuaternion(_mq);_md.set(0,0,-1).applyQuaternion(_mq);_md.y=0;if(_md.lengthSq()<1e-4)_md.set(0,0,-1);_md.normalize();}
  // placement reticle from hit-test (or a sensible default when hit-test is unavailable)
  MR.reticle.visible=false;if(!MR.placed&&!MR.preview){let got=false;if(frame&&MR.hitSrc){const hs=frame.getHitTestResults(MR.hitSrc);if(hs.length){const p=hs[0].getPose(renderer.xr.getReferenceSpace());if(p){MR.reticle.position.set(p.transform.position.x,p.transform.position.y,p.transform.position.z);got=true;}}}
   if(!got){MR.reticle.position.copy(_mcam).addScaledVector(_md,MR.kind==='room'||MR.kind==='park'?1.6:.7);MR.reticle.position.y=MR.kind==='room'||MR.kind==='park'?0:Math.max(.45,_mcam.y-.55);}MR.reticle.visible=true;}
  // sticks: turn and resize; grip: move
  const s=renderer.xr.getSession();if(s)for(const src of s.inputSources){const gp=src.gamepad;if(!gp)continue;const h=src.handedness,ax=gp.axes,sx=ax.length>=4?ax[2]:(ax[0]||0),sy=ax.length>=4?ax[3]:(ax[1]||0);
   if(Math.abs(sx)>.2){MR.yaw-=sx*dt*1.6;mrApplyXf();}if(Math.abs(sy)>.3&&h==='right'){MR.user=clamp(MR.user*(1-sy*dt*.8),.25,4);mrApplyXf();}
-  const prev=MR.prevBtn[h]||(MR.prevBtn[h]=[]);const grip=!!gp.buttons[1]?.pressed;if(grip&&!prev[1]&&MR.placed){MR.placed=false;MR.hint=MR_KINDS[MR.kind].hint;mrApplyXf();mrDrawPanel();}prev[1]=grip;}
+  const prev=MR.prevBtn[h]||(MR.prevBtn[h]=[]);const sumBtn=h==='left'&&(!!gp.buttons[4]?.pressed||!!gp.buttons[5]?.pressed);if(sumBtn&&!prev[4])MR.summon=true;prev[4]=sumBtn;const grip=!!gp.buttons[1]?.pressed;if(grip&&!prev[1]&&MR.placed){MR.placed=false;MR.hint=MR_KINDS[MR.kind].hint;mrApplyXf();mrDrawPanel();}prev[1]=grip;}
  // run the train and the rides
- const m=MR.model;if(m){if(m.track&&m.cars){const tr=m.track;MR.trainS=(MR.trainS+Math.max(2,tr.speed(MR.trainS))*dt)%tr.L;m.cars.forEach((c,i)=>{const sc=((MR.trainS-i*2.7*c.scale.x)%tr.L+tr.L)%tr.L;tr.pos(sc,c.position);tr.quat(sc,c.quaternion);});}
+ const m=MR.model;if(m){if(m.track&&m.cars){const tr=m.track;MR.trainS=(MR.trainS+Math.max(2,tr.speed(MR.trainS))*dt)%tr.L;m.cars.forEach((c,i)=>{const sc=((MR.trainS-i*2.75*c.scale.x)%tr.L+tr.L)%tr.L;tr.pos(sc,c.position);tr.quat(sc,c.quaternion);});}
   m.spin?.forEach(f=>f(dt,t));}
  MR.mixers.forEach(mx=>mx.update(dt));
  sun.position.set(2,6,3);sun.target.position.set(0,0,0);}
