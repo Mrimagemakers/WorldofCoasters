@@ -19,8 +19,11 @@
 
 **Build your own.** Lay out a coaster with the Coaster Builder, including lifts, launches, loops and tunnels, then ride it. Decorate your own park with the Park Builder.
 
+**NEW: Mixed Reality.** Bring World of Coasters into your own room using your Quest's passthrough camera. Put a coaster on your coffee table and watch the train run, build a new coaster piece by piece right on the table, grow it to room size and stand inside the loops, or set a miniature Funland Park on the floor and kneel down to watch the rides spin and the guests stroll. One tap on Ride in VR puts you in the front seat.
+
 **Features**
 - 11 worlds, from ancient wonders to deep space
+- Mixed Reality: tabletop coaster, build on your table, room-scale coaster and a mini Funland Park
 - Coaster Builder and Park Builder
 - Hidden relics to collect in every world
 - Day and night rides
@@ -37,7 +40,7 @@ Made by PenGame Publishing, LLC (Atlanta, GA). Support: worldofcoasters7@gmail.c
 - **Website:** https://pengamepublishing.com
 
 ## Search tags
-roller coaster, coaster, theme park, amusement park, simulation, casual, family, travel, world wonders, space, builder, sandbox, multiplayer
+roller coaster, coaster, theme park, amusement park, simulation, casual, family, travel, world wonders, space, builder, sandbox, multiplayer, mixed reality, MR, passthrough, AR
 
 ## Compatibility and options
 - **Devices:** Meta Quest 3, Quest 3S, Quest 2, Quest Pro
@@ -52,6 +55,7 @@ roller coaster, coaster, theme park, amusement park, simulation, casual, family,
 | sq-icon.png | Listing icon | 580×470 |
 | sq-feature.png | Optional free homepage feature request | 2048×500 |
 | screenshot-*.png | Screenshots | 1920×1080 |
+| screenshot-mr-*.png | Mixed Reality screenshots (put these first) | 1920×1080 |
 | WorldOfCoasters-0.19.0-quest.apk | The Quest app (signed) | 4 MB |
 
 Trailer: upload the trailer to YouTube (unlisted is fine) and paste the link into the listing.
