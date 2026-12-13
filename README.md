@@ -22,6 +22,16 @@ PenGame Publishing · Three.js r160 + WebXR · single `index.html`, no build ste
 
 Portal 10, **The Ultimate World Tour**, is still marked Coming Soon.
 
+## v0.20 changes (Mixed Reality)
+- **Mixed Reality mode** on Meta Quest 3, 3S and Pro (WebXR `immersive-ar` with passthrough). Start it with **🪄 Mixed Reality** on the start screen or in Grand Central. The button only shows on headsets that support it.
+  - **Tabletop:** point at a real table (hit-test) and pull the trigger to place your Funland coaster as a model, with its train running the real ride physics.
+  - **Build:** add pieces from a floating panel (straight, turns, climbs, lift hill, big drop, airtime, barrel roll, helix, launch, bunny hops), with Undo and Clear. **★ Save to Funland** makes it the park's coaster.
+  - **Room-scale:** the same track sized to your room on the floor. **Ride in VR** saves it, exits MR and sets you up to ride it at full size.
+  - **Mini Park:** Funland as a diorama on the floor: a turning Ferris wheel, carousel, drop tower and swing ride, your coaster with its train, and tiny animated guests strolling the midway.
+  - The right stick turns and resizes; grip picks the model up to move it; trigger or hand pinch selects.
+- Desktop preview for testing: `?mrpreview=table|build|room|park`.
+- How to Play has a Mixed Reality tab.
+
 ## v0.19 changes (new people from Envato)
 - **Six new characters:** a boy tourist with a backpack, a man in sunglasses, an elderly professor, a truck driver in a cap, a man in a blue sweater, and a woman in a casual urban outfit. They're TurboSquid models from Envato, with a skeleton and Idle, Chat, Talk, Wave and Walk animations added for this game, so the ones that stroll the park walk with a real step instead of sliding (`assets/envato/people/`).
 - **Less repetition:** guests in every world now rotate through 18 different people (12 Meshy and 6 Envato). Each world shows any one person at most once, or three times in Funland, where the crowd is biggest.
