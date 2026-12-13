@@ -1,5 +1,8 @@
 # World of Coasters: SideQuest listing
 
+**Live listing:** https://sidequestvr.com/app/65488/world-of-coasters  
+**Trailer:** https://www.youtube.com/watch?v=7gZ0yxlaIks
+
 ## Required fields
 - **App Name:** World of Coasters
 - **Package Name:** com.pengamepublishing.worldofcoasters
