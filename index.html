@@ -3345,12 +3345,50 @@ addEventListener('pointermove',e=>{if(mode!=='cover')return;MENU.mx=e.clientX/in
 async function start(){if(mode!=='cover')return;if(settings.heroes)loadHeroes();$('#cover').classList.add('hidden');if(MENU.scene){disposeTree(MENU.scene);MENU.scene=null;}Sound.init();try{await document.fonts?.ready;}catch(e){}mode='hub';enterHub();fade=1;fadeTarget=0;if(new URLSearchParams(location.search).get('party'))setTimeout(openParty,800);}
 $('#start').onclick=start;$('#cardStart').onclick=()=>cardEnter();$('#glassStart').onclick=()=>glassesEnter();$('#mrStart').onclick=()=>mrStart();(async()=>{try{if(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar')&&await navigator.xr.isSessionSupported('immersive-vr'))$('#mrStart').style.display='';}catch(e){}})();{const mp=new URLSearchParams(location.search);if(mp.has('mrpreview'))setTimeout(()=>mrPreview(mp.get('mrpreview')||'table'),600);}$('#buildStart').onclick=()=>startBuilder('coaster');$('#parkStart').onclick=()=>startBuilder('park');if(new URLSearchParams(location.search).has('glasses'))$('#glassStart').classList.add('gold');if(!(IS_MOBILE||'ontouchstart' in window)&&!new URLSearchParams(location.search).has('cardboard')){$('#cardStart').style.display='none';$('#cardNote').style.display='none';}{const pc=new URLSearchParams(location.search).get('party');if(pc){const n=$('#inviteNote');n.style.display='block';n.textContent='You\'re invited to ride in party '+pc.toUpperCase()+'! Enter the park to join.';}}
 // Only show ENTER VR on devices that can actually run immersive VR (no "VR NOT SUPPORTED" badge over phone controls)
-(async()=>{let ok=false,ar=false;try{ok=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr');}catch(e){}if(ok){const vrBtn=VRButton.createButton(renderer);document.body.appendChild(vrBtn);return;}
+(async()=>{let ok=false,ar=false;try{ok=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr');}catch(e){}if(ok){
+ // Only the immersive wrapper opts into direct launch. Regular browsers keep Enter VR.
+ if(new URLSearchParams(location.search).get('launch')==='quest'){
+  let active;
+  try{
+   active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});
+   await renderer.xr.setSession(active);
+   active.addEventListener('end',()=>{if(!$('#VRButton'))document.body.appendChild(VRButton.createButton(renderer));},{once:true});
+   return;
+  }catch(err){
+   if(active)await active.end().catch(()=>{});
+   console.warn('Quest launch deferred to Enter VR',err);
+  }
+ }
+ const vrBtn=VRButton.createButton(renderer);document.body.appendChild(vrBtn);return;}
  // AR-only smart glasses and headsets (Android XR glasses, Magic Leap 2, Snap Spectacles): same immersive game, entered through an AR session
  try{ar=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar');}catch(e){}
  if(ar){const b=ARButton.createButton(renderer,{optionalFeatures:['local-floor','bounded-floor','hand-tracking']});b.id='VRButton';document.body.appendChild(b);const fix=()=>{if(/START AR/i.test(b.textContent))b.textContent='ENTER XR GLASSES';};fix();new MutationObserver(fix).observe(b,{childList:true});}})();
-renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;hudMesh.visible=true;camera.rotation.set(0,0,0);start();Sound.init();});
-renderer.xr.addEventListener('sessionend',()=>{if(MR.active)return;hudMesh.visible=false;});
+// HTML dialogs are outside an immersive XR session. Keep the first-run prompt in view.
+let questNotice=null;
+function closeNotice(){
+ if(!questNotice)return;
+ camera.remove(questNotice);questNotice.material.map.dispose();
+ questNotice.material.dispose();questNotice.geometry.dispose();questNotice=null;
+}
+function openQuestNotice(session){
+ const art=canvasTex(1280,680,(c,w,h)=>{
+  rr(c,5,5,w-10,h-10,38);c.fillStyle='#081228';c.fill();c.strokeStyle='#dfb55b';c.lineWidth=6;c.stroke();
+  c.textAlign='center';c.fillStyle='#ffd27a';c.font='bold 57px sans-serif';c.fillText('Before you ride',640,105);
+  c.fillStyle='white';c.font='39px sans-serif';
+  ['Stay seated and keep your space clear.','Fast turns, drops and flashing lights can cause','discomfort or trigger seizures.','Stop immediately if you feel unwell.'].forEach((v,i)=>c.fillText(v,640,205+64*i));
+  c.fillStyle='#83eaff';c.font='bold 40px sans-serif';c.fillText('Press either trigger to continue',640,530);
+  c.font='32px sans-serif';c.fillText('Use the system menu to leave at any time.',640,602);
+ });
+ questNotice=new THREE.Mesh(new THREE.PlaneGeometry(1.46,.776),new THREE.MeshBasicMaterial({map:art,depthTest:false,depthWrite:false,transparent:true,fog:false,toneMapped:false}));
+ questNotice.position.set(0,0,-1.35);questNotice.renderOrder=11000;camera.add(questNotice);
+ session.addEventListener('select',()=>{if(questNotice&&session===renderer.xr.getSession()){
+  $('#safetyOk').click();closeNotice();hudMesh.visible=true;
+ }},{once:true});
+}
+renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;
+ if(!$('#safety').classList.contains('hidden'))openQuestNotice(renderer.xr.getSession());
+ hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();});
+renderer.xr.addEventListener('sessionend',()=>{closeNotice();if(MR.active)return;hudMesh.visible=false;});
 
 /* ============================================================
    MIXED REALITY · passthrough on Meta Quest (immersive-ar)
@@ -3513,6 +3551,7 @@ renderer.setAnimationLoop((_xt,xrFrame)=>{
  if(MR.active){mrUpdate(dt,t,xrFrame);if(!renderer.xr.isPresenting)camera.rotation.set(lookY,lookX,0);renderer.render(scene,camera);return;}
  if(mode==='cover'&&!renderer.xr.isPresenting&&!CARD.on){pollPad(dt);menuRender(dt);return;}
  if(!renderer.xr.isPresenting&&!NOADAPT&&mode!=='cover'){fpsAcc+=rawDt;fpsN++;if(fpsAcc>2){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;const old=dynScale;if(fps<38&&dynScale>.8)dynScale=Math.max(.8,dynScale-.1);else if(fps>57&&dynScale<1)dynScale=Math.min(1,dynScale+.05);if(old!==dynScale){applyQuality();if(dynScale<old&&!fpsLow){fpsLow=1;toast('GRAPHICS AUTO-TUNED FOR SMOOTH PLAY',2);}}}}
+ if(questNotice&&renderer.xr.isPresenting){vigMat.uniforms.fade.value=0;renderer.render(scene,camera);return;}
  pollXR();pollPad(dt);Party.update(dt);updateImports(dt);
  if(!renderer.xr.isPresenting)camera.rotation.set(lookY,lookX,0);
  if(CARD.on&&!renderer.xr.isPresenting)cardUpdate(dt);tourUpdate(dt);
