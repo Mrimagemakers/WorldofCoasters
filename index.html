@@ -46,6 +46,21 @@ body.pad :focus{outline:3px solid #e9b54a!important;outline-offset:2px;box-shado
 #stick{position:absolute;left:24px;bottom:120px;width:120px;height:120px;border-radius:50%;background:#0a1236aa;border:2px solid #e9b54a66;pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f8d98a,#b07a22)}
 .overlay{position:fixed;inset:0;background:rgba(4,7,22,.82);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}
+#party{z-index:55}
+#party .sheet{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+#party .row{flex-wrap:wrap}
+.riderSafety{border-top:1px solid #ffffff30;margin-top:12px;padding:10px 0;text-align:left}
+.riderSafety h3{color:#ffdc97;margin:4px 0}
+.riderSafety summary,.riderSafety a{cursor:pointer;color:#91eaff;padding:10px 0;font-weight:700}
+.riderSafety p{font-size:14px;color:#d4e3fb;line-height:1.5;margin:8px 0}
+.riderTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.riderTools strong{flex:1;min-width:110px;overflow-wrap:anywhere}
+.riderTools button{padding:10px 12px;font-size:13px}
+.supportChat{background:#081931;padding:14px;border-radius:16px}
+.supportChat .bubble{background:#173758;border-radius:12px 12px 12px 0;padding:10px}
+.supportChat textarea,.supportChat select{font:inherit;color:white;background:#10253e;border:1px solid #729abf;border-radius:10px;padding:10px;margin:6px 0;width:100%;user-select:text}
+.supportChat textarea{min-height:88px;resize:vertical}
+#draftLink{color:#111c32;background:#ffda92;border-radius:20px;padding:10px}
 .sheet{width:min(900px,100%);padding:22px}
 .sheet h2{font-family:Cinzel,Georgia,serif;margin:0 0 4px;font-size:26px;color:var(--gold2)}
 .sheet .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
@@ -186,7 +201,7 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  <button class="close" data-close="comfort">Done</button>
 </div></div>
 
-<div id="party" class="overlay hidden"><div class="sheet panel" style="max-width:560px">
+<div id="party" class="overlay hidden" role="dialog" aria-label="Ride with Friends and rider safety"><div class="sheet panel" style="max-width:560px">
  <h2>Ride with Friends</h2><div class="sub">Start a party and send the link. Friends ride the same train with you: same world, same drops, up to 4 riders.</div>
  <div id="partyBody"></div><button class="close" data-close="party">Close</button>
 </div></div>
@@ -227,13 +242,13 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  <h2 id="supportTitle">Contact &amp; Support</h2><div class="sub">Questions, bugs, ideas or something to report? We'd love to hear from you.</div>
  <h3>Email us</h3>
  <p><a href="mailto:worldofcoasters7@gmail.com?subject=World%20of%20Coasters%20support" style="font-size:18px;font-weight:800">worldofcoasters7@gmail.com</a><br/>We aim to reply within 2 business days.</p>
- <div class="row" style="justify-content:flex-start"><button class="gold" id="reportBug">🐞 Report a problem</button><button id="copyMail">Copy email address</button></div>
+ <div class="row" style="justify-content:flex-start"><button class="gold" id="supportChatOpen">Support chat</button><button id="reportBug">🐞 Report a problem</button><button id="copyMail">Copy email address</button></div>
  <h3>PenGame Publishing, LLC</h3>
  <p>260 Peachtree Street NW, Suite 2229, Atlanta, GA 30303, USA<br/><a href="https://pengamepublishing.com" target="_blank" rel="noopener">pengamepublishing.com</a></p>
  <h3>Your privacy</h3>
  <ul>
   <li>Your settings, parks and coasters are saved <b>only on this device</b>. Clearing the browser or app data removes them.</li>
-  <li>"Ride with Friends" connects players directly using a temporary party code. We don't keep chat or voice recordings.</li>
+  <li>"Ride with Friends" connects players directly using a temporary party code. Voice is opt-in. We don't record it. This browser stores a signing key and blocked profiles. The party sees a profile fingerprint. Reports open as drafts in your mail app and include the rider name, profile fingerprint, time, reason and your notes.</li>
   <li>We don't sell your data. Email us to ask about any information we hold.</li>
  </ul>
  <p><a href="privacy.html" target="_blank" rel="noopener">Full privacy policy, safety and support page</a></p>
@@ -2537,37 +2552,228 @@ function addPretzelKiosk(root,x,z,yaw){const g=new THREE.Group();g.position.set(
    Leader hosts; friends join by invite link or 6-letter code. Up to 4 riders share one train
    (leader in car 1, friends in cars 2-4). Leader picks the world and dispatches; voice is optional.
    ============================================================ */
+// Party safety. Browser profiles, not display names or temporary party codes,
+// sign a fresh challenge on each connection. The host attests its roster.
+const riderName=s=>typeof s==='string'?s.normalize('NFKC').replace(/[<>\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,16)||'Rider':'Rider';
+const partyEscape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const keyPattern=/^[0-9a-f]{64}$/,peerPattern=/^[\w-]{1,80}$/;
+const to64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const from64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const algo={name:'ECDSA',namedCurve:'P-256'},signatureAlgo={name:'ECDSA',hash:'SHA-256'};
+async function fingerprint(bytes){
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function loadRiderKey(){
+ const saved=localStorage.getItem('woc.signer.v1');
+ const privateKey=saved?await crypto.subtle.importKey('jwk',JSON.parse(saved),algo,true,['sign']):
+ (await crypto.subtle.generateKey(algo,true,['sign','verify'])).privateKey;
+ const jwk=await crypto.subtle.exportKey('jwk',privateKey);
+ if(!saved)localStorage.setItem('woc.signer.v1',JSON.stringify(jwk));
+ const pub=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:jwk.x,y:jwk.y},algo,true,['verify']);
+ const bytes=await crypto.subtle.exportKey('raw',pub);
+ return {privateKey,pub:to64(bytes),key:await fingerprint(bytes)};
+}
+let riderSigner;
+const partySafety={
+ blocked:new Map(),muted:new Set(),recent:new Map(),draft:null,notice:'',xr:null,
+ load(){
+  const rows=JSON.parse(localStorage.getItem('woc.blocks.v1')||'[]');
+  for(const [key,name] of rows)if(keyPattern.test(key))this.blocked.set(key,riderName(name));
+ },
+ remember(m){if(!m||m.id===Party.id)return;
+  this.recent.delete(m.key);this.recent.set(m.key,{name:m.name,key:m.key,at:new Date().toISOString()});
+  if(this.recent.size>12)this.recent.delete(this.recent.keys().next().value);
+ },
+ persist(){
+  try{localStorage.setItem('woc.blocks.v1',JSON.stringify([...this.blocked]));return true}
+  catch{return false}
+ },
+ block(m){
+  this.remember(m);this.blocked.set(m.key,m.name);this.muted.delete(m.key);
+  const saved=this.persist();
+  const live=[...Party.members.values()].find(x=>x.key===m.key);
+  if(live){
+   if(Party.isHost)Party.remove(live.id);
+   else Party.leave(true);
+  }
+  this.notice=saved?'Blocked on this browser.':'Blocked for this session only. Storage unavailable.';
+  toast(this.notice);renderParty();
+ },
+ mute(m){
+  if(this.muted.has(m.key))this.muted.delete(m.key);else this.muted.add(m.key);
+  const a=Party.audios.get(m.id);if(a)a.muted=this.muted.has(m.key);
+  renderParty();
+ },
+ report(m,reason='Harassment'){
+  this.draft={name:m.name,key:m.key,at:m.at&&typeof m.at==='string'?m.at:new Date().toISOString(),reason,details:''};
+  renderParty();
+ },
+ message(){
+  const d=this.draft;
+  return ['World of Coasters | Rider report','Rider: '+d.name,'Browser profile: '+d.key,'Observed (UTC): '+d.at,'Reason: '+d.reason,'Details: '+d.details].join('\r\n');
+ }
+};
+try{partySafety.load()}catch{partySafety.notice='Could not load blocks. Party access unavailable.'}
+const partyReasons=['Harassment','Abusive voice chat','Inappropriate name','Threats or unsafe behavior','Cheating or disruption','Other'];
+function motionPacket(d,m){
+ if(!m||!Array.isArray(d.p)||d.p.length!==3||!d.p.every(v=>Number.isFinite(v)&&Math.abs(v)<100000)||!Number.isFinite(d.yaw)||!(d.w==='hub'||byId(d.w)))return null;
+ return {t:'st',id:m.id,w:d.w,p:d.p,yaw:d.yaw,car:m.slot,riding:!!d.riding,arms:d.arms===1?1:0};
+}
+
 const Party={on:false,isHost:false,code:'',slot:0,name:'',id:'',peer:null,conns:new Map(),members:new Map(),hostRide:null,hostWorld:null,voice:false,stream:null,calls:new Map(),audios:new Map(),tick:0,
- opts(){const q=new URLSearchParams(location.search),o={debug:0};if(q.get('peerhost')){o.host=q.get('peerhost');o.port=+(q.get('peerport')||9000);o.path=q.get('peerpath')||'/';o.secure=q.get('peersecure')==='1';}return o;},
+ opts(){return {debug:0,secure:true}},
  async lib(){if(window.Peer)return true;return new Promise(res=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s);});},
- newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];return c;},
+ newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[crypto.getRandomValues(new Uint32Array(1))[0]%A.length];return c;},
  link(){return location.origin+location.pathname+'?party='+this.code;},
- async create(name){if(!await this.lib())return this.fail('Could not load the party service. Check your internet connection.');this.leave(true);this.name=name;this.isHost=true;this.slot=0;this.code=this.newCode();
-  this.status('Creating party…');const peer=this.peer=new Peer('woc-'+this.code,this.opts());
-  peer.on('open',id=>{this.id=id;this.on=true;this.members.set(id,{id,name,slot:0,host:true});this.status('');toast('PARTY '+this.code+' READY · INVITE FRIENDS');renderParty();renderControls();});
-  peer.on('connection',c=>this.hostConn(c));peer.on('call',call=>this.answer(call));peer.on('error',e=>{if(e.type==='unavailable-id'){this.code=this.newCode();this.create(name);}else this.fail(this.errMsg(e));});},
- async join(code,name){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<4)return this.fail('Enter the 6-letter party code.');if(!await this.lib())return this.fail('Could not load the party service. Check your internet connection.');this.leave(true);this.name=name;this.isHost=false;this.code=code;
-  this.status('Joining '+code+'…');const peer=this.peer=new Peer(undefined,this.opts());
-  peer.on('open',id=>{this.id=id;const c=peer.connect('woc-'+code,{reliable:true,metadata:{name}});this.wire(c,true);c.on('open',()=>c.send({t:'hello',name}));setTimeout(()=>{if(!this.on)this.fail('No party found with code '+code+'. Ask your friend for a fresh link.');},12000);});
-  peer.on('call',call=>this.answer(call));peer.on('error',e=>this.fail(this.errMsg(e)));},
- errMsg(e){return e.type==='peer-unavailable'?'That party is no longer open.':e.type==='network'||e.type==='server-error'?'The party service is unreachable right now.':'Party error: '+(e.message||e.type);},
- hostConn(c){this.wire(c,false);},
- wire(c,toHost){c.on('data',d=>this.recv(d,c));c.on('close',()=>{if(toHost){toast('PARTY ENDED · THE LEADER LEFT');this.leave(true);}else{this.members.delete(c.peer);this.conns.delete(c.peer);this.dropAudio(c.peer);this.roster();renderParty();toast('A FRIEND LEFT THE PARTY');}});if(toHost)this.conns.set('host',c);},
- recv(d,c){if(!d||!d.t)return;
-  if(this.isHost){
-   if(d.t==='hello'){const used=new Set([...this.members.values()].map(m=>m.slot));let slot=1;while(used.has(slot))slot++;if(slot>3){c.send({t:'full'});setTimeout(()=>c.close(),300);return;}
-    this.conns.set(c.peer,c);this.members.set(c.peer,{id:c.peer,name:(d.name||'Friend').slice(0,16),slot});c.send({t:'welcome',slot,code:this.code,world:W?.id||'hub'});this.roster();renderParty();toast((d.name||'A friend')+' JOINED THE PARTY');Sound.chime();if(this.voice)this.callAll();}
-   else if(d.t==='st'){const m=this.members.get(c.peer);if(m){Object.assign(m,d,{at:performance.now()});for(const [id,o] of this.conns)if(id!==c.peer&&o.open)o.send(Object.assign({},d,{id:c.peer}));}}
-  }else{
-   if(d.t==='welcome'){this.on=true;this.slot=d.slot;this.status('');$('#party').classList.add('hidden');toast('JOINED PARTY '+this.code);Sound.chime();this.follow(d.world);renderParty();renderControls();}
-   else if(d.t==='full'){this.fail('That party is full (4 riders max).');}
-   else if(d.t==='roster'){const keep=new Map();for(const m of d.members){const old=this.members.get(m.id);keep.set(m.id,Object.assign(old||{},m));}this.members=keep;renderParty();if(this.voice)this.callAll();}
-   else if(d.t==='st'){const id=d.id||'host';const m=this.members.get(d.id||this.hostPeerId())||{};Object.assign(m,d,{at:performance.now()});if(d.host){this.hostRide=d.ride?Object.assign({at:performance.now()},d.ride):null;this.hostWorld=d.w;}}
-   else if(d.t==='go'){if(d.c&&coastSeq(d.c).length){const same=save.parkCoaster?.code===d.c;save.parkCoaster={name:d.cn||'Party Coaster',code:d.c};if(!same&&W?.id==='park'){transition(()=>enterWorld('park'));return;}}this.follow(d.w);}
-   else if(d.t==='board'){if(W?.id===d.w&&mode==='station')board();}
-  }},
+ async startPeer(name,code){
+  if(this.busy||this.peer)return;
+  this.busy=true;this.name=riderName(name);partySafety.notice='';
+  try{
+   partySafety.load();
+   this.signer=await (riderSigner??=(navigator.locks?navigator.locks.request('woc.rider-key',loadRiderKey):loadRiderKey()));
+   if(!await this.lib())throw Error();
+   this.isHost=!code;this.code=code||this.newCode();this.slot=0;
+   this.status(code?'Joining…':'Creating party…');
+   const peer=this.peer=new Peer(code?undefined:'woc-'+this.code,this.opts());
+   peer.on('open',id=>{
+    if(peer!==this.peer)return;
+    this.id=id;
+    if(code){this.wire(peer.connect('woc-'+code,{reliable:true}),true);return}
+    this.on=true;this.members.set(id,{id,name:this.name,key:this.signer.key,slot:0,host:true});
+    this.status('');renderControls();toast('PARTY '+this.code+' READY');
+   });
+   peer.on('connection',c=>peer===this.peer&&this.on&&this.isHost?this.wire(c,false):c.close());
+   peer.on('call',call=>peer===this.peer?this.answer(call):call.close());
+   peer.on('error',()=>{if(peer===this.peer&&!this.on)this.stop('Party unavailable. Check the code and try again.')});
+   setTimeout(()=>{if(peer===this.peer&&!this.on)this.stop('Party connection timed out.')},15000);
+  }catch{this.stop('Party unavailable. Allow browser storage and use a secure connection.')}
+  finally{this.busy=false}
+ },
+ create(name){return this.startPeer(name)},
+ join(code,name){
+  code=String(code).trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(code))return this.fail('Enter a six-character party code.');
+  return this.startPeer(name,code);
+ },
+ stop(msg){this.leave(true);this.fail(msg)},
+ wire(c,toHost){
+  const peer=this.peer;
+  if(!peerPattern.test(c.peer)||c.peer===this.id)return c.close();
+  if(toHost)this.conns.set('host',c);
+  const nonce=to64(crypto.getRandomValues(new Uint8Array(24)));
+  const payload=(from,to,n,name)=>new TextEncoder().encode(JSON.stringify(['woc-v2',from,to,n,name]));
+  let sent=false,checking=false,verified=null,closed=false;
+  const active=()=>!closed&&this.peer===peer&&c.open;
+  const reject=()=>{if(toHost&&this.peer===peer)this.stop('Party connection refused by safety settings.');else c.close()};
+  c.on('close',()=>{
+   closed=true;if(this.peer!==peer)return;
+   if(toHost)this.stop('Party ended or access declined.');
+   else if(this.conns.get(c.peer)===c)this.remove(c.peer);
+  });
+  c.on('open',()=>{if(active())c.send({t:'challenge',nonce})});
+  setTimeout(()=>{if(active()&&!verified)reject()},10000);
+  c.on('data',async d=>{
+   if(!active()||!d||typeof d.t!=='string')return;
+   if(!toHost&&d.t==='ready'&&!checking)return reject();
+   try{
+    if(d.t==='challenge'&&!sent){
+     if(typeof d.nonce!=='string'||d.nonce.length!==32)return reject();
+     sent=true;
+     const sig=await crypto.subtle.sign(signatureAlgo,this.signer.privateKey,payload(this.id,c.peer,d.nonce,this.name));
+     if(active())c.send({t:'proof',pub:this.signer.pub,name:this.name,sig:to64(sig)});
+     return;
+    }
+    if(d.t==='proof'&&!checking){
+     checking=true;
+     if(!sent||typeof d.pub!=='string'||typeof d.sig!=='string'||d.pub.length!==88||d.sig.length!==88||d.name!==riderName(d.name))return reject();
+     const bytes=from64(d.pub),pub=await crypto.subtle.importKey('raw',bytes,algo,false,['verify']);
+     const key=await fingerprint(bytes);
+     if(!await crypto.subtle.verify(signatureAlgo,pub,from64(d.sig),payload(c.peer,this.id,nonce,d.name)))return reject();
+     if(!active())return;
+     if(partySafety.blocked.has(key)||key===this.signer.key||[...this.members.values()].some(m=>m.key===key||m.id===c.peer))return reject();
+     verified={id:c.peer,key,name:d.name,host:toHost};
+     if(toHost)c.send({t:'ready'});
+     return;
+    }
+    // A guest sends ready only after validating the host. Verification can
+    // finish in either order, so defer ready until the proof resolves.
+    if(!toHost&&d.t==='ready'&&checking&&!verified){c.readyEarly=true;return}
+    if(!verified)return;
+    if(!toHost&&d.t==='ready')return this.admit(c,verified);
+    if(!toHost&&this.conns.get(c.peer)!==c)return;
+    this.recv(d,c,verified);
+   }catch{if(active())reject()}
+   finally{if(d.t==='proof'&&verified&&c.readyEarly&&active()&&!toHost)this.admit(c,verified)}
+  });
+ },
+ admit(c,m){
+  if(this.conns.get(c.peer)===c)return;
+  if(this.members.size>=4||partySafety.blocked.has(m.key)||[...this.members.values()].some(x=>x.key===m.key||x.id===m.id))return c.close();
+  const used=new Set([...this.members.values()].map(x=>x.slot));let slot=1;while(used.has(slot))slot++;
+  this.conns.set(c.peer,c);this.members.set(c.peer,{...m,slot});
+  this.roster();renderParty();renderControls();toast(m.name+' joined');if(this.voice)this.callAll();
+ },
+ remove(id){
+  const c=this.conns.get(id);this.conns.delete(id);
+  partySafety.remember(this.members.get(id));this.members.delete(id);this.cutAudio(id);
+  c?.close();this.roster();renderParty();renderControls();
+ },
+ recv(d,c,verified){
+  if(!this.isHost&&d.t==='roster'){
+   if(!Array.isArray(d.members)||d.members.length>4)return c.close();
+   const next=new Map(),keys=new Set(),slots=new Set();
+   for(const row of d.members){
+    const {id,key,slot}=row;
+    if(typeof id!=='string'||!peerPattern.test(id)||typeof key!=='string'||!keyPattern.test(key)||next.has(id)||keys.has(key)||slots.has(slot)||![0,1,2,3].includes(slot)||(slot===0)!==(id===c.peer)||partySafety.blocked.has(key))return this.stop('Party unavailable under your safety settings.');
+    const old=this.members.get(id);if(old&&old.key!==key)return c.close();
+    keys.add(key);slots.add(slot);
+    next.set(id,{...old,id,key,slot,voice:row.voice===true,host:slot===0,name:id===c.peer?verified.name:riderName(row.name)});
+   }
+   if(next.get(c.peer)?.key!==verified.key||next.get(this.id)?.key!==this.signer.key)return c.close();
+   for(const [id,m] of this.members)if(!next.has(id)){partySafety.remember(m);this.cutAudio(id)}
+   this.members=next;this.slot=next.get(this.id).slot;
+   if(!this.on){this.on=true;this._status='';$('#party').classList.add('hidden');toast('JOINED · LEFT GRIP FOR SAFETY',5)}
+   renderParty();renderControls();if(this.voice)this.callAll();return;
+  }
+  if(!this.on)return;
+  if(d.t==='voice'&&typeof d.enabled==='boolean'){
+   const id=this.isHost?c.peer:d.id||c.peer;
+   if(!this.allowed(id))return;
+   const m=this.members.get(id);
+   if(m.voice===d.enabled)return;
+   m.voice=d.enabled;
+   if(this.isHost)for(const [other,o] of this.conns)if(other!==id&&o.open)o.send({t:'voice',id,enabled:m.voice});
+   if(!m.voice)this.cutAudio(id);else this.callAll();
+   return;
+  }
+  if(d.t==='st'){
+   const m=this.members.get(this.isHost?c.peer:d.id);
+   if(!m||m.id===this.id)return;
+   const packet=motionPacket(d,m);if(!packet)return;
+   const at=performance.now();if(at-m.at<25)return;
+   Object.assign(m,packet,{at});
+   if(this.isHost){for(const [id,o] of this.conns)if(id!==c.peer&&o.open)o.send(packet)}
+   else if(m.host){
+    const v=d.ride;
+    this.hostRide=v&&[v.s,v.v,v.dist].every(x=>Number.isFinite(x)&&Math.abs(x)<1e7)&&['running','docked','paused'].includes(v.state)?{at,s:v.s,v:v.v,state:v.state,dist:v.dist}:null;
+    this.hostWorld=m.w;
+    if(!this.synced){this.synced=true;this.follow(m.w)}
+   }
+   return;
+  }
+  if(this.isHost)return;
+  if(d.t==='go'&&(d.w==='hub'||byId(d.w))){
+   if(d.w==='park'&&typeof d.c==='string'&&d.c.length<=256&&coastSeq(d.c).length){
+    const same=save.parkCoaster?.code===d.c;
+    save.parkCoaster={name:riderName(d.cn),code:d.c};
+    if(!same&&W?.id==='park'){transition(()=>enterWorld('park'));return}
+   }
+   this.follow(d.w);
+  }else if(d.t==='board'&&W?.id===d.w&&mode==='station')board();
+ },
+
  hostPeerId(){for(const m of this.members.values())if(m.host)return m.id;return 'woc-'+this.code;},
- roster(){const members=[...this.members.values()].map(m=>({id:m.id,name:m.name,slot:m.slot,host:!!m.host}));for(const o of this.conns.values())if(o.open)o.send({t:'roster',members});},
+ roster(){const members=[...this.members.values()].map(m=>({id:m.id,name:m.name,key:m.key,slot:m.slot,host:!!m.host,voice:m.id===this.id?this.voice:!!m.voice}));for(const o of this.conns.values())if(o.open)o.send({t:'roster',members});},
  follow(w){if(!w)return;if((W?.id||'hub')===w)return;if(w==='hub')transition(enterHub);else transition(()=>enterWorld(w));},
  send(o){for(const c of this.conns.values())if(c.open)c.send(o);},
  announceWorld(id){if(this.on&&this.isHost)this.send(id==='park'?{t:'go',w:id,c:coastCode(W?.coaster?.seq||[]),cn:W?.coaster?.name}:{t:'go',w:id});},
@@ -2579,33 +2785,164 @@ const Party={on:false,isHost:false,code:'',slot:0,name:'',id:'',peer:null,conns:
  remotes(){const out=[];for(const m of this.members.values())if(m.id!==this.id&&m.at&&performance.now()-m.at<4000)out.push(m);return out.sort((a,b)=>a.slot-b.slot);},
  seatTaken(car,row){if(!this.on||row>=0)return false;for(const m of this.remotes())if(m.riding&&m.w===(W?.id)&&m.car===car)return true;return false;},
  following(){return this.on&&!this.isHost&&this.hostRide&&this.hostWorld===W?.id&&performance.now()-this.hostRide.at<2500;},
- async toggleVoice(){if(this.voice){this.voice=false;this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;for(const c of this.calls.values())c.close();this.calls.clear();renderParty();return;}
-  try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});this.voice=true;for(const c of this.calls.values())c.close();this.calls.clear();this.callAll();toast('VOICE CHAT ON');}catch(e){toast('MICROPHONE BLOCKED · VOICE OFF');}renderParty();},
- callAll(){if(!this.stream||!this.peer)return;for(const m of this.members.values()){if(m.id===this.id||this.calls.has(m.id))continue;const call=this.peer.call(m.id,this.stream);this.hookCall(call,m.id);}},
- answer(call){const old=this.calls.get(call.peer);if(old&&old!==call)old.close();call.answer(this.stream||undefined);this.hookCall(call,call.peer);},
- hookCall(call,id){this.calls.set(id,call);call.on('stream',s=>{let a=this.audios.get(id);if(!a){a=new Audio();a.autoplay=true;this.audios.set(id,a);}a.srcObject=s;a.play().catch(()=>{});});call.on('close',()=>{this.calls.delete(id);this.dropAudio(id);});},
- dropAudio(id){const a=this.audios.get(id);if(a){a.srcObject=null;this.audios.delete(id);}},
- leave(quiet){try{for(const c of this.calls.values())c.close();this.stream?.getTracks().forEach(t=>t.stop());for(const c of this.conns.values())c.close();this.peer?.destroy();}catch(e){}
-  Object.assign(this,{on:false,isHost:false,slot:0,peer:null,conns:new Map(),members:new Map(),hostRide:null,hostWorld:null,voice:false,stream:null,calls:new Map()});if(!quiet)toast('YOU LEFT THE PARTY');renderParty();renderControls();},
+ async toggleVoice(){
+  if(!this.on)return;
+  const peer=this.peer;
+  if(this.voice||this.requesting){
+   this.voice=false;this.requesting=null;this.send({t:'voice',enabled:false});
+   this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;
+   for(const id of [...this.calls.keys()])this.cutAudio(id);
+  }else{
+   const req=this.requesting={};
+   try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    if(!this.on||peer!==this.peer||req!==this.requesting){stream.getTracks().forEach(t=>t.stop());return}
+    this.requesting=null;this.stream=stream;this.voice=true;this.send({t:'voice',enabled:true});toast('VOICE ON');
+   }catch{if(this.requesting===req){this.requesting=null;toast('MICROPHONE UNAVAILABLE')}}
+  }
+  renderParty();
+ },
+ allowed(id){const m=this.members.get(id);return this.on&&id!==this.id&&!!m&&!partySafety.blocked.has(m.key)},
+ callAll(){
+  if(!this.voice||!this.stream||!this.peer)return;
+  for(const id of this.members.keys()){
+   if(!this.allowed(id)||!this.members.get(id).voice||this.calls.has(id))continue;
+   const call=this.peer.call(id,this.stream);if(call)this.hookCall(call,id);
+  }
+ },
+ answer(call){
+  const id=call.peer;
+  if(!this.allowed(id)||!this.voice||!this.stream)return call.close();
+  if(this.calls.has(id)&&this.id<id)return call.close();
+  this.cutAudio(id);this.hookCall(call,id);call.answer(this.stream);
+ },
+ hookCall(call,id){
+  this.calls.set(id,call);
+  call.on('stream',s=>{
+   if(this.calls.get(id)!==call||!this.allowed(id)||!this.voice)return;
+   const a=this.audios.get(id)||new Audio();this.audios.set(id,a);
+   a.muted=partySafety.muted.has(this.members.get(id).key);a.srcObject=s;a.play().catch(()=>{});
+  });
+  const end=()=>{if(this.calls.get(id)===call)this.cutAudio(id)};
+  call.on('close',end);call.on('error',end);
+ },
+ cutAudio(id){
+  const a=this.audios.get(id),c=this.calls.get(id);
+  this.calls.delete(id);this.audios.delete(id);
+  if(a){a.muted=true;a.pause();a.srcObject=null}
+  try{c?.close()}catch{}
+ },
+ leave(quiet){
+  const peer=this.peer;this.peer=null;this.on=false;this.requesting=null;this.synced=false;
+  partySafety.xr=null;
+  for(const m of this.members.values())partySafety.remember(m);
+  for(const id of [...this.calls.keys()])this.cutAudio(id);
+  this.stream?.getTracks().forEach(t=>t.stop());
+  for(const c of this.conns.values())try{c.close()}catch{}
+  peer?.destroy();
+  Object.assign(this,{isHost:false,slot:0,conns:new Map(),members:new Map(),hostRide:null,hostWorld:null,voice:false,stream:null,_status:''});
+  if(!quiet)toast('YOU LEFT THE PARTY');renderParty();renderControls();
+ },
+
  status(msg){this._status=msg;renderParty();},fail(msg){this.status(msg);toast(msg.toUpperCase(),3);}
 };
 const myCar=()=>Party.on?Party.slot%4:SEATS[seat].car;
+const supportAddress='worldofcoasters7@gmail.com';
+function emailDraft(subject,text){
+ return 'mailto:'+supportAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+}
+function safetyPanel(el){
+ const s=partySafety,esc=partyEscape,d=s.draft;
+ const panel=document.createElement('section');panel.className='riderSafety';el.append(panel);
+ const actions=[];
+ const button=(text,fn)=>'<button data-safe="'+(actions.push(fn)-1)+'">'+esc(text)+'</button>';
+ const draft=d&&d.key;
+ const report=m=>{s.report(m);$('#riderMessage')?.focus()};
+ const recent=[...s.recent.values()].reverse().filter(m=>![...Party.members.values()].some(x=>x.key===m.key));
+ let html='<h3>Rider safety</h3>';
+ if(s.notice)html+='<p role="status">'+esc(s.notice)+'</p>';
+ for(const m of Party.members.values())if(m.id!==Party.id){
+  html+='<div class="riderTools"><strong>'+esc(m.name)+' · Car '+(m.slot+1)+'</strong>'+
+   button(s.muted.has(m.key)?'Unmute':'Mute',()=>s.mute(m))+
+   button('Report',()=>report(m))+button(Party.isHost?'Block & remove':'Block & leave',()=>s.block(m))+'</div>';
+ }
+ if(Party.on)html+='<p>Quest: left grip opens safety. Guests leave when blocking to stop contact in both directions.</p>';
+ if(recent.length)html+='<details><summary>Recent riders ('+recent.length+')</summary>'+recent.map(m=>'<div class="riderTools"><strong>'+esc(m.name)+' · '+m.key.slice(0,6)+'</strong>'+button('Report',()=>report(m))+(s.blocked.has(m.key)?'Blocked':button('Block',()=>s.block(m)))+'</div>').join('')+'</details>';
+ html+='<details><summary>Blocked profiles ('+s.blocked.size+')</summary><p>Blocks apply to this browser. Clearing data or changing browsers can reset a profile.</p>'+[...s.blocked].map(([key,name])=>'<div class="riderTools"><strong>'+esc(name)+' · '+key.slice(0,6)+'</strong>'+button('Unblock',()=>{s.blocked.delete(key);if(!s.persist()){s.blocked.set(key,name);s.notice='Storage unavailable.'}else s.notice='Profile unblocked.';renderParty()})+'</div>').join('')+'</details>';
+ html+='<div class="riderTools">'+button(d?'Message open':'Support chat',()=>{if(!s.draft)s.draft={details:''};renderParty();$('#riderMessage')?.focus()})+'<a href="https://pengamepublishing.com/" target="_blank" rel="noopener noreferrer">PenGame Publishing ↗</a></div>';
+ if(d){
+  html+='<div class="supportChat"><strong>PenGame support · Email chat</strong><p class="bubble">'+(draft?'What happened with '+esc(d.name)+'? This draft includes the rider’s browser profile ID and time.':'How can we help? Include the ride and device if you’re reporting a problem.')+'</p>'+
+   (draft?'<label>Reason <select id="reportReason">'+partyReasons.map(x=>'<option'+(x===d.reason?' selected':'')+'>'+x+'</option>').join('')+'</select></label>':'')+
+   '<textarea id="riderMessage" aria-label="Your message" maxlength="420" placeholder="Write a message. Leave out private information.">'+esc(d.details)+'</textarea>'+
+   '<p>Review and send in your mail app. Replies come by email. No live agent or automatic sending.</p><div class="riderTools"><a id="draftLink">Open email draft</a>'+
+   button('Copy text',async()=>{try{await navigator.clipboard.writeText(message());toast('TEXT COPIED')}catch{const box=$('#draftPreview');box.open=true;box.querySelector('textarea').select()}})+button('Discard',()=>{s.draft=null;renderParty()})+
+   '</div><details id="draftPreview"><summary>Preview or copy for '+supportAddress+'</summary><textarea readonly aria-label="Email preview"></textarea></details></div>';
+ }
+ panel.innerHTML=html;
+ panel.querySelectorAll('[data-safe]').forEach(b=>b.onclick=actions[+b.dataset.safe]);
+ function message(){return draft?s.message():'World of Coasters support\r\n'+d.details}
+ if(d){
+  const update=()=>{
+   d.details=$('#riderMessage').value;if(draft)d.reason=$('#reportReason').value;
+   $('#draftPreview textarea').value=message();
+   $('#draftLink').href=emailDraft(draft?'World of Coasters rider report':'World of Coasters support',message());
+  };
+  $('#riderMessage').oninput=update;if(draft)$('#reportReason').onchange=update;update();
+ }
+}
+// In-headset controls use the existing head-locked HUD. Grip opens/closes,
+// X cycles riders, Y mutes, A opens report reasons, B confirms a block.
+function safetyXR(h,grip,x,y){
+ const s=partySafety;
+ if(h==='left'&&grip){
+  if(s.xr){s.xr=null;return true}
+  const riders=[...Party.members.values()].filter(m=>m.id!==Party.id);
+  if(!riders.length){toast('NO OTHER RIDERS');return true}
+  s.xr={riders,index:0,step:'pick',reason:0};return true;
+ }
+ const u=s.xr;if(!u)return false;
+ const m=u.riders[u.index];
+ if(u.step==='pick'){
+  if(h==='left'&&x)u.index=(u.index+1)%u.riders.length;
+  if(h==='left'&&y)s.mute(m);
+  if(h==='right'&&x)u.step='report';
+  if(h==='right'&&y)u.step='block';
+ }else if(h==='right'&&y)u.step='pick';
+ else if(u.step==='report'&&h==='left'&&x)u.reason=(u.reason+1)%partyReasons.length;
+ else if(h==='right'&&x){
+  s.xr=null;
+  if(u.step==='block')s.block(m);
+  else{s.report(m,partyReasons[u.reason]);toast('DRAFT READY · EXIT VR TO EMAIL',6)}
+ }
+ return true;
+}
+function safetyHud(){
+ const u=partySafety.xr,m=u.riders[u.index];
+ if(u.step==='report')return drawHud('REPORT · '+m.name,partyReasons[u.reason],'X REASON · A DRAFT · B BACK');
+ if(u.step==='block')return drawHud('BLOCK · '+m.name,Party.isHost?'Remove from party?':'Leave this party?','A CONFIRM · B BACK');
+ drawHud('SAFETY · '+m.name,'X NEXT · Y '+(partySafety.muted.has(m.key)?'UNMUTE':'MUTE'),'A REPORT · B BLOCK · LEFT GRIP CLOSE');
+}
+
 function renderParty(){const el=$('#partyBody');if(!el)return;const nm=(()=>{try{return localStorage.getItem('woc.name')||'';}catch(e){return '';}})();
- if(!Party.on){el.innerHTML=`<div class="row"><div class="lbl">Your rider name<small>Shown above your head to friends.</small></div><input id="pname" maxlength="16" placeholder="e.g. Darnell" value="${(Party.name||nm).replace(/"/g,'')}"></div>
+ if(!Party.on){el.innerHTML=`<div class="row"><div class="lbl">Your rider name<small>Shown above your head to friends.</small></div><input id="pname" maxlength="16" placeholder="e.g. Darnell" value="${partyEscape(Party.name||nm)}"></div>
   <div class="row"><div class="lbl">Start a party<small>You lead: you pick the world and dispatch the train. Up to 3 friends can join.</small></div><button class="gold" id="pcreate">Create party</button></div>
-  <div class="row" style="border:0"><div class="lbl">Join a friend<small>Paste their 6-letter code, or just open their invite link.</small></div><div class="seg"><input id="pcode" maxlength="8" placeholder="CODE" style="width:110px;text-transform:uppercase" value="${new URLSearchParams(location.search).get('party')||''}"><button id="pjoin">Join</button></div></div>
-  ${Party._status?`<div class="sub" style="color:#ffcf8a;margin-top:8px">${Party._status}</div>`:''}`;
+  <div class="row" style="border:0"><div class="lbl">Join a friend<small>Paste their 6-letter code, or just open their invite link.</small></div><div class="seg"><input id="pcode" maxlength="8" placeholder="CODE" style="width:110px;text-transform:uppercase" value="${partyEscape((new URLSearchParams(location.search).get('party')||'').replace(/[^a-z0-9]/gi,'').slice(0,6))}"><button id="pjoin">Join</button></div></div>
+  ${Party._status?`<div class="sub" style="color:#ffcf8a;margin-top:8px">${partyEscape(Party._status)}</div>`:''}`;
   const nameOf=()=>{const v=($('#pname').value||'').trim()||'Rider';try{localStorage.setItem('woc.name',v);}catch(e){}return v;};
-  $('#pcreate').onclick=()=>Party.create(nameOf());$('#pjoin').onclick=()=>Party.join($('#pcode').value,nameOf());return;}
+  $('#pcreate').onclick=()=>Party.create(nameOf());$('#pjoin').onclick=()=>Party.join($('#pcode').value,nameOf());safetyPanel(el);return;}
  const ms=[...Party.members.values()].sort((a,b)=>a.slot-b.slot);
  el.innerHTML=`<div style="text-align:center;margin:6px 0 14px"><div class="sub" style="margin:0">PARTY CODE</div><div style="font-family:Cinzel,serif;font-size:40px;font-weight:900;letter-spacing:.18em;color:#f8d98a">${Party.code}</div></div>
   ${Party.isHost?`<div class="row"><div class="lbl">Invite link<small style="word-break:break-all;user-select:text">${Party.link()}</small></div><div class="seg"><button id="pcopy">Copy link</button>${navigator.share?'<button id="pshare">Share…</button>':''}</div></div>`:''}
-  <div class="row"><div class="lbl">Riders (${ms.length}/4)<small>${ms.map(m=>`${m.host?'★ ':''}${m.name}${m.id===Party.id?' (you)':''} · car ${m.slot+1}`).join('<br>')||'—'}</small></div></div>
+  <div class="row"><div class="lbl">Riders (${ms.length}/4)<small>${ms.map(m=>`${m.host?'★ ':''}${partyEscape(m.name)}${m.id===Party.id?' (you)':''} · car ${m.slot+1}`).join('<br>')||'—'}</small></div></div>
   <div class="row"><div class="lbl">Voice chat<small>Talk while you ride. Uses your microphone.</small></div><button id="pvoice" class="${Party.voice?'on':''}">${Party.voice?'🎙 Voice on':'🎙 Turn on voice'}</button></div>
   <div class="row" style="border:0"><div class="lbl">${Party.isHost?'You are the leader.':'The leader picks the world and starts the ride.'}<small>${Party.isHost?'Friends follow you through portals and board your train automatically.':'You\'ll travel with them automatically.'}</small></div><button id="pleave">Leave party</button></div>`;
- $('#pcopy')&&($('#pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(Party.link());toast('INVITE LINK COPIED');}catch(e){const s=window.getSelection(),r=document.createRange();r.selectNodeContents($('#partyBody small'));s.removeAllRanges();s.addRange(r);toast('SELECT AND COPY THE LINK');}});
+ safetyPanel(el);$('#pcopy')&&($('#pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(Party.link());toast('INVITE LINK COPIED');}catch(e){const s=window.getSelection(),r=document.createRange();r.selectNodeContents($('#partyBody small'));s.removeAllRanges();s.addRange(r);toast('SELECT AND COPY THE LINK');}});
  $('#pshare')&&($('#pshare').onclick=()=>navigator.share({title:'Ride World of Coasters with me',text:'Join my coaster party! Code '+Party.code,url:Party.link()}).catch(()=>{}));
  $('#pvoice').onclick=()=>Party.toggleVoice();$('#pleave').onclick=()=>Party.leave();}
+$('#supportChatOpen').onclick=()=>{
+ $('#support').classList.add('hidden');
+ partySafety.draft??={details:''};openParty();$('#riderMessage')?.focus();
+};
 function openParty(){renderParty();$('#party').classList.remove('hidden');}
 /* remote friend avatars live in each crowd as reserved 'remote' people with name tags */
 function tagTex(name,host){return canvasTex(512,128,(x,w,h)=>{rr(x,6,14,w-12,h-28,40);x.fillStyle='rgba(7,11,31,.82)';x.fill();x.lineWidth=5;x.strokeStyle=host?'#e9b54a':'#8fd8ff';x.stroke();x.font=`800 56px ${SANS}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText((host?'★ ':'')+name,w/2,h/2+2);});}
@@ -2639,6 +2976,7 @@ function renderControls(){
  else if(mode==='station')h=(W?.nearFlat?B('flat','🎡 Ride '+W.nearFlat.name,'gold'):'')+(W?.id==='park'?B('build','🛠 Coaster Builder',W.nearFlat?'':'gold')+B('parkbuild','🎡 Park Builder'):'')+B('board','▶ Board the Train',W?.nearFlat||W?.id==='park'?'':'gold')+B('arcade',arcade?'◎ Arcade Mode':'◌ Scenic Mode',arcade?'on':'')+B('seat','Seat: '+SEATS[seat].n)+(nightUnlocked(W.id)?B('night',settings.night?'☾ Night Ride On':'☾ Night Ride',settings.night?'on':''):'')+B('hub','⌂ Grand Central')+B('party',Party.on?'👥 '+Party.members.size:'👥 Friends',Party.on?'on':'')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');
  else if(mode==='ride'){h=ride.state==='docked'?((Party.on&&!Party.isHost)?B('wait','⏳ Waiting for leader'):B('go','▶ Dispatch','gold'))+B('exit','⇠ Exit Train'):B('pause',ride.state==='paused'?'▶ Resume':'Ⅱ Pause');
   h+=B('seat','Seat: '+SEATS[seat].n);if(arcade)h+=B('fire','◎ Fire','fire')+B('duck','⇩ Hold to Duck');h+=B('hub','⌂ Exit')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');}
+ if(Party.on&&!['hub','station'].includes(mode))h+=B('party','Rider safety');
  $('#controls').innerHTML=h;
  let help={hub:'<b>WASD / arrows</b> walk · <b>drag</b> to look<br/>Walk into a glowing portal, or <b>click</b> one<br/><b>Quest:</b> left stick walk · right stick turn',
   station:'<b>WASD</b> walk the station · <b>drag</b> look<br/><b>B</b> board · <b>M</b> scenic/arcade · <b>V</b> seat · <b>H</b> Grand Central<br/><b>Quest:</b> A board · Y arcade · B exit',
@@ -3054,7 +3392,8 @@ const prevBtn={left:[],right:[]};
 function pollXR(){const s=renderer.xr.getSession();xrMove.x=xrMove.y=0;if(!s)return;
  for(const src of s.inputSources){const gp=src.gamepad;if(!gp)continue;const h=src.handedness,ax=gp.axes,sx=ax.length>=4?ax[2]:(ax[0]||0),sy=ax.length>=4?ax[3]:(ax[1]||0);
   const pressed=i=>!!gp.buttons[i]?.pressed,edge=i=>{const p=pressed(i),was=prevBtn[h][i];prevBtn[h][i]=p;return p&&!was;};
-  const trig=edge(0);edge(1);const stickClick=edge(3),bA=edge(4),bB=edge(5);
+  const trig=edge(0),grip=edge(1);const stickClick=edge(3),bA=edge(4),bB=edge(5);
+  if((Party.on||partySafety.xr)&&safetyXR(h,grip,bA,bB))continue;
   if(h==='left'){if(Math.abs(sx)>.15||Math.abs(sy)>.15){xrMove.x=sx;xrMove.y=sy;}
    if(bA){if(mode==='ride'){if(ride.state==='docked')act('exit');else act('seat');}else if(mode==='station')act('seat');}
    if(bB)act('arcade');
@@ -3119,7 +3458,7 @@ function pollPad(dt){Pad.move.x=Pad.move.y=0;Pad.duck=false;Pad.sprint=false;if(
 function padPortal(){if(!W?.discs)return false;camera.getWorldPosition(camPos);camera.getWorldDirection(camDir);raycaster.set(camPos,camDir);const hit=raycaster.intersectObjects(W.discs,false)[0];if(hit&&hit.distance<60){enterPortal(hit.object.userData.world);return true;}return false;}
 
 /* ---------- desktop / touch input ---------- */
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;
+addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;keys[e.code]=true;
  if(e.code==='Space'){e.preventDefault();act('fire');}
  if(e.code==='KeyP')act(mode==='ride'&&ride.state==='docked'?'go':'pause');
  if(e.code==='KeyV')act('seat');if(e.code==='KeyM')act('arcade');if(e.code==='KeyN')act('night');
@@ -3388,7 +3727,7 @@ function openQuestNotice(session){
 renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;
  if(!$('#safety').classList.contains('hidden'))openQuestNotice(renderer.xr.getSession());
  hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();});
-renderer.xr.addEventListener('sessionend',()=>{closeNotice();if(MR.active)return;hudMesh.visible=false;});
+renderer.xr.addEventListener('sessionend',()=>{partySafety.xr=null;if(partySafety.draft)setTimeout(openParty,100);closeNotice();if(MR.active)return;hudMesh.visible=false;});
 
 /* ============================================================
    MIXED REALITY · passthrough on Meta Quest (immersive-ar)
@@ -3574,7 +3913,7 @@ renderer.setAnimationLoop((_xt,xrFrame)=>{
    let c=vrToastT>0?vrToast:mode==='hub'?'LEFT STICK WALK · RIGHT STICK TURN · TRIGGER SELECT':'B: GRAND CENTRAL · STICK CLICK: COMFORT';
    if(CARD.on&&CARD.glasses){if(mode==='hub')b='AIM AT A PORTAL · CLICK OR Ⓐ TO ENTER';else if(mode==='station')b=W?.nearFlat?'CLICK OR Ⓐ TO RIDE '+W.nearFlat.name.toUpperCase():'B TO BOARD · LOOK DOWN FOR MENU';else if(mode==='ride'&&ride.state==='docked')b='CLICK OR Ⓐ TO DISPATCH';else if(mode==='flat')b='X OR Ⓑ TO LEAVE THE RIDE';if(vrToastT<=0)c=CARD.auto?'🎬 RIDE TOUR ON · START/MENU FOR OPTIONS':'WASD/STICK: WALK · MOUSE/STICK: LOOK · ESC: EXIT';}
    else if(CARD.on){if(mode==='hub')b='LOOK AT A PORTAL TO ENTER · HOLD TO WALK';else if(mode==='station')b=W?.nearFlat?'TAP TO RIDE '+W.nearFlat.name.toUpperCase():'LOOK DOWN FOR MENU · HOLD TO WALK';else if(mode==='ride'&&ride.state==='docked')b='TAP TO DISPATCH · LOOK DOWN FOR MENU';else if(mode==='flat')b='LOOK DOWN TO LEAVE THE RIDE';if(vrToastT<=0)c=CARD.auto?'🎬 RIDE TOUR ON · LOOK DOWN FOR MENU':'TAP: SELECT · HOLD: WALK · LOOK DOWN: MENU';}
-   drawHud(nm,b,c);}}
+   if(partySafety.xr)safetyHud();else drawHud(nm,b,Party.on&&vrToastT<=0?"LEFT GRIP · RIDER SAFETY":c);}}
  if(W?.pollen){
   W.pollen.visible=Q!==QUALITY.performance&&rig.position.lengthSq()<3600;
   W.pollen.position.set(1.9*Math.sin(t*.24),.36*Math.sin(t*.56),1.3*Math.cos(t*.31));
