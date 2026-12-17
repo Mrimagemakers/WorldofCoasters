@@ -201,6 +201,17 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  <button class="close" data-close="comfort">Done</button>
 </div></div>
 
+<div id="proPanel" class="overlay hidden" style="z-index:60" role="dialog" aria-labelledby="proTitle">
+ <section class="sheet panel" style="max-width:520px">
+  <h2 id="proTitle">World of Coasters Pro</h2>
+  <p>Free · Great Wall, Atlantis and Funland rides. Rider safety and support are always available.</p>
+  <p>Unlock every remaining track, the Ultimate World Tour and both builders. Use the builders in 2D, then ride in VR.</p>
+  <p id="proStatus" role="status" style="color:#91eaff"></p>
+  <button class="gold" id="buyPro" hidden>Unlock Pro</button>
+  <button id="restorePro">Restore purchases</button>
+  <button id="proClose" class="close">Back to game</button>
+ </section>
+</div>
 <div id="party" class="overlay hidden" role="dialog" aria-label="Ride with Friends and rider safety"><div class="sheet panel" style="max-width:560px">
  <h2>Ride with Friends</h2><div class="sub">Start a party and send the link. Friends ride the same train with you: same world, same drops, up to 4 riders.</div>
  <div id="partyBody"></div><button class="close" data-close="party">Close</button>
@@ -261,7 +272,7 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
   <div class="tag rise" style="--d:.3s">10 WORLDS · BUILD YOUR OWN COASTER · BUILD YOUR OWN PARK</div>
   <p id="inviteNote" style="display:none;color:#f8d98a;font-weight:800"></p>
   <p class="lead rise" style="--d:.4s">Ride nine landmark coasters, from the <b>Great Wall</b> to the <b>Colosseum</b> to sunken <b>Atlantis</b>. Then head to <b>Funland Park</b> to design a coaster of your own and lay out your own park.</p>
-  <div class="cta rise" style="--d:.5s"><button id="start" class="gold">▶ ENTER GRAND CENTRAL</button><button id="buildStart" type="button" class="cta2">🛠 BUILD A COASTER</button><button id="parkStart" type="button" class="cta2">🎡 BUILD YOUR PARK</button></div>
+  <div class="cta rise" style="--d:.5s"><button id="proMenu" class="cta2" hidden>Explore Pro</button><button id="start" class="gold">▶ ENTER GRAND CENTRAL</button><button id="buildStart" type="button" class="cta2">🛠 BUILD A COASTER</button><button id="parkStart" type="button" class="cta2">🎡 BUILD YOUR PARK</button></div>
   <div class="cta small rise" style="--d:.58s"><button id="cardStart" type="button">📱 CARDBOARD VR</button><button id="glassStart" type="button">🕶 SMART GLASSES</button><button id="mrStart" type="button" style="display:none">🪄 MIXED REALITY</button></div>
   <div id="cardNote" class="cardnote">Phone in a Google Cardboard or any 360° viewer: look around to aim, tap to select, hold to walk, look down for the menu.</div>
   <div class="feats rise" style="--d:.66s"><span>🥽 Meta Quest &amp; PC VR</span><span>👥 Ride with Friends</span><span>🎮 Xbox &amp; PlayStation controllers</span><span>🏺 30 hidden relics</span><span>🎢 Live G-force &amp; airtime stats</span><span>🎡 6 flat rides + your own attractions</span></div>
@@ -302,6 +313,84 @@ const IS_QUEST=/OculusBrowser|Quest/i.test(navigator.userAgent),IS_MOBILE=!IS_QU
 if(!(save.settings&&save.settings.quality))settings.quality=(IS_QUEST||IS_MOBILE)?'high':'ultra';
 function persist(){save.settings=settings;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 const relicCount=id=>(save.relics[id]||[]).length;
+// Quest Store edition. Never grant Pro from URL flags, client saves or a checkout callback.
+const questStore=new URLSearchParams(location.search).get('launch')==='quest'||IS_QUEST;
+const proSKU='woc_pro',questBilling='https://quest.meta.com/billing';
+const freeDestinations=new Set(['hub','wall','ocean','park']);
+let proOwned=false,proOffer=null,checkingPro=false,purchasing=false,proPrompt=false;
+const lockedRide=id=>questStore&&!proOwned&&!freeDestinations.has(id);
+function updatePro(message){
+ $('#proStatus').textContent=message;
+ $('#buyPro').hidden=!proOffer||proOwned;
+ $('#buyPro').disabled=checkingPro||purchasing;
+ $('#restorePro').disabled=checkingPro||purchasing;
+ $('#proMenu').textContent=proOwned?'Pro active':'Explore Pro';
+}
+function applyOwnership(value){
+ if(proOwned===value)return;
+ proOwned=value;renderWorldStrip();
+ if(mode==='hub'&&W?.portals){
+  for(const portal of W.portals){
+   const prev=portal.label,next=portalLabel(portal.w);
+   next.position.copy(prev.position);portal.group.remove(prev);disposeTree(prev);
+   portal.group.add(next);portal.label=next;
+  }
+ }
+ if(!$('#directory').classList.contains('hidden'))openDirectory();
+ if(!value&&mode==='build')closeBuilder();
+ if(value)toast('PRO UNLOCKED');
+}
+async function refreshPro(){
+ if(!questStore||checkingPro||purchasing)return;
+ checkingPro=true;proOffer=null;updatePro('Checking Meta purchases…');
+ let message='Open the installed Meta Store app to check purchases. If already there, try Restore later.';
+ try{
+  const service=await window.getDigitalGoodsService(questBilling);
+  const items=await service.listPurchases();
+  applyOwnership(items.some(item=>item.itemId===proSKU&&!!item.purchaseToken));
+  if(proOwned){message='Pro is active on this Meta account.';return}
+  const offer=(await service.getDetails([proSKU])).find(x=>x.itemId===proSKU);
+  const amount=Number(offer?.price?.value);
+  if(!Number.isFinite(amount)||amount<=0||!offer.price.currency||!window.PaymentRequest||
+    (offer.price.currency==='USD'&&amount!==9.99)){message='Pro is not currently available for purchase.';return}
+  const price=new Intl.NumberFormat(undefined,{style:'currency',currency:offer.price.currency}).format(amount);
+  $('#buyPro').textContent='Unlock Pro · '+price;
+  proOffer=offer;message='One payment through Meta. No subscription.';
+ }catch{applyOwnership(false)}
+ finally{checkingPro=false;updatePro(message)}
+}
+async function buyPro(){
+ if(!questStore||!proOffer||checkingPro||purchasing||proOwned)return;
+ purchasing=true;updatePro('Review the price in Meta checkout.');
+ try{
+  const request=new PaymentRequest([{supportedMethods:questBilling,data:{sku:proSKU}}],
+   {total:{label:'World of Coasters Pro',amount:{currency:proOffer.price.currency,value:String(proOffer.price.value)}}});
+  const response=await request.show();
+  const valid=!!response.details?.purchaseToken;
+  await response.complete(valid?'success':'fail');
+  if(!valid)throw Error();
+  purchasing=false;await refreshPro();
+  if(!proOwned){proOffer=null;updatePro('Purchase not yet verified. Try Restore before purchasing again.')}
+ }catch(e){
+  purchasing=false;proOffer=null;
+  updatePro(e.name==='AbortError'?'Checkout closed. Restore to check ownership.':'Unable to verify checkout. Check your Meta purchases and restore.');
+ }
+}
+function showPro(){
+ if(renderer.xr.isPresenting){
+  proPrompt=true;toast('PRO · A VIEW IN 2D · B CANCEL',6);return;
+ }
+ $('#proPanel').classList.remove('hidden');refreshPro();
+}
+function initPro(){
+ if(!questStore)return;
+ $('#proMenu').hidden=false;$('#proMenu').onclick=showPro;
+ $('#buyPro').onclick=buyPro;$('#restorePro').onclick=refreshPro;
+ $('#proClose').onclick=()=>$('#proPanel').classList.add('hidden');
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro()});
+ refreshPro();
+}
+
 const READY_IDS=()=>WORLDS.filter(w=>w.ready).map(w=>w.id);const RELIC_MAX=()=>READY_IDS().length*3;
 const totalRelics=()=>READY_IDS().reduce((a,id)=>a+relicCount(id),0);
 const nightUnlocked=id=>relicCount(id)>=3;
@@ -806,7 +895,7 @@ function portalLabel(w){return textPlane(6,2.8,(x,W,H)=>{rr(x,8,8,W-16,H-16,40);
  x.textAlign='center';x.textBaseline='middle';x.font=`120px ${SANS}`;x.fillText(w.icon,W*.13,H*.5);
  x.font=`900 34px ${SERIF}`;x.fillStyle='#e9b54a';x.textAlign='left';x.fillText(String(w.n).padStart(2,'0')+' · '+w.region.toUpperCase(),W*.25,H*.24);
  const name=w.name;let fs=64;x.font=`900 ${fs}px ${SERIF}`;while(x.measureText(name).width>W*.7&&fs>30){fs-=2;x.font=`900 ${fs}px ${SERIF}`;}x.fillStyle='#fff6d6';x.fillText(name,W*.25,H*.5);
- x.font=`700 32px ${SANS}`;x.fillStyle=w.ready?'#8fd8ff':'#9aa3c8';x.fillText(w.ready?`▶ OPEN · RELICS ${relicCount(w.id)}/3${save.best[w.id]?' · BEST '+save.best[w.id].toLocaleString():''}`:'🔒 COMING SOON',W*.25,H*.77);});}
+ x.font=`700 32px ${SANS}`;x.fillStyle=w.ready?'#8fd8ff':'#9aa3c8';x.fillText(lockedRide(w.id)?'PRO · SELECT FOR DETAILS':w.ready?`▶ OPEN · RELICS ${relicCount(w.id)}/3${save.best[w.id]?' · BEST '+save.best[w.id].toLocaleString():''}`:'🔒 COMING SOON',W*.25,H*.77);});}
 
 function compassTex(){return canvasTex(2048,2048,(x,W)=>{const c=W/2;const g=x.createRadialGradient(c,c,0,c,c,c);g.addColorStop(0,'#26306a');g.addColorStop(.55,'#141a44');g.addColorStop(1,'#0a0d26');x.fillStyle=g;x.fillRect(0,0,W,W);
  const r=rng(11);x.globalAlpha=.08;for(let i=0;i<500;i++){x.strokeStyle=r()>.5?'#8fd8ff':'#ffffff';x.lineWidth=r()*2;x.beginPath();const a=r()*TAU,d=r()*c;x.moveTo(c+Math.cos(a)*d,c+Math.sin(a)*d);x.lineTo(c+Math.cos(a+.3)*d*1.05,c+Math.sin(a+.3)*d*1.05);x.stroke();}x.globalAlpha=1;
@@ -852,7 +941,7 @@ function buildHub(root){
   const back=add(g,new THREE.CircleGeometry(3.05,48),portalMat(w.c1,w.c2,!w.ready),0,4.05,-.02);back.rotation.y=Math.PI;
   if(w.ready){const gl=glow(w.c1,12,.55);gl.position.set(0,4,-.4);g.add(gl);}
   const lab=portalLabel(w);lab.position.set(0,9.6,0);g.add(lab);
-  W.portals.push({w,pos:g.getWorldPosition(new V3()),disc,group:g});});
+  W.portals.push({w,pos:g.getWorldPosition(new V3()),disc,group:g,label:lab});});
  W.discs=discs;
  // lamps
  const lampN=20,posts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.1,.14,4,8),MS(0x1a1d3a,{metalness:.7,roughness:.3}),lampN),bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.32,12,8),MS(0xffe0a0,{emissive:0xffc860,emissiveIntensity:2.2}),lampN);
@@ -1811,7 +1900,7 @@ function updateFlat(dt){const fr=flatRide;if(!fr)return;fr.t+=dt;const s=fr.f.se
    COASTER BUILDER (Funland Park) · piece palette, live 3D preview, ride stats, save / share / ride
    ============================================================ */
 const CB={seq:[],name:'',style:0,tab:'coaster',preview:null,train:null,trainS:0,cam:{yaw:-.9,pitch:.62,dist:150,tx:-30,ty:8,tz:-70},hist:[]};
-function openBuilder(){if(renderer.xr.isPresenting){toast('CB ON A COMPUTER OR PHONE · RIDE IT IN VR',3);return;}if(!W||W.id!=='park')return;
+function openBuilder(){if(lockedRide('builder'))return showPro();if(renderer.xr.isPresenting){toast('CB ON A COMPUTER OR PHONE · RIDE IT IN VR',3);return;}if(!W||W.id!=='park')return;
  const pc=W.coaster||parkCoaster();CB.seq=pc.seq.slice();CB.name=pc.name;CB.style=pc.style||0;CB.hist=[];mode='build';
  $('#builder').classList.remove('hidden');renderBuilderUI();rebuildPreview(true);setBuilderTab(typeof arguments[0]==='string'?arguments[0]:'coaster');renderControls();}
 function setBuilderTab(tab){CB.tab=tab;const park=tab==='park';$('#bCoaster').classList.toggle('hidden',park);$('#bPark').classList.toggle('hidden',!park);document.querySelectorAll('#builder .btabs button').forEach(b=>b.classList.toggle('on',b.dataset.b==='tab:'+tab));
@@ -2624,7 +2713,7 @@ const Party={on:false,isHost:false,code:'',slot:0,name:'',id:'',peer:null,conns:
  opts(){return {debug:0,secure:true}},
  async lib(){if(window.Peer)return true;return new Promise(res=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s);});},
  newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[crypto.getRandomValues(new Uint32Array(1))[0]%A.length];return c;},
- link(){return location.origin+location.pathname+'?party='+this.code;},
+ link(){return location.origin+location.pathname+(questStore?'?launch=quest&party=':'?party=')+this.code;},
  async startPeer(name,code){
   if(this.busy||this.peer)return;
   this.busy=true;this.name=riderName(name);partySafety.notice='';
@@ -2774,7 +2863,7 @@ const Party={on:false,isHost:false,code:'',slot:0,name:'',id:'',peer:null,conns:
 
  hostPeerId(){for(const m of this.members.values())if(m.host)return m.id;return 'woc-'+this.code;},
  roster(){const members=[...this.members.values()].map(m=>({id:m.id,name:m.name,key:m.key,slot:m.slot,host:!!m.host,voice:m.id===this.id?this.voice:!!m.voice}));for(const o of this.conns.values())if(o.open)o.send({t:'roster',members});},
- follow(w){if(!w)return;if((W?.id||'hub')===w)return;if(w==='hub')transition(enterHub);else transition(()=>enterWorld(w));},
+ follow(w){if(!w)return;if(lockedRide(w)){this.stop('Leader entered a Pro ride. You left the party.');return;}if((W?.id||'hub')===w)return;if(w==='hub')transition(enterHub);else transition(()=>enterWorld(w));},
  send(o){for(const c of this.conns.values())if(c.open)c.send(o);},
  announceWorld(id){if(this.on&&this.isHost)this.send(id==='park'?{t:'go',w:id,c:coastCode(W?.coaster?.seq||[]),cn:W?.coaster?.name}:{t:'go',w:id});},
  announceBoard(){if(this.on&&this.isHost)this.send({t:'board',w:W?.id});},
@@ -2976,6 +3065,7 @@ function renderControls(){
  else if(mode==='station')h=(W?.nearFlat?B('flat','🎡 Ride '+W.nearFlat.name,'gold'):'')+(W?.id==='park'?B('build','🛠 Coaster Builder',W.nearFlat?'':'gold')+B('parkbuild','🎡 Park Builder'):'')+B('board','▶ Board the Train',W?.nearFlat||W?.id==='park'?'':'gold')+B('arcade',arcade?'◎ Arcade Mode':'◌ Scenic Mode',arcade?'on':'')+B('seat','Seat: '+SEATS[seat].n)+(nightUnlocked(W.id)?B('night',settings.night?'☾ Night Ride On':'☾ Night Ride',settings.night?'on':''):'')+B('hub','⌂ Grand Central')+B('party',Party.on?'👥 '+Party.members.size:'👥 Friends',Party.on?'on':'')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');
  else if(mode==='ride'){h=ride.state==='docked'?((Party.on&&!Party.isHost)?B('wait','⏳ Waiting for leader'):B('go','▶ Dispatch','gold'))+B('exit','⇠ Exit Train'):B('pause',ride.state==='paused'?'▶ Resume':'Ⅱ Pause');
   h+=B('seat','Seat: '+SEATS[seat].n);if(arcade)h+=B('fire','◎ Fire','fire')+B('duck','⇩ Hold to Duck');h+=B('hub','⌂ Exit')+B('info','ⓘ')+B('comfort','⚙')+B('sound',settings.sound?'♫':'♫̸');}
+ if(questStore&&mode==='hub')h+=B('pro',proOwned?'Pro active':'Explore Pro');
  if(Party.on&&!['hub','station'].includes(mode))h+=B('party','Rider safety');
  $('#controls').innerHTML=h;
  let help={hub:'<b>WASD / arrows</b> walk · <b>drag</b> to look<br/>Walk into a glowing portal, or <b>click</b> one<br/><b>Quest:</b> left stick walk · right stick turn',
@@ -2995,7 +3085,7 @@ function updateStats(force){
 }
 function act(a){
  Sound.init();
- if(a==='dir')openDirectory();
+ if(a==='pro')showPro();else if(a==='dir')openDirectory();
  else if(a==='party')openParty();
  else if(a==='comfort')openComfort();
  else if(a==='info')openInfo('howto');
@@ -3024,8 +3114,8 @@ addEventListener('pointerup',()=>{duckHeld=false;});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.add('hidden'));
 $('#results').addEventListener('click',e=>{const b=e.target.closest('[data-res]');if(!b)return;$('#results').classList.add('hidden');const r=b.dataset.res;if(r==='go')dispatch();else if(r==='exit')transition(()=>toStation());else transition(enterHub);});
 
-function openDirectory(){const cards=$('#cards');cards.innerHTML=WORLDS.map(w=>`<div class="card ${w.ready?'ready':'locked'}" tabindex="0" data-w="${w.id}"><div class="thumb" style="background-image:url('assets/thumbs/${w.id}.webp')"></div><div class="num">${String(w.n).padStart(2,'0')}</div><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.ready?`▶ Ride now · Relics ${relicCount(w.id)}/3${save.best[w.id]?' · Best '+save.best[w.id].toLocaleString():''}`:'🔒 Coming soon'}</div></div>`).join('');
- cards.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const w=byId(c.dataset.w);if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}$('#directory').classList.add('hidden');transition(()=>enterWorld(w.id));};
+function openDirectory(){const cards=$('#cards');cards.innerHTML=WORLDS.map(w=>`<div class="card ${w.ready?'ready':'locked'}" tabindex="0" data-w="${w.id}"><div class="thumb" style="background-image:url('assets/thumbs/${w.id}.webp')"></div><div class="num">${String(w.n).padStart(2,'0')}</div><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${lockedRide(w.id)?'Pro · View details':w.ready?`▶ Ride now · Relics ${relicCount(w.id)}/3${save.best[w.id]?' · Best '+save.best[w.id].toLocaleString():''}`:'🔒 Coming soon'}</div></div>`).join('');
+ cards.onclick=e=>{const c=e.target.closest('.card');if(!c)return;const w=byId(c.dataset.w);if(lockedRide(w.id))return showPro();if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}$('#directory').classList.add('hidden');transition(()=>enterWorld(w.id));};
  $('#directory').classList.remove('hidden');}
 
 /* ---------- Health & Safety / How to Play / Contact & Support ---------- */
@@ -3211,6 +3301,7 @@ function applyLights(l){hemi.color.set(l.sky);hemi.groundColor.set(l.ground);hem
 
 function enterHub(){clearWorld();W=buildHub(worldRoot);W.crowd=buildHubCrowd(W);spawnImports('hub',worldRoot);applyGrade('hub');setEnv(W.sky);applyBackdrop(W.sky,'hub');setupShadows(worldRoot);bloom.strength=W.bloom??.6;mode='hub';setRigWalk(W.spawn,W.spawnYaw);Sound.ambient('hub');Party.announceWorld('hub');bigMsg('GRAND CENTRAL',`TEN PORTALS · ${totalRelics()}/${RELIC_MAX()} RELICS FOUND`);renderControls();}
 function enterWorld(id){
+ if(lockedRide(id))return showPro();
  clearWorld();const def=byId(id);W=def.build(worldRoot);W.id=id;W.def=def;applyLights(W.light);
  const ts=Object.assign({},W.trainStyle);if(goldenTrain()){ts.body=paint(0xe9b54a,{metalness:1,roughness:.16});}
  W.cars=makeTrain(ts);W.cars.forEach(c=>worldRoot.add(c));W.st=W.track.station();
@@ -3383,7 +3474,7 @@ function updateWalk(dt){
  W.clampWalk(rig.position);rig.position.y=W.floorAt(rig.position.x,rig.position.z)+1.6;
  if(W.flats&&mode==='station'){const nf=nearestFlat();if(nf!==W.nearFlat){W.nearFlat=nf;renderControls();if(nf)toast('🎡 '+nf.name.toUpperCase()+' · PRESS RIDE',1.6);}}
  const lvl={off:0,low:.55,high:1}[settings.vignette];vigAmt=lerp(vigAmt,renderer.xr.isPresenting&&l>.05?lvl*.6:0,.12);
- if(mode==='hub'){camera.getWorldPosition(camPos);for(const p of W.portals){const d=Math.hypot(camPos.x-p.pos.x,camPos.z-p.pos.z);if(d<2.3){if(p.w.ready&&Party.on&&!Party.isHost){if(!p.warned){p.warned=true;toast('THE PARTY LEADER PICKS THE WORLD');}}else if(p.w.ready){transition(()=>enterWorld(p.w.id));Sound.whoosh();}else if(!p.warned){p.warned=true;toast(p.w.name.toUpperCase()+' · COMING SOON');Sound.tone(220,.2,'sine',.08);}}else if(d>5)p.warned=false;}}
+ if(mode==='hub'){camera.getWorldPosition(camPos);for(const p of W.portals){const d=Math.hypot(camPos.x-p.pos.x,camPos.z-p.pos.z);if(d<2.3){if(lockedRide(p.w.id)){if(!p.warned){p.warned=true;toast('PRO · SELECT PORTAL FOR DETAILS')}}else if(p.w.ready&&Party.on&&!Party.isHost){if(!p.warned){p.warned=true;toast('THE PARTY LEADER PICKS THE WORLD');}}else if(p.w.ready){transition(()=>enterWorld(p.w.id));Sound.whoosh();}else if(!p.warned){p.warned=true;toast(p.w.name.toUpperCase()+' · COMING SOON');Sound.tone(220,.2,'sine',.08);}}else if(d>5)p.warned=false;}}
 }
 function snapTurn(a){camera.getWorldPosition(_p);rig.position.sub(_p).applyAxisAngle(THREE.Object3D.DEFAULT_UP,a).add(_p);rig.rotateY(a);}
 
@@ -3393,6 +3484,12 @@ function pollXR(){const s=renderer.xr.getSession();xrMove.x=xrMove.y=0;if(!s)ret
  for(const src of s.inputSources){const gp=src.gamepad;if(!gp)continue;const h=src.handedness,ax=gp.axes,sx=ax.length>=4?ax[2]:(ax[0]||0),sy=ax.length>=4?ax[3]:(ax[1]||0);
   const pressed=i=>!!gp.buttons[i]?.pressed,edge=i=>{const p=pressed(i),was=prevBtn[h][i];prevBtn[h][i]=p;return p&&!was;};
   const trig=edge(0),grip=edge(1);const stickClick=edge(3),bA=edge(4),bB=edge(5);
+  if(proPrompt&&(vrToastT<=0||partySafety.xr))proPrompt=false;
+  if(proPrompt&&h==='right'){
+   if(bB){proPrompt=false;vrToastT=0}
+   else if(bA){proPrompt=false;s.end().then(()=>setTimeout(showPro,250)).catch(()=>toast('EXIT VR TO VIEW PRO'))}
+   continue;
+  }
   if((Party.on||partySafety.xr)&&safetyXR(h,grip,bA,bB))continue;
   if(h==='left'){if(Math.abs(sx)>.15||Math.abs(sy)>.15){xrMove.x=sx;xrMove.y=sy;}
    if(bA){if(mode==='ride'){if(ride.state==='docked')act('exit');else act('seat');}else if(mode==='station')act('seat');}
@@ -3404,7 +3501,7 @@ function pollXR(){const s=renderer.xr.getSession();xrMove.x=xrMove.y=0;if(!s)ret
    if(stickClick){settings.horizon=!settings.horizon;persist();toast('HORIZON LOCK '+(settings.horizon?'ON':'OFF'));}}
   if(trig){const c=ctrlFor(h);if(mode==='ride'&&arcade)fireFromController(c);else if(mode==='hub'){const o=new V3(),q=new THREE.Quaternion();c.getWorldPosition(o);c.getWorldQuaternion(q);raycaster.set(o,new V3(0,0,-1).applyQuaternion(q));const hit=raycaster.intersectObjects(W.discs,false)[0];if(hit)enterPortal(hit.object.userData.world);}}}
  controllers.forEach(c=>{c.userData.laser.visible=mode==='hub'||(mode==='ride'&&arcade);});}
-function enterPortal(id){const w=byId(id);if(!w)return;if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}Sound.whoosh();transition(()=>enterWorld(id));}
+function enterPortal(id){const w=byId(id);if(!w)return;if(lockedRide(id))return showPro();if(Party.on&&!Party.isHost){toast('THE PARTY LEADER PICKS THE WORLD');return;}if(!w.ready){toast(w.name.toUpperCase()+' · COMING SOON');return;}Sound.whoosh();transition(()=>enterWorld(id));}
 
 /* ---------- game controllers (Xbox / PlayStation / any "standard" gamepad) ----------
    Left stick walk (L3 sprint) · right stick look · A/✕ board, dispatch, resume, pick portal · B/○ back
@@ -3538,7 +3635,7 @@ function cardDo(a){Sound.tone(740,.06,'triangle',.06);
  else if(a==='go:next'){cardNextWorld();}
  else act(a);
  cardCloseMenu();}
-function cardNextWorld(){const ready=WORLDS.filter(w=>w.ready&&w.build);const i=ready.findIndex(w=>w.id===W?.id);const nx=ready[(i+1)%ready.length];transition(()=>enterWorld(nx.id));}
+function cardNextWorld(){const ready=WORLDS.filter(w=>w.ready&&w.build&&!lockedRide(w.id));const i=ready.findIndex(w=>w.id===W?.id);const nx=ready[(i+1)%ready.length];transition(()=>enterWorld(nx.id));}
 /* what the reticle is pointing at: a menu button, a portal (hub) or a ride entrance */
 function cardPick(){raycaster.setFromCamera({x:0,y:0},camera);
  if(CARD.menuOpen){const h=raycaster.intersectObjects(cardMenu.children,false)[0];return h?{kind:'menu',obj:h.object,dwell:1.1}:null;}
@@ -3606,10 +3703,10 @@ addEventListener('keydown',e=>{if(!CARD.on)return;if(['Enter','NumpadEnter','Med
 renderWorldStrip();
 function renderWorldStrip(){const el=$('#wsCards');if(!el)return;const hex=c=>'#'+c.toString(16).padStart(6,'0');
  const order=WORLDS.filter(w=>w.id!=='tour').concat(WORLDS.filter(w=>w.id==='tour'));
- el.innerHTML=order.map(w=>`<button type="button" class="ws ${w.ready?'':'locked'}" data-w="${w.id}" style="--a:${hex(w.c1)};--b:${hex(w.c2)};--img:url('assets/thumbs/${w.id}.webp')" title="${w.blurb.replace(/"/g,'&quot;')}"><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${w.id==='park'?'Rides · Coaster & Park Builder':w.ready?`Relics ${relicCount(w.id)}/3`:'Coming soon'}</div></button>`).join('');
- el.onclick=e=>{const c=e.target.closest('.ws');if(!c)return;const w=byId(c.dataset.w);if(!w?.ready){toast(w.name.toUpperCase()+' · COMING SOON',2);return;}quickStart(()=>transition(()=>enterWorld(w.id)));};}
+ el.innerHTML=order.map(w=>`<button type="button" class="ws ${w.ready?'':'locked'}" data-w="${w.id}" style="--a:${hex(w.c1)};--b:${hex(w.c2)};--img:url('assets/thumbs/${w.id}.webp')" title="${w.blurb.replace(/"/g,'&quot;')}"><div class="ic">${w.icon}</div><div class="nm">${w.name}</div><div class="rg">${w.region}</div><div class="st">${lockedRide(w.id)?'Pro · View details':w.id==='park'?(lockedRide('builder')?'Free rides · Pro builders':'Rides · Coaster & Park Builder'):w.ready?`Relics ${relicCount(w.id)}/3`:'Coming soon'}</div></button>`).join('');
+ el.onclick=e=>{const c=e.target.closest('.ws');if(!c)return;const w=byId(c.dataset.w);if(lockedRide(w.id))return showPro();if(!w?.ready){toast(w.name.toUpperCase()+' · COMING SOON',2);return;}quickStart(()=>transition(()=>enterWorld(w.id)));};}
 async function quickStart(then){await start();setTimeout(then,350);}
-function startBuilder(tab){quickStart(()=>{transition(()=>enterWorld('park'));const t0=performance.now();const wait=()=>{if(mode==='station'&&W?.id==='park'){setTimeout(()=>openBuilder(tab),400);return;}if(performance.now()-t0<20000)setTimeout(wait,200);};setTimeout(wait,400);});}
+function startBuilder(tab){if(lockedRide('builder'))return showPro();quickStart(()=>{transition(()=>enterWorld('park'));const t0=performance.now();const wait=()=>{if(mode==='station'&&W?.id==='park'){setTimeout(()=>openBuilder(tab),400);return;}if(performance.now()-t0<20000)setTimeout(wait,200);};setTimeout(wait,400);});}
 /* ---------- the menu's live 3D scene: a floating coaster loop with a train, drifting world islands and stars ---------- */
 const MENU={scene:null,cam:null,t:0,mx:0,my:0};
 function buildMenu(){const sc=new THREE.Scene();MENU.scene=sc;const cam=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,2000);MENU.cam=cam;
@@ -3727,7 +3824,7 @@ function openQuestNotice(session){
 renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;
  if(!$('#safety').classList.contains('hidden'))openQuestNotice(renderer.xr.getSession());
  hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();});
-renderer.xr.addEventListener('sessionend',()=>{partySafety.xr=null;if(partySafety.draft)setTimeout(openParty,100);closeNotice();if(MR.active)return;hudMesh.visible=false;});
+renderer.xr.addEventListener('sessionend',()=>{proPrompt=false;partySafety.xr=null;if(partySafety.draft)setTimeout(openParty,100);closeNotice();if(MR.active)return;hudMesh.visible=false;});
 
 /* ============================================================
    MIXED REALITY · passthrough on Meta Quest (immersive-ar)
@@ -3827,9 +3924,9 @@ function mrBuild(){if(MR.model){disposeTree(MR.model.g);MR.model.g.parent?.remov
    add(tm.g,new THREE.TorusGeometry(Math.max(tm.base.w,tm.base.d)*.61,.003,6,80).rotateX(Math.PI/2),MS(0xe9b54a,{metalness:.8,roughness:.25,emissive:0x5a3a00}),0,.008,0);}}
  MR.trainS=0;MR.root.add(MR.model.g);mrApplyXf();mrDrawPanel();}
 function mrApplyXf(){if(!MR.model)return;MR.model.g.position.copy(MR.pos);MR.model.g.rotation.y=MR.yaw;MR.model.g.scale.setScalar(MR.user);MR.model.g.visible=MR.placed||MR.preview;}
-function mrSetKind(k){MR.kind=k;MR.hint='';const big=k==='room'||k==='park';
+function mrSetKind(k){if(k==='build'&&lockedRide('builder')){MR.hint='Pro required · Open Explore Pro in 2D';mrDrawPanel();return}MR.kind=k;MR.hint='';const big=k==='room'||k==='park';
  if(MR.placed){if(big&&MR.pos.y>.25)MR.pos.y=0;if(!big&&MR.pos.y<.25){MR.placed=false;MR.hint='Point at a table and pull the trigger to place';}}MR.user=1;mrBuild();}
-function mrAct(id){Sound.init();Sound.tone(880,.08,'triangle',.08);
+function mrAct(id){if(lockedRide('builder')&&/^(add:|undo|clear|save|ride)/.test(id)){MR.hint='Pro required for building';mrDrawPanel();return}Sound.init();Sound.tone(880,.08,'triangle',.08);
  if(id.startsWith('kind:'))mrSetKind(id.slice(5));
  else if(id==='move'){MR.placed=false;MR.hint=MR_KINDS[MR.kind].hint;mrApplyXf();mrDrawPanel();}
  else if(id==='bigger'){MR.user=Math.min(4,MR.user*1.2);mrApplyXf();}
@@ -3881,7 +3978,7 @@ function mrUpdate(dt,t,frame){
  MR.mixers.forEach(mx=>mx.update(dt));
  sun.position.set(2,6,3);sun.target.position.set(0,0,0);}
 // desktop preview of the MR scene (for screenshots and testing without a headset): ?mrpreview or ?mrpreview=park
-function mrPreview(kind){mrSetup();MR.preview=true;MR.placed=true;if(kind&&MR_KINDS[kind])MR.kind=kind;MR.pos.set(0,kind==='room'||kind==='park'?0:.78,-1.2);MR.yaw=0;mrBuild();scene.background=new THREE.Color(0x6a6f78);camera.position.set(0,1.45,0);lookX=0;lookY=-.45;}
+function mrPreview(kind){if(lockedRide('builder')&&kind==='build')return showPro();mrSetup();MR.preview=true;MR.placed=true;if(kind&&MR_KINDS[kind])MR.kind=kind;MR.pos.set(0,kind==='room'||kind==='park'?0:.78,-1.2);MR.yaw=0;mrBuild();scene.background=new THREE.Color(0x6a6f78);camera.position.set(0,1.45,0);lookX=0;lookY=-.45;}
 
 /* ---------- main loop ---------- */
 const clock=new THREE.Clock();let hudTick=0;
@@ -3924,6 +4021,7 @@ renderer.setAnimationLoop((_xt,xrFrame)=>{
 });
 applyQuality();renderControls();initBuilderDOM();
 // test/debug hook (harmless in production)
+initPro();
 window.WOC={get MR(){return MR;},get CAM(){return camera;},get SCENE(){return scene;},setLook(x,y){lookX=x;lookY=y;},get W(){return W;},get MENU(){return MENU;},get IMP(){return IMPORTS;},trackCheck(){const t=W.track;const live=IMPORTS.live.filter(i=>i.e.kind==="npc");let worst=1e9;for(const i of live){const p=i.wrap.position;if(!t)break;for(let k=0;k<t.N;k+=2){const dy=t.P[k*3+1]-p.y;if(dy<3.2&&dy>-1.5){const d=Math.hypot(t.P[k*3]-p.x,t.P[k*3+2]-p.z);if(d<worst)worst=d;}}}return {blocked:IMPORTS.blocked||0,npcs:live.length,closest:+worst.toFixed(2),track:!!t};},board(){if(mode!=="station")toStation();board();},rideShot(f,state="paused"){ride.s=(W.st.s+f*W.track.L)%W.track.L;ride.dist=f*W.track.L;ride.state=state;lookX=0;lookY=0;},topCam(x,z,h,p=-Math.PI/2,yw=0){rig.position.set(x,h,z);rig.quaternion.setFromEuler(new THREE.Euler(p,yw,0,"YXZ"));lookX=0;lookY=0;mode="frozen";camera.rotation.set(0,0,0);},party:Party,heroDbg(){const s=(W?.crowd?.heroes?.slots||[]).find(s=>s.p);if(!s)return null;const tr=HERO.clips.walk.tracks.slice(0,4).map(t=>t.name);const bones=Object.keys(s.bones).slice(0,4);return {tr,bones,nb:s.mixer._bindings?.length,run:s.walk.isRunning(),w:s.walk.getEffectiveWeight(),iw:s.idle.getEffectiveWeight(),la:s.bones.mixamorigLeftArm?.quaternion.toArray().map(v=>+v.toFixed(3)),pos:s.o.position.toArray().map(v=>+v.toFixed(1)),p:[+s.p.x.toFixed(1),+s.p.z.toFixed(1)],sc:s.o.scale.x,vis:s.o.visible};},heroCam(d=2.6,i=0){const sl=(W?.crowd?.heroes?.slots||[]).filter(s=>s.p&&s.p.mode!=='sit');const s=sl[i];if(!s)return null;const p=s.p;p.pause=60;p.next=99;p.lookT=undefined;const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw);rig.position.set(p.x+fx*d,(W.floorAt?W.floorAt(p.x,p.z):0)+1.6,p.z+fz*d);rig.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,p.yaw+Math.PI);lookX=0;lookY=-.12;mode='frozen';return [p.role,p.mode];},card:{open:()=>cardOpenMenu(),enter:()=>cardEnter(),glasses:()=>glassesEnter(),exit:()=>cardExit(),look:(x,y)=>{lookX=x;lookY=y;},menu:()=>CARD.menuOpen?cardMenu.children.map(c=>c.userData.act):null,do:a=>cardDo(a),state:()=>({on:CARD.on,auto:CARD.auto,hot:CARD.hot?.kind||null,mode,w:W?.id,laps:ride.laps,rs:ride.state})},park:{flats:()=>W?.flats?.map(f=>f.name),ride:i=>{flatRide={f:W.flats[i],t:0};mode='flat';renderControls();},build:t=>openBuilder(t),pb:()=>({tool:PB.tool,n:PB.objs.length,items:PB.objs.map(o=>o.it)}),pbPlace:(k,x,z,r)=>spawnParkItem({k,x,z,r:r||0}).then(rec=>{if(rec)pbSave();return !!rec;}),pbValid:(k,x,z)=>pbValid(k,x,z),cbAct:a=>builderAct(a),cb:()=>({seq:CB.seq.slice(),style:CB.style,stats:CB.stats}),act:a=>builderAct(a),stats:()=>CB.stats&&Object.fromEntries(Object.entries(CB.stats).map(([k,v])=>[k,+(+v).toFixed(2)])),seq:()=>CB.seq.join(','),cam:(x,z,yaw,y)=>{mode='frozen';rig.position.set(x,y??1.6,z);rig.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,yaw);lookX=0;lookY=-.05;},coaster:()=>W?.coaster},impCam(i,d=3,h=1.5,ly=-.1){const it=IMPORTS.live[i];if(!it)return null;it.pause=1e9;it.w=0;const y=it.wrap.rotation.y,p=it.wrap.position;rig.position.set(p.x+Math.sin(y)*d,p.y+h,p.z+Math.cos(y)*d);rig.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,y);lookX=0;lookY=ly;mode='frozen';return [it.e.file,+p.x.toFixed(1),+p.z.toFixed(1),it.wrap.visible];},imports:()=>({live:IMPORTS.live.map(i=>[i.e.file,+i.wrap.position.x.toFixed(1),+i.wrap.position.z.toFixed(1),+i.wrap.scale.x.toFixed(3),!!i.mixer,!!i.walk]),credits:IMPORTS.credits.length,pad:Pad.kind}),npcCam(key,d=2.2,h=1.45,ly=-.12,side=0){const P=W?.crowd?.people||[];const p=typeof key==='number'?P.filter(q=>!q.hidden&&q.role!=='rider'&&q.role!=='remote')[key]:P.find(q=>q.arch===ARCH[key]);if(!p)return null;let f=p.role==='follow'?p.parent:p;f.pause=600;f.next=999;p.lookT=undefined;f.lookT=undefined;const y=p.yaw+side,fx=-Math.sin(y),fz=-Math.cos(y);rig.position.set(p.x+fx*d,(W.floorAt?W.floorAt(p.x,p.z):0)+h,p.z+fz*d);rig.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,y+Math.PI);lookX=0;lookY=ly;mode='frozen';return [p.role,p.mode,p.arch?.name||'',p.prop||''];},heroes:()=>({state:HERO.state,active:(W?.crowd?.heroes?.slots||[]).filter(s=>s.p).length}),go:id=>transition(()=>enterWorld(id)),hub:()=>transition(enterHub),board,dispatch,act,ride,settings,get W(){return W;},get mode(){return mode;},skip(f){ride.s=(W.st.s+f*W.track.L)%W.track.L;ride.dist=f*W.track.L;},tdbg(i){const t=targets[i];camera.getWorldPosition(_p);return t?{pop:t.pop,vis:t.g.visible,sc:t.g.scale.x,dist:t.g.position.distanceTo(_p),inScene:!!t.g.parent?.parent,rel:t.d-(ride.dist+(1.5-myCar())*CAR_GAP+.45),mode,state:ride.state}:null;},toTarget(i,ahead=25){const t=targets[i];if(!t)return null;const L=W.track.L,eye=(1.5-myCar())*CAR_GAP+.45,dd=t.d-ahead-eye;ride.dist=dd;ride.s=(W.st.s+dd)%L;ride.state='paused';return [t.kind,targets.length];},look(x,z,yaw,pitch){rig.position.x=x;rig.position.z=z;rig.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,yaw);lookX=0;lookY=pitch;},stats(){const t=W.track;return {L:Math.round(t.L),maxH:Math.round(t.maxHeight()),topKmh:Math.round(t.topSpeed()*3.6),tunnels:t.tag.filter(x=>x==='T').length};}};
 </script>
 </body>
