@@ -275,7 +275,7 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
   <div class="cta rise" style="--d:.5s"><button id="proMenu" class="cta2" hidden>Explore Pro</button><button id="start" class="gold">▶ ENTER GRAND CENTRAL</button><button id="buildStart" type="button" class="cta2">🛠 BUILD A COASTER</button><button id="parkStart" type="button" class="cta2">🎡 BUILD YOUR PARK</button></div>
   <div class="cta small rise" style="--d:.58s"><button id="cardStart" type="button">📱 CARDBOARD VR</button><button id="glassStart" type="button">🕶 SMART GLASSES</button><button id="mrStart" type="button" style="display:none">🪄 MIXED REALITY</button></div>
   <div id="cardNote" class="cardnote">Phone in a Google Cardboard or any 360° viewer: look around to aim, tap to select, hold to walk, look down for the menu.</div>
-  <div class="feats rise" style="--d:.66s"><span>🥽 Meta Quest &amp; PC VR</span><span>👥 Ride with Friends</span><span>🎮 Xbox &amp; PlayStation controllers</span><span>🏺 30 hidden relics</span><span>🎢 Live G-force &amp; airtime stats</span><span>🎡 6 flat rides + your own attractions</span></div>
+  <div class="feats rise" style="--d:.66s"><span>🥽 Meta Quest &amp; PC VR</span><span>👥 Ride with Friends</span><span id="padHint">🎮 Xbox &amp; PlayStation controllers</span><span>🏺 30 hidden relics</span><span>🎢 Live G-force &amp; airtime stats</span><span>🎡 6 flat rides + your own attractions</span></div>
  </div>
  <div id="worldStrip" class="rise" style="--d:.75s"><div class="wsHead">THE WORLDS <small>tap one to go straight there</small></div><div id="wsCards"></div></div>
  <div class="note rise" style="--d:.85s">Desktop, mobile, Meta Quest and smart glasses. For VR on Quest 3, press ENTER VR.</div>
@@ -3393,7 +3393,7 @@ function renderControls(){
  let help={hub:'<b>WASD / arrows</b> walk · <b>drag</b> to look<br/>Walk into a glowing portal, or <b>click</b> one<br/><b>Quest:</b> left stick walk · right stick turn',
   station:'<b>WASD</b> walk the station · <b>drag</b> look<br/><b>B</b> board · <b>M</b> scenic/arcade · <b>V</b> seat · <b>H</b> Grand Central<br/><b>Quest:</b> A board · Y arcade · B exit',
   ride:'<b>Drag</b> look · <b>P</b> pause · <b>V</b> seat · <b>H</b> exit<br/>Arcade: tap targets or hold Fire · <b>Space/click</b> fire · hold <b>C</b> to duck gates<br/><b>Quest:</b> trigger fire · A pause · X seat · B exit · duck for real'}[mode]||'';
- if(Pad.idx>=0){const L=Pad.label();help={hub:`<b>🎮 Left stick</b> walk (click to sprint) · <b>right stick</b> look<br/><b>${L.a}</b>/<b>${L.rt}</b> enter the portal you face · <b>${L.view}</b> directory · <b>${L.menu}</b> comfort`,station:`<b>🎮 ${L.a}</b> board · <b>${L.y}</b> scenic/arcade · <b>${L.x}</b> seat · <b>${L.lb}</b> night ride<br/><b>${L.b}</b> Grand Central · <b>${L.menu}</b> comfort`,ride:`<b>🎮 Right stick</b> look · <b>${L.a}</b> dispatch/resume · <b>${L.menu}</b> pause · <b>${L.x}</b> seat<br/>Arcade: <b>${L.rt}</b> fire · hold <b>${L.lt}</b> duck · <b>${L.b}</b> exit`}[mode]||help;}
+ if(Pad.idx>=0){const L=Pad.label();help={hub:`<b>🎮 Left stick</b> walk (click to sprint) · <b>right stick</b> look<br/><b>${L.a}</b>/<b>${L.rt}</b> enter the portal you face · <b>${L.view}</b> directory · <b>${L.menu}</b> comfort`,station:`<b>🎮 ${L.a}</b> board · <b>${L.y}</b> scenic/arcade · <b>${L.x}</b> seat · <b>${L.lb}</b> night ride<br/><b>${L.b}</b> Grand Central · <b>${L.menu}</b> comfort`,ride:`<b>🎮 Right stick</b> look · <b>${L.a}</b> dispatch/resume · <b>${L.menu}</b> pause · <b>${L.x}</b> seat<br/>Arcade: hold <b>${L.rt}</b> fire · hold <b>${L.lt}</b> duck · <b>${L.b}</b> exit`}[mode]||help;}
  $('#help').innerHTML=help;$('#help').classList.toggle('hidden',!help);
  $('#stick').classList.toggle('hidden',!(isTouch&&(mode==='hub'||mode==='station')));
  $('#cross').classList.toggle('hidden',!(mode==='ride'&&arcade));
@@ -3453,7 +3453,7 @@ const SUPPORT_EMAIL='worldofcoasters7@gmail.com',SAFETY_KEY='woc.safety.v1';
 const HOWTO={
  start:`<h3>Getting started</h3><ul><li>Press <b>▶ Enter Grand Central</b>. Grand Central is the hub, with a glowing portal for each world.</li><li>Walk into a portal, or click or point at it, to travel to that world's station.</li><li>At the station, press <b>Board the Train</b>, then <b>Dispatch</b>. Sit back and ride.</li><li><b>Scenic Mode</b> is a relaxed ride. <b>Arcade Mode</b> lets you hit targets, duck gates and collect relics for points.</li><li><b>⚙ Comfort</b> lets you change speed, add a comfort vignette, use snap turning and pick a calmer seat. Start gently if you're new to VR.</li><li>In <b>Funland Park</b>, walk up to a ride and press <b>Ride</b>. The bumper cars let you drive.</li></ul>`,
  quest:`<h3>Meta Quest</h3><ul><li>Press <b>ENTER VR</b> (top right) to go into VR. Play <b>seated</b> for coaster rides.</li><li><b>Left stick</b>: walk · <b>Right stick</b>: turn</li><li><kbd>A</kbd> board / dispatch / pause · <kbd>B</kbd> exit · <kbd>X</kbd> change seat · <kbd>Y</kbd> scenic / arcade</li><li><b>Trigger</b>: select a portal or button, fire in Arcade Mode · <b>Duck for real</b> to dodge gates</li><li><b>Bumper cars</b>: steer with the left stick.</li><li>Press the <b>Meta button</b> any time to pause or leave.</li></ul>`,
- pad:`<h3>Xbox / PlayStation controller</h3><ul><li><b>Left stick</b>: walk (click to sprint) · <b>Right stick</b>: look</li><li><b>A / ✕</b> board, dispatch or enter the portal you face · <b>B / ○</b> back to Grand Central / exit</li><li><b>X / □</b> change seat · <b>Y / △</b> scenic / arcade · <b>LB / L1</b> night ride</li><li><b>RT / R2</b> fire · hold <b>LT / L2</b> to duck (Arcade Mode)</li><li><b>Menu / Options</b>: pause or comfort settings · <b>View / Share</b>: world directory</li></ul>`,
+ pad:`<h3>Xbox / PlayStation controller</h3><ul><li>Pair via Bluetooth or USB and press a button. D-pad to browse, A / ✕ to select, B / ○ to go back.</li><li><b>Left stick</b>: walk (click to sprint) · <b>Right stick</b>: look</li><li><b>A / ✕</b> board, dispatch or enter the portal you face · <b>B / ○</b> back to Grand Central / exit</li><li><b>X / □</b> change seat · <b>Y / △</b> scenic / arcade · <b>LB / L1</b> night ride</li><li>Hold <b>RT / R2</b> for continuous fire · hold <b>LT / L2</b> to duck (Arcade Mode)</li><li><b>Menu / Options</b>: pause or comfort settings · <b>View / Share</b>: directory at Grand Central, builder at Funland station</li></ul>`,
  keys:`<h3>Keyboard &amp; mouse</h3><ul><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys: walk · <b>drag</b> the mouse to look</li><li><kbd>B</kbd> board · <kbd>M</kbd> scenic / arcade · <kbd>V</kbd> change seat · <kbd>H</kbd> Grand Central / exit</li><li><kbd>P</kbd> pause · <kbd>Space</kbd> or <b>click</b> fire · hold <kbd>C</kbd> to duck (Arcade Mode)</li><li><b>Bumper cars</b>: drive with WASD or the arrow keys.</li></ul>`,
  phone:`<h3>Phone &amp; Cardboard</h3><ul><li><b>Phone</b>: drag to look, use the on-screen stick to walk, tap buttons and portals.</li><li><b>Cardboard VR</b>: put the phone in a Cardboard or any 360° viewer and turn it sideways. Look at something to aim, tap the screen to select, hold to walk, look down for the menu.</li><li><b>Smart glasses</b>: choose Smart Glasses on the start screen for a side-by-side view.</li></ul>`,
  mr:`<h3>Mixed Reality (Meta Quest 3, 3S and Pro)</h3><ul><li>Press <b>🪄 Mixed Reality</b> on the start screen. You see your real room with the game mixed in.</li><li><b>Tabletop</b>: point at a table and pull the trigger to place your Funland coaster as a model, with its train running.</li><li><b>Build</b>: tap pieces on the floating panel to grow the coaster on your table. <b>★ Save to Funland</b> keeps it.</li><li><b>Room-scale</b>: point at the floor to place the track at room size and walk around inside it.</li><li><b>Mini Park</b>: Funland in miniature on your floor, with rides turning and guests strolling.</li><li><b>Right stick</b>: turn and resize · <b>Grip</b>: pick it up and move it · <b>Ride in VR</b> rides your coaster full size.</li><li>Clear the floor around you, and keep cables, pets and people in mind: you can see your room, but stay aware of it.</li></ul>`,
@@ -3967,7 +3967,7 @@ function updateRide(dt){
   const ds=ride.v*dt;ride.s=(ride.s+ds)%L;ride.dist+=ds;
   const tag=tr.tagAt(ride.s);if(tag==='B'&&ride.prevTag!=='B'){Sound.whoosh();toast(W.id==='ocean'?'HYDRO-JET LAUNCH!':'LAUNCH!',1.2);}ride.prevTag=tag;
   Sound.ride(ride.v,tag==='L',dt);}
-  if(arcade&&ride.state!=='docked'){const eyeD=ride.dist+(1.5-myCar())*CAR_GAP+.45;for(const g of gates){if(!g.done&&eyeD>=g.d&&eyeD<g.d+8){g.done=true;const ducked=renderer.xr.isPresenting?camera.position.y<-.2:(duckHeld||keys.KeyC||Pad.duck);if(ducked){ducks++;score+=300;toast('DUCKED! +300',1.2);Sound.tone(520,.15,'triangle',.12);Sound.tone(780,.2,'triangle',.12,null,.12);}else{combo=0;toast('BONK! DUCK NEXT TIME',1.2);Sound.burst(.25,'lowpass',400,.5);}updateStats();}}}
+  if(arcade&&ride.state!=='docked'){const eyeD=ride.dist+(1.5-myCar())*CAR_GAP+.45;for(const g of gates){if(!g.done&&eyeD>=g.d&&eyeD<g.d+8){g.done=true;const ducked=renderer.xr.isPresenting?(Pad.duck||camera.position.y<-.2):(duckHeld||keys.KeyC||Pad.duck);if(ducked){ducks++;score+=300;toast('DUCKED! +300',1.2);Sound.tone(520,.15,'triangle',.12);Sound.tone(780,.2,'triangle',.12,null,.12);}else{combo=0;toast('BONK! DUCK NEXT TIME',1.2);Sound.burst(.25,'lowpass',400,.5);}updateStats();}}}
  placeTrain(tr,W.cars,ride.s);
  const sEye=ride.s+(1.5-myCar())*CAR_GAP+.45;tr.pos(sEye,tmpP);tr.up(sEye,tmpU);
  rig.position.copy(tmpP).addScaledVector(tmpU,EYE-(!renderer.xr.isPresenting&&(duckHeld||keys.KeyC||Pad.duck)?.45:0));
@@ -4023,50 +4023,94 @@ function enterPortal(id){const w=byId(id);if(!w)return;if(lockedRide(id))return 
    Left stick walk (L3 sprint) · right stick look · A/✕ board, dispatch, resume, pick portal · B/○ back
    X/□ seat · Y/△ scenic/arcade · RT/R2 or RB/R1 fire · LT/L2 hold duck · LB/L1 night ride
    Menu/Options pause or comfort · View/Share portal directory · R3 horizon lock · D-pad + A in menus */
-const Pad={idx:-1,kind:'',prev:[],move:{x:0,y:0},duck:false,sprint:false,active:false,navT:0,
+const Pad={id:'',idx:-1,kind:'',prev:[],move:{x:0,y:0},duck:false,sprint:false,active:false,navT:0,
  label(){return this.kind==='ps'?{a:'✕',b:'○',x:'□',y:'△',rt:'R2',lt:'L2',lb:'L1',menu:'Options',view:'Share'}:{a:'A',b:'B',x:'X',y:'Y',rt:'RT',lt:'LT',lb:'LB',menu:'Menu',view:'View'};},
  kindOf(id){id=id.toLowerCase();return /xbox|045e|xinput|microsoft/.test(id)?'xbox':/054c|sony|dualsense|dualshock|playstation|wireless controller/.test(id)?'ps':'generic';},
- rumble(ms=60,str=.5){const g=navigator.getGamepads?.()[this.idx];try{g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:str,weakMagnitude:str*.7});}catch(e){}}};
-addEventListener('gamepadconnected',e=>{const g=e.gamepad;if(g.mapping!=='standard'&&g.buttons.length<12)return;Pad.idx=g.index;Pad.kind=Pad.kindOf(g.id);Pad.prev=[];
- toast((Pad.kind==='ps'?'PLAYSTATION':Pad.kind==='xbox'?'XBOX':'GAME')+' CONTROLLER CONNECTED');renderControls();});
-addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===Pad.idx){Pad.idx=-1;Pad.active=false;Pad.move.x=Pad.move.y=0;Pad.duck=false;toast('CONTROLLER DISCONNECTED');renderControls();}});
+ rumble(ms=60,str=.5){
+  try{this.current?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:str,weakMagnitude:str*.7})?.catch?.(()=>{});}catch{}
+ }};
+function usePad(g){
+ Pad.current=g;
+ if((g?.index??-1)===Pad.idx&&(g?.id||'')===Pad.id)return;
+ Pad.idx=g?.index??-1;Pad.id=g?.id||'';Pad.kind=g?Pad.kindOf(g.id):'';
+ Pad.prev=[];Pad.navT=0;Pad.active=false;Pad.snap=true;
+ Pad.move.x=Pad.move.y=0;Pad.duck=Pad.sprint=false;
+ document.body.classList.remove('pad');
+ const label=Pad.kind==='ps'?'PlayStation':Pad.kind==='xbox'?'Xbox':'Game';
+ $('#padHint').textContent=g?('🎮 '+label+' connected · D-pad to browse · '+Pad.label().a+' to select'):'🎮 Xbox & PlayStation controllers';
+ toast(g?label+' controller connected':'Controller disconnected');renderControls();
+}
+function readPad(){
+ let pads;
+ try{pads=navigator.getGamepads?.();}catch{return null;}
+ if(!pads)return null;
+ const valid=g=>g?.connected&&g.mapping!=='xr-standard'&&(g.mapping==='standard'||g.buttons.length>=12);
+ if(valid(pads[Pad.idx]))return pads[Pad.idx];
+ for(const g of pads)if(valid(g))return g;
+ return null;
+}
+addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===Pad.idx)usePad(null);});
 const dz=(v,d=.18)=>Math.abs(v)<d?0:Math.sign(v)*(Math.abs(v)-d)/(1-d);
-function openOverlay(){return [...document.querySelectorAll('.overlay')].find(o=>!o.classList.contains('hidden'))||null;}
-function padFocus(root,dir){const els=[...root.querySelectorAll('button,.card.ready,.card,[data-k],input')].filter(e=>e.offsetParent!==null);if(!els.length)return;
+function openOverlay(){
+ // Match stacking order, including support dialogs opened over a party or the title.
+ let top=null,z=-1;
+ for(const panel of document.querySelectorAll('.overlay:not(.hidden)')){
+  const order=Number(getComputedStyle(panel).zIndex)||0;
+  if(order>=z){top=panel;z=order;}
+ }
+ return top;
+}
+function padFocus(root,dir){const els=[...root.querySelectorAll('button,.card,[data-k],input,textarea,select,a[href]')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);if(!els.length)return;
  const cur=document.activeElement&&els.includes(document.activeElement)?document.activeElement:null;
- if(!cur||!dir){els[0].focus();return;}
+ if(!cur||!dir){(els.find(el=>['start','safetyOk','proClose'].includes(el.id))||els[0]).focus();return;}
  const r0=cur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;let best=null,bd=1e9;
  for(const e of els){if(e===cur)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;const along=dir==='u'?-y:dir==='d'?y:dir==='l'?-x:x,across=dir==='u'||dir==='d'?Math.abs(x):Math.abs(y);if(along<4)continue;const sc=along+across*2.2;if(sc<bd){bd=sc;best=e;}}
  (best||cur).focus();(best||cur).scrollIntoView?.({block:'nearest'});}
-function pollPad(dt){Pad.move.x=Pad.move.y=0;Pad.duck=false;Pad.sprint=false;if(Pad.idx<0)return;const g=navigator.getGamepads?.()[Pad.idx];if(!g||!g.connected)return;
+function pollPad(dt){Pad.move.x=Pad.move.y=0;Pad.duck=false;Pad.sprint=false;const g=readPad();usePad(g);if(!g||document.hidden)return;
  const B=i=>!!g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5),E=i=>{const p=B(i),w=Pad.prev[i];Pad.prev[i]=p;return p&&!w;};
  const ax=g.axes,lx=dz(ax[0]||0),ly=dz(ax[1]||0),rx=dz(ax[2]||0),ry=dz(ax[3]||0);
  const e=[];for(let i=0;i<17;i++)e[i]=E(i);if(e.some(Boolean)||lx||ly||rx||ry){if(!Pad.active){Pad.active=true;document.body.classList.add('pad');}}
- // title screen
- if(mode==='cover'){if(e[0]||e[9])$('#start')?.click();return;}
- // menus: D-pad / left stick moves focus, A selects, B closes
- const ov=openOverlay();
- if(ov){Pad.navT-=dt;let dir=e[12]?'u':e[13]?'d':e[14]?'l':e[15]?'r':null;if(!dir&&Pad.navT<=0&&(Math.abs(lx)>.6||Math.abs(ly)>.6)){dir=Math.abs(lx)>Math.abs(ly)?(lx>0?'r':'l'):(ly>0?'d':'u');Pad.navT=.22;}if(Math.abs(lx)<.3&&Math.abs(ly)<.3)Pad.navT=0;
-  if(dir)padFocus(ov,ov.contains(document.activeElement)?dir:null);
-  if(e[0]){const a=ov.contains(document.activeElement)?document.activeElement:null;if(a)a.click();else padFocus(ov,null);}
-  if(e[1]||e[9]){if(ov.id==='results')act('exit');ov.classList.add('hidden');document.activeElement?.blur?.();}
-  return;}
+ // Handle notices before title input. Never activate an obscured control.
+ const ov=openOverlay()||(mode==='cover'?$('#cover'):null);
+ if(ov){
+  if(!Pad.active)return;
+  const title=ov.id==='cover';
+  if(!ov.contains(document.activeElement))padFocus(ov,null);
+  Pad.navT-=dt;
+  let dir=e[12]?'u':e[13]?'d':e[14]?'l':e[15]?'r':null;
+  if(!dir&&Pad.navT<=0&&(Math.abs(lx)>.6||Math.abs(ly)>.6)){
+   dir=Math.abs(lx)>Math.abs(ly)?(lx>0?'r':'l'):(ly>0?'d':'u');Pad.navT=.22;
+  }
+  if(Math.abs(lx)<.3&&Math.abs(ly)<.3)Pad.navT=0;
+  if(dir)padFocus(ov,dir);
+  if(e[0]&&ov.contains(document.activeElement))document.activeElement.click();
+  else if(title&&e[9])$('#start').click();
+  else if(title&&e[1])padFocus(ov,null);
+  else if(!title&&ov.id!=='safety'&&(e[1]||e[9])){
+   if(ov.id==='results')act('exit');
+   ov.classList.add('hidden');document.activeElement?.blur?.();
+  }
+  return;
+ }
  if(mode==='build'){const bd=$('#builder');let dir=e[12]?'u':e[13]?'d':e[14]?'l':e[15]?'r':null;if(dir)padFocus(bd,bd.contains(document.activeElement)?dir:null);if(e[0]){const a=bd.contains(document.activeElement)?document.activeElement:null;if(a)a.click();else padFocus(bd,null);}
   if(e[1])builderAct('close');Pad.move.x=lx;Pad.move.y=ly;lookX-=rx*2.2*dt;lookY-=ry*1.6*dt;if(B(6))CB.cam.dist=Math.min(420,CB.cam.dist*(1+dt*1.2));if(B(7))CB.cam.dist=Math.max(18,CB.cam.dist*(1-dt*1.2));return;}
  // world controls
  Pad.move.x=lx;Pad.move.y=ly;Pad.sprint=B(10);Pad.duck=B(6);
  const xr=renderer.xr.isPresenting;
  if(!xr){const k=2.6*dt;lookX-=rx*k*1.25;lookY=clamp(lookY-ry*k,-1.2,1.2);if(mode==='ride')lookX=clamp(lookX,-2.6,2.6);}
- else if(mode==='hub'||mode==='station'){if(Math.abs(rx)>.7&&snapArmed){snapArmed=false;snapTurn(-Math.sign(rx)*settings.snap*Math.PI/180);}if(Math.abs(rx)<.3)snapArmed=true;}
+ else if(mode==='hub'||mode==='station'){if(Math.abs(rx)>.7&&Pad.snap){Pad.snap=false;snapTurn(-Math.sign(rx)*settings.snap*Math.PI/180);}if(Math.abs(rx)<.3)Pad.snap=true;}
+ if(CARD.on&&CARD.menuOpen){if(e[1]||e[9])cardCloseMenu();else if(e[0])cardSelect();return;}
  if(CARD.on&&(e[9]||(e[0]&&(CARD.hot||CARD.menuOpen||mode==='hub')))){if(e[9])CARD.menuOpen?cardCloseMenu():cardOpenMenu();else if(CARD.hot||CARD.menuOpen)cardSelect();else if(!padPortal())cardOpenMenu();return;}
  if(e[0]){if(mode==='hub'){if(!padPortal())act('dir');}else if(mode==='flat'){}else if(mode==='station'){if(nearestFlat())act('flat');else act('board');}else if(mode==='ride'){if(ride.state==='docked'){if(!(Party.on&&!Party.isHost)){act('go');Pad.rumble(180,.6);}}else if(ride.state==='paused')act('pause');}}
  if(e[1]){if(mode==='flat')act('flatexit');else if(mode==='ride'&&ride.state==='docked')act('exit');else if(mode!=='hub')act('hub');}
  if(e[2])act('seat');
  if(e[3])act('arcade');
  if(e[4])act('night');
- if(e[7]||e[5]){if(mode==='ride'&&arcade){act('fire');Pad.rumble(50,.35);}else if(mode==='hub'&&e[7])padPortal();}
+ if((B(7)||B(5))&&canShoot()&&performance.now()-lastShot>=((e[7]||e[5])?155:205)){
+  const before=hits;act('fire');Pad.rumble(hits>before?85:32,hits>before?.56:.17);
+ }else if(mode==='hub'&&e[7])padPortal();
  if(e[9]){if(mode==='ride'&&ride.state!=='docked')act('pause');else act('comfort');}
- if(e[8]){if(mode==='hub')act('dir');else if(mode==='station'&&W?.id==='park')act('build');else act('hub');}
+ if(e[8]){if(mode==='hub')act('dir');else if(mode==='station'&&W?.id==='park')act('build');else if(mode==='station'&&!xr&&!CARD.on)act('dir');}
  if(e[11]){settings.horizon=!settings.horizon;persist();toast('HORIZON LOCK '+(settings.horizon?'ON':'OFF'));}}
 function padPortal(){if(!W?.discs)return false;camera.getWorldPosition(camPos);camera.getWorldDirection(camDir);raycaster.set(camPos,camDir);const hit=raycaster.intersectObjects(W.discs,false)[0];if(hit&&hit.distance<60){enterPortal(hit.object.userData.world);return true;}return false;}
 
