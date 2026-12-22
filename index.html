@@ -254,6 +254,10 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
  <h3>Email us</h3>
  <p><a href="mailto:worldofcoasters7@gmail.com?subject=World%20of%20Coasters%20support" style="font-size:18px;font-weight:800">worldofcoasters7@gmail.com</a><br/>We aim to reply within 2 business days.</p>
  <div class="row" style="justify-content:flex-start"><button class="gold" id="supportChatOpen">Support chat</button><button id="reportBug">🐞 Report a problem</button><button id="copyMail">Copy email address</button></div>
+ <h3>Diagnostics</h3>
+ <p style="margin-bottom:6px">If the game ever closes or freezes, this note shows what happened. Take a screenshot or copy it and send it to us.</p>
+ <pre id="diagBox" style="white-space:pre-wrap;max-height:160px;overflow:auto;font-size:12px;background:rgba(0,0,0,.35);padding:8px;border-radius:8px">No problems recorded.</pre>
+ <div class="row" style="justify-content:flex-start"><button id="diagCopy">Copy diagnostics</button><button id="diagClear">Clear</button></div>
  <h3>PenGame Publishing, LLC</h3>
  <p>260 Peachtree Street NW, Suite 2229, Atlanta, GA 30303, USA<br/><a href="https://pengamepublishing.com" target="_blank" rel="noopener">pengamepublishing.com</a></p>
  <h3>Your privacy</h3>
@@ -404,7 +408,12 @@ function ridged(x,y,o=5){let s=0,a=.5,f=1;for(let i=0;i<o;i++){const n=1-Math.ab
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
 /* ---------- renderer / rig ---------- */
+const DIAG_KEY='woc.diag.v1';const diag=(msg)=>{try{const a=JSON.parse(localStorage.getItem(DIAG_KEY)||'[]');a.push(new Date().toISOString().slice(5,19)+' '+String(msg).slice(0,240));localStorage.setItem(DIAG_KEY,JSON.stringify(a.slice(-25)));}catch(e){}};
+addEventListener('error',e=>diag('error: '+(e.message||e.error)+' @'+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>diag('promise: '+(e.reason?.message||e.reason)));
+try{const st=localStorage.getItem('woc.step');if(st){diag('previous session ended during: '+st+' ('+navigator.userAgent.match(/Quest[^;)]*|OculusBrowser\/[\d.]+/g)?.join(' ')||'')+')');localStorage.removeItem('woc.step');}}catch(e){}
+const step=(v)=>{try{v?localStorage.setItem('woc.step',v):localStorage.removeItem('woc.step');}catch(e){}};
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();diag('webgl context lost in '+(typeof mode!=='undefined'?mode:'?'));try{toast('RECOVERING GRAPHICS…',3);}catch(_){}setTimeout(()=>location.reload(),1500);},false);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
 const MAX_ANI=Math.min(16,renderer.capabilities.getMaxAnisotropy()||1);
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
@@ -485,7 +494,7 @@ function planet(parent,r,pos,tex,o={}){const m=new THREE.Mesh(new THREE.SphereGe
    ULTRA GRAPHICS · quality tiers, soft shadows, bloom, sky reflections,
    procedural PBR textures, foliage + train kits
    ============================================================ */
-const QUALITY={ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,fb:1.2,fol:1.5},high:{pr:1.75,shadow:IS_QUEST?1024:2048,bloom:true,fb:1.1,fol:1},performance:{pr:1.25,shadow:0,bloom:false,fb:1,fol:.6}};
+const QUALITY={ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,fb:1.2,fol:1.5},high:{pr:IS_QUEST?1.25:1.75,shadow:IS_QUEST?1024:2048,bloom:!IS_QUEST,fb:1.1,fol:1},performance:{pr:1.25,shadow:0,bloom:false,fb:1,fol:.6}};
 let Q=QUALITY[settings.quality]||QUALITY.ultra;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:5,far:520});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;scene.add(sun.target);
@@ -494,7 +503,7 @@ const HALF_OK=renderer.capabilities.isWebGL2&&(renderer.extensions.has('EXT_colo
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:HALF_OK?THREE.HalfFloatType:THREE.UnsignedByteType,samples:IS_MOBILE?2:4}));
 let dynScale=1,fpsAcc=0,fpsN=0,fpsLow=0;const NOADAPT=new URLSearchParams(location.search).has('noadapt');
 composer.addPass(new RenderPass(scene,camera));const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.42,.3,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
-function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
+function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&Q===QUALITY.ultra)Q=QUALITY.high;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
  const sh=Q.shadow>0;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);});}
  sun.castShadow=sh;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
  try{if(!renderer.xr.isPresenting)renderer.xr.setFramebufferScaleFactor(Q.fb);}catch(e){}}
@@ -3459,7 +3468,10 @@ const HOWTO={
  mr:`<h3>Mixed Reality (Meta Quest 3, 3S and Pro)</h3><ul><li>Press <b>🪄 Mixed Reality</b> on the start screen. You see your real room with the game mixed in.</li><li><b>Tabletop</b>: point at a table and pull the trigger to place your Funland coaster as a model, with its train running.</li><li><b>Build</b>: tap pieces on the floating panel to grow the coaster on your table. <b>★ Save to Funland</b> keeps it.</li><li><b>Room-scale</b>: point at the floor to place the track at room size and walk around inside it.</li><li><b>Mini Park</b>: Funland in miniature on your floor, with rides turning and guests strolling.</li><li><b>Right stick</b>: turn and resize · <b>Grip</b>: pick it up and move it · <b>Ride in VR</b> rides your coaster full size.</li><li>Clear the floor around you, and keep cables, pets and people in mind: you can see your room, but stay aware of it.</li></ul>`,
  build:`<h3>Coaster Builder &amp; Park Builder</h3><ul><li>In Funland Park, open <b>🛠 Coaster Builder</b> to lay track piece by piece: straights, turns, hills, lifts, launches, loops and tunnels. Test-ride it any time.</li><li><b>🎡 Park Builder</b> lets you place rides, stalls and decorations. A green ring means OK to place; red means too close to a track or another item.</li><li>Drag to orbit, scroll or <kbd>Q</kbd>/<kbd>E</kbd> to zoom, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan. Your creations are saved on this device.</li></ul>`};
 function showHowto(k){$('#howtoBody').innerHTML=HOWTO[k]||HOWTO.start;document.querySelectorAll('#howtoTabs button').forEach(b=>b.classList.toggle('on',b.dataset.ht===k));}
-function openInfo(id){['safety','howto','support'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));if(id==='howto'){let k='start';try{if(renderer?.xr?.isPresenting)k='quest';else if(Pad.idx>=0)k='pad';else if(isTouch)k='phone';else k='keys';}catch(e){}showHowto(k);}
+function fillDiag(){let a=[];try{a=JSON.parse(localStorage.getItem(DIAG_KEY)||'[]');}catch(e){}const ui=navigator.userAgent.match(/Quest[^;)]*|OculusBrowser\/[\d.]+|Chrome\/[\d]+/g)?.join(' ')||'';$('#diagBox').textContent=(a.length?a.join('\n'):'No problems recorded.')+'\n— '+ui+' · quality '+settings.quality+' · build 2026-12-22';}
+$('#diagCopy')?.addEventListener('click',()=>{fillDiag();navigator.clipboard?.writeText($('#diagBox').textContent).then(()=>toast('DIAGNOSTICS COPIED',1.5),()=>{});});
+$('#diagClear')?.addEventListener('click',()=>{try{localStorage.removeItem(DIAG_KEY);}catch(e){}fillDiag();});
+function openInfo(id){if(id==='support')fillDiag();['safety','howto','support'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));if(id==='howto'){let k='start';try{if(renderer?.xr?.isPresenting)k='quest';else if(Pad.idx>=0)k='pad';else if(isTouch)k='phone';else k='keys';}catch(e){}showHowto(k);}
  const el=$('#'+id+' .sheet');if(el)el.scrollTop=0;const btn=$('#'+id+' .gold');if(btn)setTimeout(()=>btn.focus({preventScroll:true}),30);}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-info]');if(t){e.preventDefault();openInfo(t.dataset.info);}const h=e.target.closest('[data-ht]');if(h)showHowto(h.dataset.ht);});
 $('#safetyOk').onclick=()=>{try{localStorage.setItem(SAFETY_KEY,String(Date.now()));}catch(e){}$('#safety').classList.add('hidden');};
@@ -3486,7 +3498,7 @@ let fade=1,fadeTarget=1,fadeCb=null,busy=false;
 function transition(fn){if(busy)return;busy=true;fadeTarget=1;fadeCb=()=>{let ok=false;try{fn();ok=true;}catch(e){console.error('transition',e);}
  if(!ok){fadeTarget=0;busy=false;return;}
  // compile every material of the new scene with parallel shader compile, keeping the world hidden until ready
- let done=false;const finish=()=>{if(done)return;done=true;worldRoot.visible=!MR.active;fadeTarget=0;busy=false;};
+ let done=false;const finish=()=>{if(done)return;done=true;step(mode==='station'?'at station':null);worldRoot.visible=!MR.active;fadeTarget=0;busy=false;};
  try{worldRoot.visible=true;const pr=renderer.compileAsync(scene,camera);worldRoot.visible=false;pr.then(finish,finish);setTimeout(finish,9000);}catch(e){finish();}};}
 function disposeTree(o){o.traverse(n=>{n.geometry?.dispose();const ms=Array.isArray(n.material)?n.material:[n.material];ms.forEach(m=>{if(!m)return;for(const k in m){const v=m[k];if(v&&v.isTexture&&!v.userData.keep)v.dispose();}m.dispose?.();});});}
 /* ============================================================
@@ -3635,7 +3647,7 @@ function scenicLayers(root,id){
 function applyLights(l){hemi.color.set(l.sky);hemi.groundColor.set(l.ground);hemi.intensity=l.hi*.6;sun.color.set(l.sun);sun.intensity=l.si;sunDir.set(...l.sp).normalize();parkLighting(l,false);}
 
 function enterHub(){clearWorld();W=buildHub(worldRoot);W.crowd=buildHubCrowd(W);spawnImports('hub',worldRoot);applyGrade('hub');setEnv(W.sky);applyBackdrop(W.sky,'hub');setupShadows(worldRoot);bloom.strength=W.bloom??.6;mode='hub';setRigWalk(W.spawn,W.spawnYaw);Sound.ambient('hub');Party.announceWorld('hub');bigMsg('GRAND CENTRAL',`TEN PORTALS · ${totalRelics()}/${RELIC_MAX()} RELICS FOUND`);renderControls();}
-function enterWorld(id){
+function enterWorld(id){step('loading '+id);
  if(lockedRide(id))return showPro();
  clearWorld();const def=byId(id);W=def.build(worldRoot);W.id=id;W.def=def;applyLights(W.light);
  const ts=Object.assign({},W.trainStyle);if(goldenTrain()){ts.body=paint(0xe9b54a,{metalness:1,roughness:.16});}
@@ -4625,7 +4637,7 @@ function frameLoop(_xt,xrFrame){
  sun.target.position.copy(rig.position);sun.position.copy(rig.position).addScaledVector(sunDir,240);
  if(CARD.on&&!renderer.xr.isPresenting)cardRender();else if(renderer.xr.isPresenting||!Q.bloom)renderer.render(scene,camera);else{gradePass.uniforms.time.value=t%10;gradePass.uniforms.px.value.set(1/renderer.domElement.width,1/renderer.domElement.height);composer.render(dt);}
 }
-renderer.setAnimationLoop((a,b)=>{try{frameLoop(a,b);}catch(e){if(loopErrs++<5)console.error('frame error',e);}});
+renderer.setAnimationLoop((a,b)=>{try{frameLoop(a,b);}catch(e){if(loopErrs++<5){console.error('frame error',e);diag('frame: '+(e?.message||e)+' '+((e?.stack||'').split('\n')[1]||'').trim().slice(0,90));}}});
 applyQuality();renderControls();initBuilderDOM();
 // test/debug hook (harmless in production)
 initPro();
