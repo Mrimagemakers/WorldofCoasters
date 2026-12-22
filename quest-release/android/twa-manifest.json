@@ -14,28 +14,28 @@
   "backgroundColor": "#0B1020",
   "enableNotifications": false,
   "enableMicrophone": false,
-  "enableXRScene": false,
-  "startUrl": "/WorldofCoasters/index.html",
+  "enableXRScene": true,
+  "startUrl": "/WorldofCoasters/index.html?launch=quest",
   "iconUrl": "https://mrimagemakers.github.io/WorldofCoasters/quest-icons/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "../secrets/worldofcoasters-release.keystore",
+    "path": "./android.keystore",
     "alias": "worldofcoasters"
   },
-  "appVersionName": "0.19.0",
-  "appVersionCode": 1,
+  "appVersionName": "0.20.1",
+  "appVersionCode": 3,
   "shortcuts": [],
-  "generatorApp": "unknown",
+  "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://mrimagemakers.github.io/WorldofCoasters/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
     "enabled": false
   },
-  "enableSiteSettingsShortcut": true,
+  "enableSiteSettingsShortcut": false,
   "isChromeOSOnly": false,
   "isMetaQuest": true,
-  "horizonOSAppMode": "2D",
+  "horizonOSAppMode": "immersive",
   "fullScopeUrl": "https://mrimagemakers.github.io/WorldofCoasters/",
   "minSdkVersion": 29,
   "orientation": "landscape",
@@ -51,5 +51,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "0.19.0"
+  "appVersion": "0.20.1"
 }
