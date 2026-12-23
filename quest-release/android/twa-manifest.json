@@ -22,8 +22,8 @@
     "path": "../secrets/worldofcoasters-release.keystore",
     "alias": "worldofcoasters"
   },
-  "appVersionName": "0.19.0",
-  "appVersionCode": 1,
+  "appVersionName": "0.20.1",
+  "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "unknown",
   "webManifestUrl": "https://mrimagemakers.github.io/WorldofCoasters/manifest.webmanifest",
@@ -35,7 +35,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": true,
-  "horizonOSAppMode": "2D",
+  "horizonOSAppMode": "immersive",
   "fullScopeUrl": "https://mrimagemakers.github.io/WorldofCoasters/",
   "minSdkVersion": 29,
   "orientation": "landscape",
@@ -51,5 +51,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "0.19.0"
+  "appVersion": "0.20.1"
 }
