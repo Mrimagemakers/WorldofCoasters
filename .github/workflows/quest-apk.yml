@@ -64,7 +64,8 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.WOC_KEYSTORE_PASSWORD }}
         run: |
           mkdir -p build
-          cp quest-release/android/twa-manifest.json build/
+          # The repo copy points at a local key path; the build always uses ./android.keystore.
+          node -e "const f='quest-release/android/twa-manifest.json',t=require('./'+f);t.signingKey.path='./android.keystore';require('fs').writeFileSync('build/twa-manifest.json',JSON.stringify(t,null,2))"
           KEYSTORE_PASSWORD=$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d ' \r\n\t')
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
             # Ignore spaces and line breaks that copying (especially on a phone) can add.
