@@ -345,3 +345,12 @@ Local test: `python3 -m http.server 4173` in this folder, then open http://local
 - **Photographed PBR materials** from Poly Haven (CC0): paving, red brick path, castle brick, rock, sand, deck planks, marble and metal plate. Each has colour, normal and roughness/AO maps, at 512 on headsets and phones and 1024 on computers. Files are in `assets/pbr/`. They replace the procedural canvas textures, which also removes their generation time from world loading.
 - **Real light probes** (Poly Haven HDRIs via @pmndrs/assets, CC0) give metal, paint and water believable reflections in each outdoor world. Files are in `assets/hdri/`.
 - Atlantis: the low sun was moved up slightly so it no longer washes out riders.
+
+## v0.21.1 — Quest frame-rate pass (Dec 31, 2026)
+Meta asked for a steady frame rate above 60 fps. On Quest:
+- The session asks for **72 Hz**. Standard fixed foveation is on, and the framebuffer runs at native resolution (no supersampling).
+- **No shadow-map pass**, and lighter foliage density.
+- **Lighter 3D models:** every GLB has a simplified `*.q.glb` twin, made with gltf-transform weld + simplify (props at about 30%, characters at about 50%). Quest and phones load the twin and fall back to the original.
+- **Cheaper materials:** clear-coat (Physical) materials become Standard materials when a world loads.
+- **Fewer people:** smaller crowds and fewer heroes. People more than 55 m away are hidden, and distant ones animate at a reduced rate.
+- **VR frame-rate monitor:** if the average drops under 69 fps, it pulls the people-hiding distance in, in three steps (38 → 26 → 16 m), and trims foliage. Results are logged to Help → Contact & Support → Diagnostics as `vr fps …`.

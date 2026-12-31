@@ -499,9 +499,9 @@ function planet(parent,r,pos,tex,o={}){const m=new THREE.Mesh(new THREE.SphereGe
    procedural PBR textures, foliage + train kits
    ============================================================ */
 const QUALITY={
- performance:{pr:1.25,shadow:0,bloom:false,ao:false,fb:1,fol:.6},
- balanced:{pr:1.5,shadow:1024,bloom:!IS_QUEST,ao:false,fb:1.1,fol:.9},
- high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?1024:2048,bloom:!IS_QUEST,ao:false,fb:1.1,fol:IS_QUEST?.9:1.1},
+ performance:{pr:1.25,shadow:0,bloom:false,ao:false,fb:IS_QUEST?.9:1,fol:.45},
+ balanced:{pr:1.5,shadow:IS_QUEST?0:1024,bloom:!IS_QUEST,ao:false,fb:IS_QUEST?1:1.1,fol:IS_QUEST?.6:.9},
+ high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?0:2048,bloom:!IS_QUEST,ao:false,fb:IS_QUEST?1:1.1,fol:IS_QUEST?.7:1.1},
  ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,ao:!IS_MOBILE,fb:1.2,fol:1.5},
  cinematic:{pr:2,shadow:4096,bloom:true,ao:true,fb:1.25,fol:1.8,cine:true}};
 let Q=QUALITY[settings.quality]||QUALITY.ultra;
@@ -516,7 +516,7 @@ let aoPass=null;function setAO(on){if(on&&!aoPass){try{aoPass=new GTAOPass(scene
 function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&(Q===QUALITY.ultra||Q===QUALITY.cinematic))Q=QUALITY.high;if(Q.cine)dynScale=1;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);if(typeof setAO==='function')setAO(Q.ao&&Q.bloom&&!IS_QUEST);
  const sh=Q.shadow>0;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);});}
  sun.castShadow=sh;sun.shadow.radius=Q.shadow>=4096?3:2;sun.shadow.normalBias=.02;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
- try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(IS_QUEST?.35:1);}}catch(e){}}
+ try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(1);}}catch(e){}}
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
 // image-based lighting: real outdoor light probes (Poly Haven, CC0) give the metal, paint and water believable reflections
 const HDRI_FOR={wall:'forest',park:'park',ocean:'sunset',petra:'sunrise',rio:'sky',machu:'forest',maya:'forest',rome:'sky',taj:'dawn',tour:'sky'};const HDRI_ENV={},HDRI_LOAD={};
@@ -2878,7 +2878,7 @@ class Crowd{
    real walk + idle animation. Outfit hue and skin tone vary per person via a recolor shader.
    ============================================================ */
 const HERO={state:'idle',base:null,clips:{},height:1,promise:null};
-const HERO_N={cinematic:12,ultra:10,high:6,balanced:5,performance:3};
+const HERO_N=IS_QUEST?{cinematic:4,ultra:4,high:4,balanced:3,performance:2}:{cinematic:12,ultra:10,high:6,balanced:5,performance:3};
 function retargetClip(srcRoot,clip,tgtRoot){const Q=THREE.Quaternion,srcB={},tgtB={};
  srcRoot.traverse(o=>{if(o.name&&o.name.startsWith('mixamorig'))srcB[o.name]=o;});tgtRoot.traverse(o=>{if(o.isBone)tgtB[o.name]=o;});
  const depth=o=>{let d=0;while(o.parent){d++;o=o.parent;}return d;};const names=Object.keys(tgtB).filter(n=>srcB[n]).sort((x,y)=>depth(tgtB[x])-depth(tgtB[y]));
@@ -2947,7 +2947,7 @@ class HeroPool{
  dispose(){for(const s of this.slots){s.mixer.stopAllAction();s.mat.dispose();}}
 }
 
-const CROWD_SCALE={cinematic:1.15,ultra:1,high:.7,balanced:.6,performance:.4};
+const CROWD_SCALE=IS_QUEST?{cinematic:.45,ultra:.45,high:.45,balanced:.4,performance:.25}:{cinematic:1.15,ultra:1,high:.7,balanced:.6,performance:.4};
 function addRiders(cr,n,pal){const seats=[];for(let c=0;c<4;c++)for(const row of [-.45,.75])seats.push({car:c,row});for(let k=seats.length-1;k>0;k--){const j=Math.floor(cr.r()*(k+1));[seats[k],seats[j]]=[seats[j],seats[k]];}
  seats.slice(0,n).forEach(s=>cr.add({role:'rider',rider:true,pal,car:s.car,row:s.row,brave:.35+cr.r()*.65}));}
 function addOperatorConsole(root,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);root.add(g);rbox(.7,1.0,.5,.05,GUNMETAL,g,0,.5,0);const top=rbox(.78,.06,.6,.02,MS(0x14182e,{metalness:.5,roughness:.4}),g,0,1.03,0);top.rotation.z=.35;
@@ -3524,7 +3524,7 @@ function transition(fn){if(busy)return;busy=true;fadeTarget=1;fadeCb=()=>{let ok
  if(!ok){fadeTarget=0;busy=false;return;}
  // compile every material of the new scene with parallel shader compile, keeping the world hidden until ready
  let done=false;const finish=()=>{if(done)return;done=true;step(mode==='station'?'at station':null);worldRoot.visible=!MR.active;fadeTarget=0;busy=false;};
- try{worldRoot.visible=true;const pr=renderer.compileAsync(scene,camera);worldRoot.visible=false;pr.then(finish,finish);setTimeout(finish,9000);}catch(e){finish();}};}
+ try{if(IS_QUEST)physToStd(worldRoot);worldRoot.visible=true;const pr=renderer.compileAsync(scene,camera);worldRoot.visible=false;pr.then(finish,finish);setTimeout(finish,9000);}catch(e){finish();}};}
 function disposeTree(o){o.traverse(n=>{n.geometry?.dispose();const ms=Array.isArray(n.material)?n.material:[n.material];ms.forEach(m=>{if(!m)return;for(const k in m){const v=m[k];if(v&&v.isTexture&&!v.userData.keep)v.dispose();}m.dispose?.();});});}
 /* ============================================================
    IMPORTED MODELS · drop-in Sketchfab / any-source GLB characters and props
@@ -3542,7 +3542,10 @@ function loadImportManifest(){if(IMPORTS.list)return IMPORTS.list;
   IMPORTS.credits=[...new Map(m.filter(e=>e.credit).map(e=>[e.credit,e])).values()];renderCredits();return m;}).catch(()=>[]);return IMPORTS.list;}
 function capTextures(root,max){if(!max)return;const seen=new Set();root.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k in m){const t=m[k];if(!t||!t.isTexture||seen.has(t))continue;seen.add(t);const im=t.image;const w=im?.width||0,h=im?.height||0;if(Math.max(w,h)<=max||!(im instanceof ImageBitmap||im instanceof HTMLImageElement||im instanceof HTMLCanvasElement))continue;
   const sc=max/Math.max(w,h),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{im.close?.();}catch(e){}t.image=c;t.needsUpdate=true;}});}
-function importGLB(file){if(!IMPORTS.cache.has(file))IMPORTS.cache.set(file,new GLTFLoader().loadAsync(file.includes('/')?file:'assets/sketchfab/'+file).then(gl=>{if(gl&&(IS_QUEST||IS_MOBILE))capTextures(gl.scene,/people|meshy|npc|guest|hero/i.test(file)?512:1024);return gl;}).catch(e=>{console.warn('import failed',file,e);return null;}));return IMPORTS.cache.get(file);}
+const LITE_GLB=IS_QUEST||IS_MOBILE;
+function physToStd(root){const seen=new Map();root.traverse(o=>{if(!o.isMesh)return;const f=m=>{if(!m||!m.isMeshPhysicalMaterial)return m;if(seen.has(m))return seen.get(m);const n=new THREE.MeshStandardMaterial();seen.set(m,n);for(const k of ['name','color','map','normalMap','normalScale','roughness','roughnessMap','metalness','metalnessMap','aoMap','aoMapIntensity','emissive','emissiveMap','emissiveIntensity','alphaMap','transparent','opacity','side','alphaTest','vertexColors','skinning'])if(k in m&&m[k]!==undefined)try{n[k]=m[k];}catch(e){}n.envMap=m.envMap;n.envMapIntensity=m.envMapIntensity;return n;};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);});}
+function importGLB(file){if(!IMPORTS.cache.has(file)){const url=file.includes('/')?file:'assets/sketchfab/'+file;const ld=u=>new GLTFLoader().loadAsync(u);
+ IMPORTS.cache.set(file,(LITE_GLB&&/\.glb$/.test(url)?ld(url.replace(/\.glb$/,'.q.glb')).catch(()=>ld(url)):ld(url)).then(gl=>{if(gl&&LITE_GLB){capTextures(gl.scene,/people|meshy|npc|guest|hero/i.test(file)?512:1024);physToStd(gl.scene);}return gl;}).catch(e=>{console.warn('import failed',file,e);return null;}));}return IMPORTS.cache.get(file);}
 const inWorld=(e,id)=>e.world==='*'||e.world===id||(e.world==='stations'&&id!=='hub')||(Array.isArray(e.world)&&e.world.includes(id))||(!e.world&&id==='hub');
 /* keep characters off the coaster track: a hash of track points (every metre) checked against where a character
    stands, or every point of the loop a wanderer walks; anyone within 2.4 m of a ground-level rail is not spawned */
@@ -3614,14 +3617,15 @@ function iposeApply(P,wrap,o,t,w,speed=1){const B=P.B;for(const [b,p,q] of P.res
   const fa=as+.22+.18*w;iposeAlign(B,side+'ForeArm',side+'Hand',s*.05,-Math.cos(fa),Math.sin(fa));}
  o.position.y=(P.oy??(P.oy=o.position.y))+Math.abs(Math.sin(f))*.025*w-.012*w;}
 const _sq=new THREE.Quaternion(),_sv=new THREE.Vector3(),_sAx={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
-function updateImports(dt){const night=settings.night&&W&&nightUnlocked(W.id);for(const it of IMPORTS.live){if(it.e.night)it.wrap.visible=night;if(!it.wrap.visible)continue;
+function updateImports(dt){const night=settings.night&&W&&nightUnlocked(W.id);for(const it of IMPORTS.live){if(it.e.night)it.wrap.visible=night;if(!it.wrap.visible&&!it.lodHid)continue;
  if(it.spin){const S=it.spin;S.a+=dt*S.speed;_sq.setFromAxisAngle(_sAx[S.axis],S.a);S.wh.quaternion.copy(_sq).multiply(S.q0);S.wh.position.copy(S.p0).sub(S.C).applyQuaternion(_sq).add(S.C);
   for(const c of S.parts)c.n.position.copy(c.p0).add(_sv.copy(c.d).applyQuaternion(_sq).sub(c.d));}
   if(it.r){if(it.pause>0){it.pause-=dt;}else{it.next-=dt;if(it.next<0){it.pause=3+Math.random()*5;it.next=8+Math.random()*12;}}
    const moving=it.pause>0?0:1;it.w=lerp(it.w,moving,Math.min(1,dt*4));if(it.walk&&it.idle){it.walk.setEffectiveWeight(it.w);it.idle.setEffectiveWeight(1-it.w);}
    it.ang+=it.dir*it.speed*it.w*dt/it.r;const x=(it.e.cx||0)+Math.cos(it.ang)*it.r,z=(it.e.cz||0)+Math.sin(it.ang)*it.r;it.wrap.position.set(x,W?.floorAt?W.floorAt(x,z):0,z);
    it.wrap.rotation.y=Math.atan2(-Math.sin(it.ang)*it.dir,Math.cos(it.ang)*it.dir)+(it.e.yaw||0);}
-  it.t+=dt;it.mixer?.update(dt);if(it.P){const d=Math.hypot(it.wrap.position.x-rig.position.x,it.wrap.position.z-rig.position.z);it.acc=(it.acc||0)+dt;if(d<18||it.acc>(d<35?.066:.15)){it.acc=0;iposeApply(it.P,it.wrap,it.o,it.t,it.w,it.speed);}}}}
+  it.t+=dt;const dr=Math.hypot(it.wrap.position.x-rig.position.x,it.wrap.position.z-rig.position.z);if(IS_QUEST&&it.mixer){it.lodHid=dr>=LOD_D;it.wrap.visible=!it.lodHid;if(it.lodHid)continue;}
+  if(it.mixer){it.mdt=(it.mdt||0)+dt;if(dr<22||it.mdt>(dr<40?.05:.1)){it.mixer.update(it.mdt);it.mdt=0;}}if(it.P){const d=dr;it.acc=(it.acc||0)+dt;if(d<18||it.acc>(d<35?.066:.15)){it.acc=0;iposeApply(it.P,it.wrap,it.o,it.t,it.w,it.speed);}}}}
 function renderCredits(){const el=document.getElementById('credits');if(!el)return;el.innerHTML=IMPORTS.credits.length?'<b>3D model credits</b><br/>'+IMPORTS.credits.map(e=>e.url?`<a href="${e.url}" target="_blank" rel="noopener">${e.credit.replace(/</g,'&lt;')}</a>`:e.credit.replace(/</g,'&lt;')).join('<br/>'):'';el.classList.toggle('hidden',!IMPORTS.credits.length);}
 
 function clearWorld(){IMPORTS.live=[];flatRide=null;camera.clearViewOffset?.();$('#builder')?.classList.add('hidden');disposeTree(worldRoot);scene.remove(worldRoot);worldRoot=new THREE.Group();scene.add(worldRoot);scene.fog=null;scene.background=null;setEnv(null);W=null;arcadeRoot=null;targets=[];gates=[];relicObjs=[];Sound.under(false);Sound.quiet();}
@@ -4464,7 +4468,8 @@ function openQuestNotice(session){
 }
 renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;
  if(!$('#safety').classList.contains('hidden'))openQuestNotice(renderer.xr.getSession());
- hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();});
+ hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();
+ try{const ss=renderer.xr.getSession();const fr=ss?.supportedFrameRates;if(IS_QUEST&&ss?.updateTargetFrameRate&&fr&&[...fr].includes(72))ss.updateTargetFrameRate(72).catch(()=>{});}catch(e){}});
 renderer.xr.addEventListener('sessionend',()=>{proPrompt=false;partySafety.xr=null;if(partySafety.draft)setTimeout(openParty,100);closeNotice();if(MR.active)return;hudMesh.visible=false;});
 
 /* ============================================================
@@ -4623,9 +4628,13 @@ function mrPreview(kind){if(lockedRide('builder')&&kind==='build')return showPro
 
 /* ---------- main loop ---------- */
 const clock=new THREE.Clock();let hudTick=0;
+let LOD_D=55;const FPSW={t:0,n:0,min:99,lvl:0,logT:0};
+function fpsWatch(dt){if(!renderer.xr.isPresenting||!IS_QUEST||mode==='cover'||busy)return;FPSW.t+=dt;FPSW.n++;const f=1/Math.max(dt,1e-3);if(f<FPSW.min)FPSW.min=f;if(FPSW.t<3)return;const avg=FPSW.n/FPSW.t;
+ if(avg<69&&FPSW.lvl<3){FPSW.lvl++;LOD_D=[55,38,26,16][FPSW.lvl];if(FPSW.lvl>=2)Q.fol=Math.min(Q.fol,.4);try{renderer.xr.setFoveation(1);}catch(e){}}
+ FPSW.logT+=FPSW.t;if(avg<66||FPSW.logT>30){FPSW.logT=0;diag('vr fps '+Math.round(avg)+' (min '+Math.round(FPSW.min)+') in '+(W?.id||mode)+' lvl '+FPSW.lvl);}FPSW.t=0;FPSW.n=0;FPSW.min=99;}
 let loopErrs=0,lastFT=0,stallN=0;
 function frameLoop(_xt,xrFrame){{const n=performance.now();if(lastFT&&n-lastFT>900&&document.visibilityState==='visible'&&stallN++<20)diag('stall '+Math.round(n-lastFT)+'ms in '+mode+(renderer.xr.isPresenting?' (VR)':''));lastFT=n;}
- const rawDt=clock.getDelta(),dt=Math.min(rawDt,.05),t=clock.elapsedTime;
+ const rawDt=clock.getDelta(),dt=Math.min(rawDt,.05),t=clock.elapsedTime;fpsWatch(rawDt);
  if(MR.active){mrUpdate(dt,t,xrFrame);if(!renderer.xr.isPresenting)camera.rotation.set(lookY,lookX,0);renderer.render(scene,camera);return;}
  if(mode==='cover'&&!renderer.xr.isPresenting&&!CARD.on){pollPad(dt);menuRender(dt);return;}
  if(!renderer.xr.isPresenting&&!NOADAPT&&mode!=='cover'){fpsAcc+=rawDt;fpsN++;if(fpsAcc>2){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;const old=dynScale;const dmin=IS_QUEST?.9:.8;if(fps<38&&dynScale>dmin)dynScale=Math.max(dmin,dynScale-.1);else if(fps>57&&dynScale<1)dynScale=Math.min(1,dynScale+.05);if(old!==dynScale){applyQuality();if(dynScale<old&&!fpsLow){fpsLow=1;toast('GRAPHICS AUTO-TUNED FOR SMOOTH PLAY',2);}}}}
