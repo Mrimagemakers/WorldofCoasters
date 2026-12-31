@@ -208,7 +208,7 @@ body.cardboard::after{content:'';position:fixed;left:50%;top:0;bottom:0;width:2p
   <p>Unlock every remaining track, the Ultimate World Tour and both builders. Use the builders in 2D, then ride in VR.</p>
   <p id="proStatus" role="status" style="color:#91eaff"></p>
   <button class="gold" id="buyPro" hidden>Unlock Pro</button>
-  <button id="restorePro">Restore purchases</button>
+  <button id="restorePro">Restore purchases</button></div><div class="row" style="margin-top:8px;gap:6px"><input id="proCode" placeholder="Owner or promo code" autocomplete="off" style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff"/><button id="redeemPro">Redeem</button>
   <button id="proClose" class="close">Back to game</button>
  </section>
 </div>
@@ -325,7 +325,8 @@ const relicCount=id=>(save.relics[id]||[]).length;
 const questStore=new URLSearchParams(location.search).get('launch')==='quest'||IS_QUEST;
 const proSKU='woc_pro',questBilling='https://quest.meta.com/billing';
 const freeDestinations=new Set(['hub','wall','ocean','park']);
-let proHold=0,proOwned=false,proOffer=null,checkingPro=false,purchasing=false,proPrompt=false;
+let ownerPro=false;try{ownerPro=localStorage.getItem('woc.owner.v1')==='7bb5a79582e88635';}catch(e){}
+let proHold=0,proOwned=ownerPro,proOffer=null,checkingPro=false,purchasing=false,proPrompt=false;
 const lockedRide=id=>questStore&&!proOwned&&!freeDestinations.has(id);
 function updatePro(message){
  $('#proStatus').textContent=message;
@@ -335,7 +336,7 @@ function updatePro(message){
  $('#proMenu').textContent=proOwned?'Pro active':'Explore Pro';
 }
 function applyOwnership(value){
- if(proOwned===value)return;
+ if(ownerPro)value=true;if(proOwned===value)return;
  proOwned=value;renderWorldStrip();
  if(mode==='hub'&&W?.portals){
   for(const portal of W.portals){
@@ -367,6 +368,8 @@ async function refreshPro(){
  }catch{applyOwnership(false)}
  finally{checkingPro=false;updatePro(message)}
 }
+async function redeemPro(){const v=($('#proCode').value||'').trim().toUpperCase();if(!v)return;try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(h==='7bb5a79582e88635774b97da3d59514f7e7e68d404ce87ad22e489e178a3971d'){ownerPro=true;try{localStorage.setItem('woc.owner.v1','7bb5a79582e88635');}catch(e){}applyOwnership(true);updatePro('Owner access active on this device.');$('#proCode').value='';}else updatePro('That code is not valid.');}catch(e){updatePro('Codes need a secure connection.');}}
 async function buyPro(){
  if(!questStore||!proOffer||checkingPro||purchasing||proOwned)return;
  purchasing=true;updatePro('Review the price in Meta checkout.');
@@ -393,7 +396,7 @@ function showPro(){
 function initPro(){
  if(!questStore)return;
  $('#proMenu').hidden=false;$('#proMenu').onclick=showPro;
- $('#buyPro').onclick=buyPro;$('#restorePro').onclick=refreshPro;
+ $('#buyPro').onclick=buyPro;$('#restorePro').onclick=refreshPro;$('#redeemPro').onclick=redeemPro;$('#proCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')redeemPro();});
  $('#proClose').onclick=()=>$('#proPanel').classList.add('hidden');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPro()});
  refreshPro();
