@@ -298,7 +298,8 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 /* ============================================================
@@ -517,7 +518,12 @@ function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&
  sun.castShadow=sh;sun.shadow.radius=Q.shadow>=4096?3:2;sun.shadow.normalBias=.02;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
  try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(IS_QUEST?.35:1);}}catch(e){}}
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
-function setEnv(sky){envRT?.dispose();envRT=null;scene.environment=null;if(!sky)return;const es=new THREE.Scene(),m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),sky.mesh.material);es.add(m);envRT=pmrem.fromScene(es,.04,.1,200);scene.environment=envRT.texture;m.geometry.dispose();}
+// image-based lighting: real outdoor light probes (Poly Haven, CC0) give the metal, paint and water believable reflections
+const HDRI_FOR={wall:'forest',park:'park',ocean:'sunset',petra:'sunrise',rio:'sky',machu:'forest',maya:'forest',rome:'sky',taj:'dawn',tour:'sky'};const HDRI_ENV={},HDRI_LOAD={};
+function hdriEnv(name){if(HDRI_ENV[name])return Promise.resolve(HDRI_ENV[name]);return HDRI_LOAD[name]||(HDRI_LOAD[name]=new EXRLoader().loadAsync('assets/hdri/'+name+'.exr').then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;const rt=pmrem.fromEquirectangular(t);t.dispose();return HDRI_ENV[name]=rt;}).catch(e=>{console.warn('hdri',name,e);return null;}));}
+function setEnv(sky){if(envRT&&!Object.values(HDRI_ENV).includes(envRT))envRT.dispose();envRT=null;scene.environment=null;if(!sky)return;const es=new THREE.Scene(),m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),sky.mesh.material);es.add(m);envRT=pmrem.fromScene(es,.04,.1,200);scene.environment=envRT.texture;m.geometry.dispose();
+ const name=W&&W.sky===sky&&!settings.night&&settings.quality!=='performance'&&HDRI_FOR[W.id];if(name){const w=W;hdriEnv(name).then(rt=>{if(!rt||W!==w)return;applyProbe(worldRoot,rt.texture);});}}
+function applyProbe(root,tex){root.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m.isMeshStandardMaterial||m.envMap)continue;if(m.metalness>=.3||m.userData.water){m.envMap=tex;m.envMapIntensity=m.metalness>=.3?1:.6;m.needsUpdate=true;}}});}
 function setupShadows(root){root.traverse(o=>{if(!(o.isMesh||o.isInstancedMesh)||o.userData.isSky)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.isShaderMaterial||m.isMeshBasicMaterial)return;o.receiveShadow=true;o.castShadow=!o.userData.noCast&&!m.transparent;});}
 
 /* --- tileable procedural textures (albedo + normal) --- */
@@ -554,10 +560,17 @@ const TXGEN={
  marble:()=>texSet(TXS,(u,v)=>pFbm(u*4,v*4,4,5),(h,u,v,c)=>{const vein=Math.pow(Math.abs(Math.sin((u*2+v+h*1.1)*TAU*3)),40);const g=.95-vein*.1-(h-.5)*.04;c[0]=g;c[1]=g*1.005;c[2]=g*1.01;},1.2),
  water:()=>texSet(TXS,(u,v)=>pFbm(u*6,v*6,6,4),(h,u,v,c)=>{c[0]=c[1]=c[2]=1;},7),
 };
-const TX={},TXJOB={};const tx=k=>{if(TX[k])return TX[k];const j=TXJOB[k];if(j){let r;do{r=j.next();}while(!r.done);delete TXJOB[k];return TX[k]=r.value;}return TX[k]=TXGEN[k]();};
+// photographed PBR materials (Poly Haven, CC0): colour + normal + roughness/AO, 512 on headsets and phones, 1024 on computers
+const PBR_KINDS=new Set(['paver','midway','brick','rock','sand','wood','marble','panel']),PBR_S=(IS_QUEST||IS_MOBILE)?512:1024;
+const PBR_FILL={paver:'#a9a59e',midway:'#8f6e5e',brick:'#a99c8a',rock:'#b4b1aa',sand:'#d6cdb8',wood:'#7a5a3e',marble:'#e9e7e3',panel:'#b9bcc0'};
+function pbrTex(k){const mk=(fill,cs)=>{const c=document.createElement('canvas');c.width=c.height=PBR_S;const x=c.getContext('2d');x.fillStyle=fill;x.fillRect(0,0,PBR_S,PBR_S);const t=new THREE.CanvasTexture(c);t.colorSpace=cs;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=MAX_ANI;t.userData.keep=true;t.userData.clones=[];return t;};
+ const set={map:mk(PBR_FILL[k]||'#aaa',THREE.SRGBColorSpace),nrm:mk('#8080ff',THREE.NoColorSpace),orm:mk('#ffc800',THREE.NoColorSpace)};
+ for(const n of ['map','nrm','orm']){const im=new Image();im.decoding='async';im.onload=()=>{const t=set[n],c=t.image;c.getContext('2d').drawImage(im,0,0,PBR_S,PBR_S);t.needsUpdate=true;t.userData.clones=t.userData.clones.filter(x=>{x.needsUpdate=true;return true;});};im.onerror=()=>{if(n==='map'&&!set.fallback){set.fallback=1;const g=TXGEN[k]();for(const m of ['map','nrm','orm']){set[m].image.getContext('2d').drawImage(g[m].image,0,0,PBR_S,PBR_S);set[m].needsUpdate=true;set[m].userData.clones.forEach(x=>x.needsUpdate=true);}}};im.src=`assets/pbr/${PBR_S}/${k}/${n}.jpg`;}
+ return set;}
+const TX={},TXJOB={};const tx=k=>{if(TX[k])return TX[k];if(PBR_KINDS.has(k))return TX[k]=pbrTex(k);const j=TXJOB[k];if(j){let r;do{r=j.next();}while(!r.done);delete TXJOB[k];return TX[k]=r.value;}return TX[k]=TXGEN[k]();};
 function txJob(k){const keep=texSet;texSet=texSetG;try{return TXGEN[k]();}finally{texSet=keep;}}
-(function warmTextures(){const pri=['paver','midway','brick','rock','sand','wood','water'],keys=[...pri.filter(k=>TXGEN[k]),...Object.keys(TXGEN).filter(k=>!pri.includes(k))];let ki=0;const slice=()=>{const t0=performance.now();while(performance.now()-t0<10){while(ki<keys.length&&TX[keys[ki]])ki++;if(ki>=keys.length)return;const k=keys[ki];const j=TXJOB[k]||(TXJOB[k]=txJob(k));const r=j.next();if(r.done){TX[k]=r.value;delete TXJOB[k];}}setTimeout(slice,0);};setTimeout(slice,1200);})();
-function rep(t,x,y){const c=t.clone();c.repeat.set(x,y??x);c.userData={};c.needsUpdate=true;return c;}
+(function warmTextures(){const pri=['water'],keys=[...pri.filter(k=>TXGEN[k]),...Object.keys(TXGEN).filter(k=>!pri.includes(k)&&!PBR_KINDS.has(k))];let ki=0;const slice=()=>{const t0=performance.now();while(performance.now()-t0<10){while(ki<keys.length&&TX[keys[ki]])ki++;if(ki>=keys.length)return;const k=keys[ki];const j=TXJOB[k]||(TXJOB[k]=txJob(k));const r=j.next();if(r.done){TX[k]=r.value;delete TXJOB[k];}}setTimeout(slice,0);};setTimeout(slice,1200);})();
+function rep(t,x,y){const c=t.clone();c.repeat.set(x,y??x);c.userData={};c.needsUpdate=true;if(t.userData.clones)t.userData.clones.push(c);return c;}
 function texMat(kind,rx,ry,o={}){const t=tx(kind),orm=rep(t.orm,rx,ry);return new THREE.MeshStandardMaterial(Object.assign({color:0xffffff,aoMap:orm,roughnessMap:orm,map:rep(t.map,rx,ry),normalMap:rep(t.nrm,rx,ry),roughness:.85,metalness:0},o));}
 function terrainMaterial(size,kind='rock'){const t=tx(kind),r=size/9,orm=rep(t.orm,r);return antiTile(new THREE.MeshStandardMaterial({aoMap:orm,roughnessMap:orm,vertexColors:true,roughness:.96,metalness:0,map:rep(t.map,r),normalMap:rep(t.nrm,r),normalScale:new THREE.Vector2(.85,.85)}));}
 function waterMaterial(color,rep_=60,o={}){const n=rep(tx('water').nrm,rep_);return new THREE.MeshStandardMaterial(Object.assign({color,roughness:.05,metalness:.25,normalMap:n,normalScale:new THREE.Vector2(.55,.55),transparent:true,opacity:.86,side:THREE.DoubleSide},o));}

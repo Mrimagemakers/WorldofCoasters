@@ -338,3 +338,10 @@ Local test: `python3 -m http.server 4173` in this folder, then open http://local
 - Walking has simple boundaries; guests don't steer around you.
 - Bloom and the cinematic grade are desktop/phone only; in a VR headset the scene renders without those passes.
 - Party play was tested between two browser windows on a local test server, not between two real devices on the internet. Home networks with strict firewalls can occasionally block direct connections.
+
+## v0.21 — Graphics upgrade (Dec 30, 2026)
+- **Graphics presets:** Performance, Balanced, High, Ultra and Cinematic. The game picks one per device (Quest 2 → Performance, Quest 3/3S and phones → Balanced, computers → Ultra). Players can change it under Comfort & Graphics, and `?q=cinematic` forces a preset for trailers and screenshots. On Quest, Ultra and Cinematic behave like High.
+- **Ambient occlusion** (GTAO contact shadows) on Ultra and Cinematic, computers only. Softer sun shadows on the higher presets.
+- **Photographed PBR materials** from Poly Haven (CC0): paving, red brick path, castle brick, rock, sand, deck planks, marble and metal plate. Each has colour, normal and roughness/AO maps, at 512 on headsets and phones and 1024 on computers. Files are in `assets/pbr/`. They replace the procedural canvas textures, which also removes their generation time from world loading.
+- **Real light probes** (Poly Haven HDRIs via @pmndrs/assets, CC0) give metal, paint and water believable reflections in each outdoor world. Files are in `assets/hdri/`.
+- Atlantis: the low sun was moved up slightly so it no longer washes out riders.
