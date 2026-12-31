@@ -354,3 +354,16 @@ Meta asked for a steady frame rate above 60 fps. On Quest:
 - **Cheaper materials:** clear-coat (Physical) materials become Standard materials when a world loads.
 - **Fewer people:** smaller crowds and fewer heroes. People more than 55 m away are hidden, and distant ones animate at a reduced rate.
 - **VR frame-rate monitor:** if the average drops under 69 fps, it pulls the people-hiding distance in, in three steps (38 → 26 → 16 m), and trims foliage. Results are logged to Help → Contact & Support → Diagnostics as `vr fps …`.
+
+## v0.22 — New ways to play (Dec 31, 2026)
+**Ride games.** Pick one at the station with the 🎮 button (or **M**, or the gamepad's **Y**):
+- **Lean & Collect** (free): coins, stars and red bars in three lanes. Change lanes by swiping, with the ◀ ▶ buttons, **A/D** or the arrow keys, the gamepad stick, the VR thumbstick, or by tilting the phone. Coins and stars build a combo; red bars cost 100 points.
+- **Thrill Control** (Pro on Quest): hold **Space**, the BOOST button or the trigger to speed up, and let go to brake. Score by keeping the speed in the green band inside each thrill zone (marked by green arches). Going into the red costs points.
+- **Photo Snap** (Pro on Quest): golden camera rings along the track. Snap when the reticle closes. Perfect, Great and Good timing score 500, 300 and 150 points × combo, and the shots appear in a photo album on the results screen.
+- **Target Shooter** (the original arcade mode) and **Scenic Ride** are still here. Best scores are saved per world and per game.
+
+**Funland Tycoon.** Open it from the main menu (🏗 FUNLAND TYCOON) or the Funland station:
+- Levels: 1 Opening Day (free), 2 Coaster Craze, 3 Summer Crowds, 4 Tycoon Legend (Pro on Quest, and each needs the previous level finished).
+- Every park item has a price, and removing an item refunds half. Set the ticket price. Open the gates to run a roughly 40-second day.
+- Guests and the park rating come from ride appeal, the coaster's excitement, intensity and nausea (`coasterStats`), scenery, food, benches, lamps, greeters, price fairness and ticket-booth capacity. Each day ends with a report: tickets, food, wages, upkeep, profit, goal progress and tips.
+- The Tycoon park is saved apart from the sandbox park (`save.tycoon.cur.items`). The coaster is shared: any new design, from the 2D Coaster Builder or the Mixed Reality table builder on Quest, is charged for when you return to Tycoon (1,500 + 120 per piece, minus half the old coaster's cost).
