@@ -417,6 +417,7 @@ addEventListener('error',e=>diag('error: '+(e.message||e.error)+' @'+(e.filename
 try{const st=localStorage.getItem('woc.step');if(st){diag('previous session ended during: '+st+' ('+(navigator.userAgent.match(/Quest[^;)]*|OculusBrowser\/[\d.]+/g)?.join(' ')||'')+')');localStorage.removeItem('woc.step');}}catch(e){}
 const step=(v)=>{try{v?localStorage.setItem('woc.step',v):localStorage.removeItem('woc.step');}catch(e){}};
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.debug.checkShaderErrors=/[?&]debug/.test(location.search);
+if(navigator.xr&&navigator.xr.requestSession){const _rs=navigator.xr.requestSession.bind(navigator.xr);navigator.xr.requestSession=(mode,opts)=>_rs(mode,opts).then(ss=>{diag('vr start ok: '+mode+(new URLSearchParams(location.search).get('launch')?' (store launch)':''));return ss;},err=>{const m=(err&&(err.name+': '+err.message))||String(err);diag('vr start failed: '+mode+' · '+m);try{const b=document.getElementById('VRButton');if(b)b.title=m;}catch(e){}try{toast('VR COULD NOT START · '+m.slice(0,60),5);}catch(e){}throw err;});}
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();diag('webgl context lost in '+(typeof mode!=='undefined'?mode:'?'));try{toast('RECOVERING GRAPHICS…',3);}catch(_){}setTimeout(()=>location.reload(),1500);},false);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);
 const MAX_ANI=Math.min(16,renderer.capabilities.getMaxAnisotropy()||1);
