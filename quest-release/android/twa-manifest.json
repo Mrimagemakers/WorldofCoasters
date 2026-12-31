@@ -22,8 +22,8 @@
     "path": "../secrets/worldofcoasters-release.keystore",
     "alias": "worldofcoasters"
   },
-  "appVersionName": "0.20.3",
-  "appVersionCode": 5,
+  "appVersionName": "0.21.1",
+  "appVersionCode": 6,
   "shortcuts": [],
   "generatorApp": "unknown",
   "webManifestUrl": "https://mrimagemakers.github.io/WorldofCoasters/manifest.webmanifest",
@@ -51,5 +51,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "0.20.3"
+  "appVersion": "0.21.1"
 }
