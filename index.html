@@ -500,8 +500,8 @@ function planet(parent,r,pos,tex,o={}){const m=new THREE.Mesh(new THREE.SphereGe
    ============================================================ */
 const QUALITY={
  performance:{pr:1.25,shadow:0,bloom:false,ao:false,fb:1,fol:.6},
- balanced:{pr:1.5,shadow:1024,bloom:!IS_QUEST,ao:false,fb:1.1,fol:.9},
- high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?1024:2048,bloom:!IS_QUEST,ao:false,fb:1.1,fol:IS_QUEST?.9:1.1},
+ balanced:{pr:1.5,shadow:IS_QUEST?0:1024,bloom:!IS_QUEST,ao:false,fb:IS_QUEST?1:1.1,fol:.9},
+ high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?0:2048,bloom:!IS_QUEST,ao:false,fb:IS_QUEST?1:1.1,fol:IS_QUEST?.9:1.1},
  ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,ao:!IS_MOBILE,fb:1.2,fol:1.5},
  cinematic:{pr:2,shadow:4096,bloom:true,ao:true,fb:1.25,fol:1.8,cine:true}};
 let Q=QUALITY[settings.quality]||QUALITY.ultra;
@@ -516,13 +516,13 @@ let aoPass=null;function setAO(on){if(on&&!aoPass){try{aoPass=new GTAOPass(scene
 function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&(Q===QUALITY.ultra||Q===QUALITY.cinematic))Q=QUALITY.high;if(Q.cine)dynScale=1;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);if(typeof setAO==='function')setAO(Q.ao&&Q.bloom&&!IS_QUEST);
  const sh=Q.shadow>0;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);});}
  sun.castShadow=sh;sun.shadow.radius=Q.shadow>=4096?3:2;sun.shadow.normalBias=.02;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
- try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(IS_QUEST?.35:1);}}catch(e){}}
+ try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(1);}}catch(e){}}
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
 // image-based lighting: real outdoor light probes (Poly Haven, CC0) give the metal, paint and water believable reflections
 const HDRI_FOR={wall:'forest',park:'park',ocean:'sunset',petra:'sunrise',rio:'sky',machu:'forest',maya:'forest',rome:'sky',taj:'dawn',tour:'sky'};const HDRI_ENV={},HDRI_LOAD={};
 function hdriEnv(name){if(HDRI_ENV[name])return Promise.resolve(HDRI_ENV[name]);return HDRI_LOAD[name]||(HDRI_LOAD[name]=new EXRLoader().loadAsync('assets/hdri/'+name+'.exr').then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;const rt=pmrem.fromEquirectangular(t);t.dispose();return HDRI_ENV[name]=rt;}).catch(e=>{console.warn('hdri',name,e);return null;}));}
 function setEnv(sky){if(envRT&&!Object.values(HDRI_ENV).includes(envRT))envRT.dispose();envRT=null;scene.environment=null;if(!sky)return;const es=new THREE.Scene(),m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),sky.mesh.material);es.add(m);envRT=pmrem.fromScene(es,.04,.1,200);scene.environment=envRT.texture;m.geometry.dispose();
- const name=W&&W.sky===sky&&!settings.night&&settings.quality!=='performance'&&HDRI_FOR[W.id];if(name){const w=W;hdriEnv(name).then(rt=>{if(!rt||W!==w)return;applyProbe(worldRoot,rt.texture);});}}
+ const name=W&&W.sky===sky&&!settings.night&&settings.quality!=='performance'&&!IS_QUEST&&HDRI_FOR[W.id];if(name){const w=W;hdriEnv(name).then(rt=>{if(!rt||W!==w)return;applyProbe(worldRoot,rt.texture);});}}
 function applyProbe(root,tex){root.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m.isMeshStandardMaterial||m.envMap)continue;if(m.metalness>=.3||m.userData.water){m.envMap=tex;m.envMapIntensity=m.metalness>=.3?1:.6;m.needsUpdate=true;}}});}
 function setupShadows(root){root.traverse(o=>{if(!(o.isMesh||o.isInstancedMesh)||o.userData.isSky)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.isShaderMaterial||m.isMeshBasicMaterial)return;o.receiveShadow=true;o.castShadow=!o.userData.noCast&&!m.transparent;});}
 
@@ -4462,7 +4462,9 @@ function openQuestNotice(session){
   $('#safetyOk').click();closeNotice();hudMesh.visible=true;
  }},{once:true});
 }
-renderer.xr.addEventListener('sessionstart',()=>{if(MR.active)return;
+// Meta's store review needs a steady frame rate: ask the Quest for 72 Hz, which this game can hold, instead of 90.
+function lockQuestRate(ses){try{if(IS_QUEST&&ses&&ses.updateTargetFrameRate&&ses.supportedFrameRates&&Array.from(ses.supportedFrameRates).includes(72))ses.updateTargetFrameRate(72).catch(()=>{});}catch(e){}}
+renderer.xr.addEventListener('sessionstart',()=>{lockQuestRate(renderer.xr.getSession());if(MR.active)return;
  if(!$('#safety').classList.contains('hidden'))openQuestNotice(renderer.xr.getSession());
  hudMesh.visible=!questNotice;camera.rotation.set(0,0,0);start();Sound.init();});
 renderer.xr.addEventListener('sessionend',()=>{proPrompt=false;partySafety.xr=null;if(partySafety.draft)setTimeout(openParty,100);closeNotice();if(MR.active)return;hudMesh.visible=false;});
