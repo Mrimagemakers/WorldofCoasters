@@ -295,7 +295,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -314,7 +315,9 @@ const SAVE_KEY='woc.save.v2';
 const save=(()=>{let d={relics:{},best:{},settings:{}};try{const r=localStorage.getItem(SAVE_KEY);if(r)d=Object.assign(d,JSON.parse(r));}catch(e){}return d;})();
 const settings=Object.assign({intensity:'standard',horizon:false,vignette:'low',snap:30,night:false,sound:true,quality:'ultra',heroes:false,cardLens:true,glassesSbs:'half'},save.settings||{});
 const IS_QUEST=/OculusBrowser|Quest/i.test(navigator.userAgent),IS_MOBILE=!IS_QUEST&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-if(!(save.settings&&save.settings.quality))settings.quality=(IS_QUEST||IS_MOBILE)?'high':'ultra';
+const IS_QUEST2=IS_QUEST&&/Quest 2/i.test(navigator.userAgent);
+if(!(save.settings&&save.settings.quality))settings.quality=IS_QUEST2?'performance':IS_QUEST?'balanced':IS_MOBILE?'balanced':'ultra';
+{const qq=new URLSearchParams(location.search).get('q');if(qq&&['performance','balanced','high','ultra','cinematic'].includes(qq))settings.quality=qq;}
 function persist(){save.settings=settings;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 const relicCount=id=>(save.relics[id]||[]).length;
 // Quest Store edition. Never grant Pro from URL flags, client saves or a checkout callback.
@@ -494,7 +497,12 @@ function planet(parent,r,pos,tex,o={}){const m=new THREE.Mesh(new THREE.SphereGe
    ULTRA GRAPHICS · quality tiers, soft shadows, bloom, sky reflections,
    procedural PBR textures, foliage + train kits
    ============================================================ */
-const QUALITY={ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,fb:1.2,fol:1.5},high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?1024:2048,bloom:!IS_QUEST,fb:1.1,fol:1},performance:{pr:1.25,shadow:0,bloom:false,fb:1,fol:.6}};
+const QUALITY={
+ performance:{pr:1.25,shadow:0,bloom:false,ao:false,fb:1,fol:.6},
+ balanced:{pr:1.5,shadow:1024,bloom:!IS_QUEST,ao:false,fb:1.1,fol:.9},
+ high:{pr:IS_QUEST?1.5:1.75,shadow:IS_QUEST?1024:2048,bloom:!IS_QUEST,ao:false,fb:1.1,fol:IS_QUEST?.9:1.1},
+ ultra:{pr:2,shadow:IS_MOBILE?2048:4096,bloom:true,ao:!IS_MOBILE,fb:1.2,fol:1.5},
+ cinematic:{pr:2,shadow:4096,bloom:true,ao:true,fb:1.25,fol:1.8,cine:true}};
 let Q=QUALITY[settings.quality]||QUALITY.ultra;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:5,far:520});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;scene.add(sun.target);
@@ -503,9 +511,10 @@ const HALF_OK=renderer.capabilities.isWebGL2&&(renderer.extensions.has('EXT_colo
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:HALF_OK?THREE.HalfFloatType:THREE.UnsignedByteType,samples:IS_MOBILE?2:4}));
 let dynScale=1,fpsAcc=0,fpsN=0,fpsLow=0;const NOADAPT=new URLSearchParams(location.search).has('noadapt');
 composer.addPass(new RenderPass(scene,camera));const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.42,.3,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
-function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&Q===QUALITY.ultra)Q=QUALITY.high;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
+let aoPass=null;function setAO(on){if(on&&!aoPass){try{aoPass=new GTAOPass(scene,camera,innerWidth,innerHeight);aoPass.blendIntensity=.85;aoPass.updateGtaoMaterial({radius:.6,distanceExponent:1.6,thickness:1.2,scale:1,samples:12});aoPass.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});composer.insertPass(aoPass,1);}catch(e){console.warn('AO off',e);aoPass=null;}}if(aoPass)aoPass.enabled=!!on;}
+function applyQuality(){Q=QUALITY[settings.quality]||QUALITY.ultra;if(IS_QUEST&&(Q===QUALITY.ultra||Q===QUALITY.cinematic))Q=QUALITY.high;if(Q.cine)dynScale=1;renderer.setPixelRatio(Math.min(devicePixelRatio,IS_MOBILE?Math.min(Q.pr,1.75):Q.pr)*dynScale);renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);if(typeof setAO==='function')setAO(Q.ao&&Q.bloom&&!IS_QUEST);
  const sh=Q.shadow>0;if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);});}
- sun.castShadow=sh;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
+ sun.castShadow=sh;sun.shadow.radius=Q.shadow>=4096?3:2;sun.shadow.normalBias=.02;if(sh&&sun.shadow.mapSize.x!==Q.shadow){sun.shadow.mapSize.set(Q.shadow,Q.shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
  try{if(!renderer.xr.isPresenting){renderer.xr.setFramebufferScaleFactor(Q.fb);renderer.xr.setFoveation(IS_QUEST?.35:1);}}catch(e){}}
 const pmrem=new THREE.PMREMGenerator(renderer);let envRT=null;
 function setEnv(sky){envRT?.dispose();envRT=null;scene.environment=null;if(!sky)return;const es=new THREE.Scene(),m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),sky.mesh.material);es.add(m);envRT=pmrem.fromScene(es,.04,.1,200);scene.environment=envRT.texture;m.geometry.dispose();}
@@ -1313,7 +1322,7 @@ function buildOcean(root){
  const base=(x,z)=>{let h=-74+fbm(x/90,z/90,4)*16;h+=ridged(x/260+3,z/260,4)*60*smooth(clamp((Math.hypot(x-100,z+150)-200)/160,0,1));
   h+=96*Math.exp(-((x+260)**2+(z+320)**2)/(2*48*48));const dc=Math.hypot(x-CX,z-CZ);return lerp(-70,h,smooth(clamp((dc-34)/30,0,1)));};
  const groundAt=(x,z)=>Math.min(base(x,z),carve(x,z));
- const sky=makeSky({top:0x24508f,mid:0xf2a66b,bot:0x1b3f5e,sunDir:new V3(-.2,.08,-1),sunCol:0xffc070,sunAmt:1.3});root.add(sky.mesh);
+ const sky=makeSky({top:0x24508f,mid:0xf2a66b,bot:0x1b3f5e,sunDir:new V3(-.2,.13,-1),sunCol:0xffc070,sunAmt:1.05});root.add(sky.mesh);
  const fogAbove=new THREE.FogExp2(0xe8a87a,.0016),fogUnder=new THREE.FogExp2(0x095578,.0115);scene.fog=fogAbove;
  const terr=terrainMesh(1700,170,groundAt,(c,x,y,z,ny)=>{const n=vnoise(x/10,z/10)*.1;if(y>2)c.setRGB(.25+n,.45+n,.22);else if(y>-6)c.setRGB(.82+n,.74+n,.55);else{const d=clamp((-y-20)/60,0,1);c.setRGB(lerp(.7,.3,d)+n,lerp(.66,.5,d)+n,lerp(.5,.48,d)+n*.5);if(ny<.75)c.multiplyScalar(.75);}},'sand');
  root.add(terr);const caus={uTime:{value:0},uCaus:{value:1}};addCaustics(terr.material,caus);
@@ -2856,7 +2865,7 @@ class Crowd{
    real walk + idle animation. Outfit hue and skin tone vary per person via a recolor shader.
    ============================================================ */
 const HERO={state:'idle',base:null,clips:{},height:1,promise:null};
-const HERO_N={ultra:10,high:6,performance:3};
+const HERO_N={cinematic:12,ultra:10,high:6,balanced:5,performance:3};
 function retargetClip(srcRoot,clip,tgtRoot){const Q=THREE.Quaternion,srcB={},tgtB={};
  srcRoot.traverse(o=>{if(o.name&&o.name.startsWith('mixamorig'))srcB[o.name]=o;});tgtRoot.traverse(o=>{if(o.isBone)tgtB[o.name]=o;});
  const depth=o=>{let d=0;while(o.parent){d++;o=o.parent;}return d;};const names=Object.keys(tgtB).filter(n=>srcB[n]).sort((x,y)=>depth(tgtB[x])-depth(tgtB[y]));
@@ -2925,7 +2934,7 @@ class HeroPool{
  dispose(){for(const s of this.slots){s.mixer.stopAllAction();s.mat.dispose();}}
 }
 
-const CROWD_SCALE={ultra:1,high:.7,performance:.4};
+const CROWD_SCALE={cinematic:1.15,ultra:1,high:.7,balanced:.6,performance:.4};
 function addRiders(cr,n,pal){const seats=[];for(let c=0;c<4;c++)for(const row of [-.45,.75])seats.push({car:c,row});for(let k=seats.length-1;k>0;k--){const j=Math.floor(cr.r()*(k+1));[seats[k],seats[j]]=[seats[j],seats[k]];}
  seats.slice(0,n).forEach(s=>cr.add({role:'rider',rider:true,pal,car:s.car,row:s.row,brave:.35+cr.r()*.65}));}
 function addOperatorConsole(root,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);root.add(g);rbox(.7,1.0,.5,.05,GUNMETAL,g,0,.5,0);const top=rbox(.78,.06,.6,.02,MS(0x14182e,{metalness:.5,roughness:.4}),g,0,1.03,0);top.rotation.z=.35;
@@ -3488,7 +3497,7 @@ function openComfort(){
   `<div class="row"><div class="lbl">Horizon lock<small>Keeps your view level through banks and rolls.</small></div>${seg('horizon',[[false,'Off'],[true,'On']])}</div>`+
   `<div class="row"><div class="lbl">Comfort vignette<small>Narrows your view at speed and while walking.</small></div>${seg('vignette',[['off','Off'],['low','Low'],['high','High']])}</div>`+
   `<div class="row"><div class="lbl">Snap turn (VR)<small>Right thumbstick turn step.</small></div>${seg('snap',[[30,'30°'],[45,'45°']])}</div>`+
-  `<div class="row"><div class="lbl">Graphics quality<small>Ultra adds soft shadows, glow and denser scenery. Pick High or Performance if your Quest 3 stutters.</small></div>${seg('quality',[['ultra','Ultra'],['high','High'],['performance','Performance']])}</div>`+
+  `<div class="row"><div class="lbl">Graphics quality<small>Picked for your device automatically. Cinematic and Ultra add ambient occlusion, glow and denser scenery on computers. Balanced suits Quest 3, Performance suits Quest 2.</small></div>${seg('quality',[['cinematic','Cinematic'],['ultra','Ultra'],['high','High'],['balanced','Balanced'],['performance','Performance']])}</div>`+
   `<div class="row"><div class="lbl">Cardboard lens correction<small>Pre-warps the picture for the lenses in Google Cardboard-style viewers. Turn off for viewers without lenses.</small></div>${seg('cardLens',[[true,'On'],[false,'Off']])}</div>`+
   `<div class="row"><div class="lbl">Smart glasses 3D format<small>Match your glasses' 3D/SBS setting. Most XREAL, VITURE and Rokid glasses use Half SBS (1920×1080); pick Full SBS for 3840×1080 mode.</small></div>${seg('glassesSbs',[['half','Half SBS'],['full','Full SBS']])}</div>`+
   `<div class="row"><div class="lbl">Realistic close-up guests (beta)<small>Swaps the nearest guests for a scanned 3D model. Heavier on Quest and doesn't match the cartoon style. Applies on the next world.</small></div>${seg('heroes',[[false,'Off'],[true,'On']])}</div>`+
