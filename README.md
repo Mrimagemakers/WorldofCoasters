@@ -367,3 +367,7 @@ Meta asked for a steady frame rate above 60 fps. On Quest:
 - Every park item has a price, and removing an item refunds half. Set the ticket price. Open the gates to run a roughly 40-second day.
 - Guests and the park rating come from ride appeal, the coaster's excitement, intensity and nausea (`coasterStats`), scenery, food, benches, lamps, greeters, price fairness and ticket-booth capacity. Each day ends with a report: tickets, food, wages, upkeep, profit, goal progress and tips.
 - The Tycoon park is saved apart from the sandbox park (`save.tycoon.cur.items`). The coaster is shared: any new design, from the 2D Coaster Builder or the Mixed Reality table builder on Quest, is charged for when you return to Tycoon (1,500 + 120 per piece, minus half the old coaster's cost).
+
+## v0.22.1 — Loading screen and ambient life (Jan 1, 2027)
+- **Branded loading screen:** each world shows its icon, region, name and description, an animated bar, a rotating gameplay tip and the PenGame credit while it loads. World transitions go through `goWorld(id)`, and `transition(fn,label)` can take a label. In VR the black fade is used instead.
+- **Bird flocks** wheel over the outdoor worlds: 24 on computers, 14 on Balanced, 10 on Quest, none on Performance. Atlantis gets white gulls. They use two instanced wing meshes.
